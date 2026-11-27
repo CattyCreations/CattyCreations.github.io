@@ -91,7 +91,7 @@ const reasons = [
 
 const sellers = [
   { title: 'EU market access', text: 'Unlock a fast path into Germany and the wider EU through a compliant, Germany-based fulfilment partner.' },
-  { title: 'Full control', text: 'Keep ownership of your artwork, print setup and product variations while we handle production and packaging.' },
+  { title: 'Full Brand Control', text: 'Keep ownership of your artwork, print setup and product variations while we handle production and packaging.' },
   { title: 'Pre-shipment quality checks', text: 'Every item can be checked before dispatch to confirm print quality, pack accuracy and order completeness.' },
 ]
 
