@@ -11,9 +11,9 @@ const teaHamperPhoto = 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRl
 const bookPhoto = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1200&q=85'
 const bookCoffeePhoto = 'https://live.staticflickr.com/8543/29183443693_b793d66aa8_b.jpg'
 const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_b.jpg'
-const christmasHamperPhoto = 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1400&q=85'
-const tumblerPhoto = 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=1200&q=85'
-const clearTumblerPhoto = 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1200&q=85'
+const christmasHamperPhoto = '/WhatsApp%20Image%202026-11-27%20at%206.36.22%20PM.jpeg'
+const tumblerPhoto = '/WhatsApp%20Image%202026-11-27%20at%206.41.57%20PM.jpeg'
+const clearTumblerPhoto = '/WhatsApp%20Image%202026-11-27%20at%206.44.51%20PM.jpeg'
 
 const categories = [
   { name: 'Mugs', count: '2 designs', image: mugPhoto },
