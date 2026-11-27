@@ -26,7 +26,7 @@ const categories = [
 const products = [
   {
     id: 1,
-    name: 'Personalised Name Mug',
+    name: 'Mugs',
     price: '€19.00',
     tag: 'Best seller',
     tone: 'Stoneware',
@@ -37,7 +37,7 @@ const products = [
   },
   {
     id: 3,
-    name: 'Classic Insulated Tumbler',
+    name: 'Tumblers',
     price: '€22.00',
     tag: 'Everyday essential',
     tone: 'Stainless steel',
