@@ -101,7 +101,6 @@ const sellerBenefits = [
   'Build custom print-on-demand collections without handling local logistics',
   'Review quality and pack accuracy before each order ships',
   'Offer premium gift bundles, personalisation and branded packaging',
-  'As the marketplace grows, bring in sellers from outside the EU and partner with EU-based businesses',
 ]
 
 const tabs = ['Shop', 'For sellers']
