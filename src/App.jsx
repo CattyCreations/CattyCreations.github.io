@@ -12,12 +12,15 @@ const bookPhoto = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?aut
 const bookCoffeePhoto = 'https://live.staticflickr.com/8543/29183443693_b793d66aa8_b.jpg'
 const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_b.jpg'
 const christmasHamperPhoto = 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1400&q=85'
+const tumblerPhoto = 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=1200&q=85'
+const clearTumblerPhoto = 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1200&q=85'
 
 const categories = [
-  { name: 'Mugs', count: '320 designs', image: mugPhoto },
-  { name: 'Tote Bags', count: '180 designs', image: totePhoto },
-  { name: 'Gift Hampers', count: '42 bundles', image: hamperPhoto },
-  { name: 'Pre-loved Books', count: '140 titles', image: bookPhoto },
+  { name: 'Mugs', count: '2 designs', image: mugPhoto },
+  { name: 'Tumblers', count: '2 designs', image: tumblerPhoto },
+  { name: 'Tote Bags', count: '2 designs', image: totePhoto },
+  { name: 'Gift Hampers', count: '2 bundles', image: hamperPhoto },
+  { name: 'Books', count: '2 titles', image: bookPhoto },
 ]
 
 const products = [
@@ -29,123 +32,97 @@ const products = [
     tone: 'Stoneware',
     category: 'Mugs',
     image: mugPhoto,
+    description: 'A smooth stoneware mug for slow mornings, finished in a warm neutral glaze and sized for everyday coffee or tea.',
   },
   {
     id: 2,
+    name: 'Personalised Botanical Mug',
+    price: '€19.50',
+    tag: 'Personalised',
+    tone: 'Ceramic',
+    category: 'Mugs',
+    image: photoMugPhoto,
+    description: 'A personalised ceramic mug with a delicate botanical design, making it a thoughtful everyday gift.',
+  },
+  {
+    id: 3,
+    name: 'Classic Insulated Tumbler',
+    price: '€22.00',
+    tag: 'Everyday essential',
+    tone: 'Stainless steel',
+    category: 'Tumblers',
+    image: tumblerPhoto,
+    description: 'A reusable insulated tumbler that keeps drinks at the right temperature while you travel, work or read.',
+  },
+  {
+    id: 4,
+    name: 'Crystal Glass Tumbler',
+    price: '€18.50',
+    tag: 'Hand finished',
+    tone: 'Glass',
+    category: 'Tumblers',
+    image: clearTumblerPhoto,
+    description: 'A clear glass tumbler with a clean silhouette, ideal for cold drinks and beautifully styled coffee tables.',
+  },
+  {
+    id: 5,
     name: 'Floral Print Tote',
     price: '€24.00',
     tag: 'Limited drop',
     tone: 'Cotton canvas',
     category: 'Tote Bags',
     image: totePhoto,
-    personalization: 'Mia',
-    personalizationPlacement: 'low',
-    personalizationTone: 'light',
-  },
-  {
-    id: 3,
-    name: 'Artisan Food Hamper',
-    price: '€48.00',
-    tag: 'Gift ready',
-    tone: 'Curated',
-    category: 'Gift Hampers',
-    image: hamperPhoto,
-  },
-  {
-    id: 4,
-    name: 'Milk & Honey Poetry Book',
-    price: '€12.50',
-    tag: 'Pre-loved',
-    tone: 'Paperback',
-    category: 'Pre-loved Books',
-    image: bookPhoto,
-  },
-  {
-    id: 5,
-    name: 'Botanical Gift Box',
-    price: '€29.00',
-    tag: 'New',
-    tone: 'Gift set',
-    category: 'Gift Hampers',
-    image: giftBoxPhoto,
+    description: 'A sturdy cotton-canvas tote with a floral print, offering plenty of room for books, errands and weekend essentials.',
   },
   {
     id: 6,
-    name: 'City Escape Mug',
-    price: '€21.00',
-    tag: 'Personalised',
-    tone: 'Ceramic',
-    category: 'Mugs',
-    image: photoMugPhoto,
-  },
-  {
-    id: 7,
     name: 'Camera Print Tote',
     price: '€22.00',
     tag: 'Reader favourite',
     tone: 'Canvas',
     category: 'Tote Bags',
     image: cameraTotePhoto,
-    personalization: 'Lena',
-    personalizationPlacement: 'high',
-    personalizationTone: 'dark',
+    description: 'A practical canvas tote decorated with a nostalgic camera print for days spent exploring or browsing bookshops.',
+  },
+  {
+    id: 7,
+    name: 'Artisan Food Hamper',
+    price: '€48.00',
+    tag: 'Gift ready',
+    tone: 'Curated',
+    category: 'Gift Hampers',
+    image: hamperPhoto,
+    description: 'A gift-ready artisan hamper filled with carefully chosen treats, presented for easy gifting and sharing.',
   },
   {
     id: 8,
-    name: 'Vintage Poetry Pack',
-    price: '€18.50',
-    tag: 'Curated',
-    tone: 'Book bundle',
-    category: 'Pre-loved Books',
-    image: bookCoffeePhoto,
-  },
-  {
-    id: 9,
-    name: 'Coffee & Cookie Mug',
-    price: '€18.00',
-    tag: 'Everyday favourite',
-    tone: 'Ceramic',
-    category: 'Mugs',
-    image: coffeeMugPhoto,
-    personalization: 'Mia',
-    personalizationPlacement: 'center',
-    personalizationTone: 'dark',
-  },
-  {
-    id: 10,
-    name: 'Personalised Botanical Mug',
-    price: '€19.50',
-    tag: 'New',
-    tone: 'Ceramic',
-    category: 'Mugs',
-    image: mugPhoto,
-  },
-  {
-    id: 11,
-    name: 'A Quiet Evening Read',
-    price: '€14.00',
-    tag: 'Pre-loved',
-    tone: 'Paperback',
-    category: 'Pre-loved Books',
-    image: bookTeaPhoto,
-  },
-  {
-    id: 12,
-    name: 'Tea & Treat Hamper',
-    price: '€42.00',
-    tag: 'Gift ready',
-    tone: 'Curated basket',
-    category: 'Gift Hampers',
-    image: teaHamperPhoto,
-  },
-  {
-    id: 13,
     name: 'Christmas Special Edition Hamper',
     price: '€49.90',
     tag: 'Limited Christmas edition',
     tone: 'Curated gift hamper',
     category: 'Gift Hampers',
     image: christmasHamperPhoto,
+    description: 'A festive reading hamper with a Secret Book, hand-decorated accessories, a mini tote and a handmade Christmas candle.',
+  },
+  {
+    id: 9,
+    name: 'Milk & Honey Poetry Book',
+    price: '€12.50',
+    tag: 'Pre-loved',
+    tone: 'Paperback',
+    category: 'Books',
+    image: bookPhoto,
+    description: 'A thoughtfully selected pre-loved poetry book for quiet reading moments and reflective gifting.',
+  },
+  {
+    id: 10,
+    name: 'Vintage Poetry Pack',
+    price: '€18.50',
+    tag: 'Curated',
+    tone: 'Book bundle',
+    category: 'Books',
+    image: bookCoffeePhoto,
+    description: 'A paired collection of pre-loved poetry and classic literature, curated for a thoughtful reading gift.',
   },
 ]
 
@@ -172,7 +149,7 @@ const sellerBenefits = [
 ]
 
 const tabs = ['Shop', 'For sellers']
-const productFilters = ['All', 'Mugs', 'Tote Bags', 'Gift Hampers', 'Pre-loved Books']
+const productFilters = ['All', 'Mugs', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Books']
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
 
@@ -182,6 +159,7 @@ function App() {
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
+  const [selectedProduct, setSelectedProduct] = useState(null)
   const [hamperQuantity, setHamperQuantity] = useState(1)
   const [hamperGenre, setHamperGenre] = useState('')
   const [hamperLanguage, setHamperLanguage] = useState('')
@@ -194,15 +172,18 @@ function App() {
   const cartTotal = cartItems.reduce((total, item) => total + getPriceValue(item.price) * item.quantity, 0)
 
   useEffect(() => {
-    if (!isCartOpen) return undefined
+    if (!isCartOpen && !selectedProduct) return undefined
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setIsCartOpen(false)
+      if (event.key === 'Escape') {
+        setIsCartOpen(false)
+        setSelectedProduct(null)
+      }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isCartOpen])
+  }, [isCartOpen, selectedProduct])
 
   const markets = useMemo(
     () => ({
@@ -235,7 +216,7 @@ function App() {
   }
 
   const addChristmasHamperToCart = () => {
-    const hamper = products.find((product) => product.id === 13)
+    const hamper = products.find((product) => product.id === 8)
     const options = [
       hamperGenre && `Genre: ${hamperGenre}`,
       hamperLanguage && `Language: ${hamperLanguage}`,
@@ -535,24 +516,21 @@ function App() {
           <div className="product-grid">
             {filteredProducts.map((product) => (
               <article key={product.id} className="product-item">
-                <div className="product-image-wrap">
-                  <img src={product.image} alt={product.name} />
-                  {product.personalization && (
-                    <span className={`personalization-preview ${product.personalizationPlacement} ${product.personalizationTone}`}>
-                      {product.personalization}
-                    </span>
-                  )}
-                  <span className="product-tag">{product.tag}</span>
-                </div>
-                <div className="product-meta">
-                  <div>
-                    <p>{product.tone}</p>
-                    <h4>{product.name}</h4>
+                <button className="product-open" type="button" onClick={() => setSelectedProduct(product)}>
+                  <div className="product-image-wrap">
+                    <img src={product.image} alt={product.name} />
+                    <span className="product-tag">{product.tag}</span>
                   </div>
-                  <strong>{product.price}</strong>
-                </div>
+                  <div className="product-meta">
+                    <div>
+                      <p>{product.tone}</p>
+                      <h4>{product.name}</h4>
+                    </div>
+                    <strong>{product.price}</strong>
+                  </div>
+                </button>
                 <div className="product-actions">
-                  <button className="add-to-cart" type="button" onClick={() => addToCart(product)}>
+                  <button className="add-to-cart" type="button" onClick={() => setSelectedProduct(product)}>
                     Add to cart
                   </button>
                 </div>
@@ -629,6 +607,42 @@ function App() {
           </a>
         </div>
       </footer>
+
+      {selectedProduct && (
+        <div
+          className="cart-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelectedProduct(null)
+          }}
+        >
+          <section className="product-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="product-detail-title">
+            <button className="cart-close product-detail-close" type="button" aria-label="Close product details" onClick={() => setSelectedProduct(null)}>
+              ×
+            </button>
+            <img className="product-detail-image" src={selectedProduct.image} alt={selectedProduct.name} />
+            <div className="product-detail-copy">
+              <p className="eyebrow accent">{selectedProduct.category}</p>
+              <h2 id="product-detail-title">{selectedProduct.name}</h2>
+              <p className="product-detail-description">{selectedProduct.description}</p>
+              <p className="product-detail-tone">{selectedProduct.tone}</p>
+              <div className="product-detail-footer">
+                <strong>{selectedProduct.price}</strong>
+                <button
+                  className="primary-button"
+                  type="button"
+                  onClick={() => {
+                    addToCart(selectedProduct)
+                    setSelectedProduct(null)
+                    setIsCartOpen(true)
+                  }}
+                >
+                  Add to cart
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      )}
 
       {isCartOpen && (
         <div
