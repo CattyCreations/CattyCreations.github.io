@@ -27,12 +27,13 @@ const categories = [
 const products = [
   {
     id: 8,
-    name: 'Gift Hamper',
+    name: 'Christmas Hamper',
     price: '€49.90',
     tag: 'Best seller',
     category: 'Gift Hampers',
     image: christmasHamperPhoto,
-    description: 'A festive reading hamper with a Secret Book, hand-decorated accessories, a tote and a handmade Christmas candle.',
+    description: 'A festive reading hamper with a Secret Book, accessories, a tote and a candle.',
+    bestseller: true,
   },
   {
     id: 1,
@@ -41,6 +42,7 @@ const products = [
     category: 'Mugs',
     image: mugsCategoryPhoto,
     personalisation: 'name',
+    bestseller: true,
   },
   {
     id: 3,
@@ -48,6 +50,7 @@ const products = [
     price: '€22.00',
     category: 'Tumblers',
     image: tumblersCategoryPhoto,
+    bestseller: true,
   },
   {
     id: 5,
@@ -55,6 +58,7 @@ const products = [
     price: '€24.00',
     category: 'Tote Bags',
     image: toteCategoryPhoto,
+    bestseller: true,
   },
   {
     id: 11,
@@ -74,6 +78,7 @@ const products = [
     image: mysteryBookBundlePhoto,
     description: 'A paired collection of poetry and classic literature, curated as a thoughtful reading gift.',
     asksGenre: true,
+    bestseller: true,
   },
 ]
 
@@ -121,6 +126,7 @@ function App() {
   const [hamperGift, setHamperGift] = useState('')
   const [hamperExcludedBooks, setHamperExcludedBooks] = useState('')
   const [hamperDedication, setHamperDedication] = useState('')
+  const [showBestsellers, setShowBestsellers] = useState(false)
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
   const cartTotal = cartItems.reduce((total, item) => total + getPriceValue(item.price) * item.quantity, 0)
@@ -147,8 +153,9 @@ function App() {
     []
   )
 
-  const filteredProducts =
-    selectedCategory === 'All'
+  const filteredProducts = showBestsellers
+    ? products.filter((product) => product.bestseller)
+    : selectedCategory === 'All'
       ? products
       : products.filter((product) => product.category === selectedCategory)
 
@@ -159,6 +166,7 @@ function App() {
   const browseCategory = (category) => {
     setActiveTab('Shop')
     setSelectedCategory(category)
+    setShowBestsellers(false)
     scrollToCatalog()
   }
 
@@ -227,8 +235,8 @@ function App() {
 
   const shareChristmasHamper = async () => {
     const shareData = {
-      title: 'Gift Hamper',
-      text: 'Gift Hamper - €49.90',
+      title: 'Christmas Hamper',
+      text: 'Christmas Hamper - €49.90',
       url: window.location.href,
     }
 
@@ -255,7 +263,7 @@ function App() {
   return (
     <div className="page-shell">
       <header className="topbar">
-        <div className="brand-wrap">
+        <a className="brand-wrap" href="/" aria-label="Catty Creations home">
           <div className="brand-logo-wrap" aria-hidden="true">
             <img className="brand-logo" src={logoPhoto} alt="" />
           </div>
@@ -263,7 +271,7 @@ function App() {
             <p className="eyebrow">Gifted finds</p>
             <h1>Catty Creations</h1>
           </div>
-        </div>
+        </a>
 
         <nav className="main-nav" aria-label="Main navigation">
           {tabs.map((tab) => (
@@ -360,14 +368,14 @@ function App() {
         <section className="christmas-hamper" id="christmas-hamper">
           <div className="hamper-gallery">
             <div className="hamper-main-image">
-              <img src={christmasHamperPhoto} alt="Gift hamper" />
-              <span className="hamper-badge">Gift Hamper</span>
+              <img src={newChristmasHamperPhoto} alt="Christmas hamper" />
+              <span className="hamper-badge">Christmas Hamper</span>
             </div>
           </div>
 
           <div className="hamper-details">
             <p className="eyebrow accent">🎄 Limited holiday edition</p>
-            <h3>Gift Hamper</h3>
+            <h3>Christmas Hamper</h3>
             <p className="hamper-intro">
               The most special hamper of the year! A festive Christmas edition, perfect for treating yourself or someone you love.
             </p>
@@ -382,10 +390,10 @@ function App() {
               <h4>What's included</h4>
               <ul>
                 <li>Secret Book with reading accessories</li>
-                <li>Hand-decorated Christmas glass tumbler with glass straw</li>
+                <li>Glass tumbler with glass straw</li>
                 <li>Straw cleaner and coaster</li>
-                <li>Hand-decorated Christmas tote bag</li>
-                <li>Handmade candle with a Christmas cookie scent</li>
+                <li>Tote bag</li>
+                <li>Candle</li>
               </ul>
             </div>
 
@@ -475,7 +483,16 @@ function App() {
             <div>
               <h3>Shop by category</h3>
             </div>
-            <button className="secondary-button" type="button" onClick={() => browseCategory('All')}>
+            <button
+              className="secondary-button"
+              type="button"
+              onClick={() => {
+                setActiveTab('Shop')
+                setSelectedCategory('All')
+                setShowBestsellers(true)
+                scrollToCatalog()
+              }}
+            >
               Bestsellers
             </button>
           </div>
@@ -485,8 +502,11 @@ function App() {
               <button
                 key={filter}
                 type="button"
-                className={selectedCategory === filter ? 'filter-chip active' : 'filter-chip'}
-                onClick={() => setSelectedCategory(filter)}
+                className={!showBestsellers && selectedCategory === filter ? 'filter-chip active' : 'filter-chip'}
+                onClick={() => {
+                  setShowBestsellers(false)
+                  setSelectedCategory(filter)
+                }}
               >
                 {filter}
               </button>
@@ -563,10 +583,11 @@ function App() {
         <div>
           <p className="eyebrow">Catty Creations</p>
           <p>Made for thoughtful gifting across Europe.</p>
+          <p>© {new Date().getFullYear()} Catty Creations</p>
         </div>
         <div className="footer-links">
           <span>Shipping</span>
-          <span>For sellers</span>
+          <a href="mailto:contact@cattycreations.com">Contact</a>
         </div>
       </footer>
 
