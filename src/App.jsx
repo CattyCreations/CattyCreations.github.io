@@ -27,7 +27,7 @@ const categories = [
 const products = [
   {
     id: 8,
-    name: 'Christmas Hamper',
+    name: 'Gift Hamper',
     price: '€49.90',
     tag: 'Best seller',
     category: 'Gift Hampers',
