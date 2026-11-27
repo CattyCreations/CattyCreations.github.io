@@ -14,8 +14,6 @@ const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_
 const christmasHamperPhoto = '/images/christmas-hamper.jpeg'
 const newChristmasHamperPhoto = '/images/christmas-hamper-new.jpeg'
 const mysteryBookBundlePhoto = '/images/mystery-book-bundle.jpeg'
-const tumblerPhoto = '/images/tumbler-designs.jpeg'
-const clearTumblerPhoto = '/images/mug-designs.jpeg'
 const tumblersCategoryPhoto = '/images/tumblers-category.jpeg'
 const mugsCategoryPhoto = '/images/mugs-category.jpeg'
 const toteCategoryPhoto = '/images/christmas-tote.jpeg'
@@ -58,7 +56,7 @@ const products = [
     tag: 'Everyday essential',
     tone: 'Stainless steel',
     category: 'Tumblers',
-    image: tumblerPhoto,
+    image: tumblersCategoryPhoto,
     description: 'A reusable insulated tumbler that keeps drinks at the right temperature while you travel, work or read.',
   },
   {
@@ -68,7 +66,7 @@ const products = [
     tag: 'Hand finished',
     tone: 'Glass',
     category: 'Tumblers',
-    image: clearTumblerPhoto,
+    image: tumblersCategoryPhoto,
     description: 'A clear glass tumbler with a clean silhouette, ideal for cold drinks and beautifully styled coffee tables.',
   },
   {
@@ -370,7 +368,7 @@ function App() {
                 <img src={mysteryBookBundlePhoto} alt="Mystery book bundle" />
               </div>
               <div className="product-card small-card">
-                <img src={tumblerPhoto} alt="Decorated glass tumblers" />
+                <img src={tumblersCategoryPhoto} alt="Decorated glass tumblers" />
               </div>
             </div>
           </div>
