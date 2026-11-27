@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 
 const mugPhoto = 'https://i.etsystatic.com/9936032/r/il/a4f002/1663338967/il_570xN.1663338967_fhmr.jpg'
-const photoMugPhoto = 'https://static-assets-prod.fnp.com/images/pr/l/v20250523104322/personalised-warm-nostalgia-mug_3.jpg'
 const coffeeMugPhoto = 'https://live.staticflickr.com/65535/33766651878_638c5c9699_b.jpg'
 const totePhoto = 'https://live.staticflickr.com/7363/13240078724_7d5a4b49ae_b.jpg'
 const hamperPhoto = 'https://live.staticflickr.com/65535/51616744162_979e6b8be9_b.jpg'
@@ -17,8 +16,8 @@ const mugsCategoryPhoto = '/images/mugs-category.jpeg'
 const toteCategoryPhoto = '/images/christmas-tote.jpeg'
 
 const categories = [
-  { name: 'Mugs', count: '2 designs', image: mugsCategoryPhoto },
-  { name: 'Tumblers', count: '2 designs', image: tumblersCategoryPhoto },
+  { name: 'Mugs', count: '1 design', image: mugsCategoryPhoto },
+  { name: 'Tumblers', count: '1 design', image: tumblersCategoryPhoto },
   { name: 'Tote Bags', count: '1 design', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '2 bundles', image: newChristmasHamperPhoto },
   { name: 'Mystery Books', count: '1 title', image: mysteryBookBundlePhoto },
@@ -37,17 +36,6 @@ const products = [
     personalisation: 'name',
   },
   {
-    id: 2,
-    name: 'Personalised Photo Mug',
-    price: '€19.50',
-    tag: 'Personalised',
-    tone: 'Ceramic',
-    category: 'Mugs',
-    image: mugsCategoryPhoto,
-    description: 'A personalised ceramic mug with your chosen photo, making it a thoughtful everyday gift.',
-    personalisation: 'photo',
-  },
-  {
     id: 3,
     name: 'Classic Insulated Tumbler',
     price: '€22.00',
@@ -56,16 +44,6 @@ const products = [
     category: 'Tumblers',
     image: tumblersCategoryPhoto,
     description: 'A reusable insulated tumbler that keeps drinks at the right temperature while you travel, work or read.',
-  },
-  {
-    id: 4,
-    name: 'Crystal Glass Tumbler',
-    price: '€18.50',
-    tag: 'Hand finished',
-    tone: 'Glass',
-    category: 'Tumblers',
-    image: tumblersCategoryPhoto,
-    description: 'A clear glass tumbler with a clean silhouette, ideal for cold drinks and beautifully styled coffee tables.',
   },
   {
     id: 5,
