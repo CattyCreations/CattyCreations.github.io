@@ -12,6 +12,7 @@ const bookPhoto = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?aut
 const bookCoffeePhoto = 'https://live.staticflickr.com/8543/29183443693_b793d66aa8_b.jpg'
 const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_b.jpg'
 const christmasHamperPhoto = '/images/christmas-hamper.jpeg'
+const newChristmasHamperPhoto = '/images/christmas-hamper-new.jpeg'
 const mysteryBookBundlePhoto = '/images/mystery-book-bundle.jpeg'
 const tumblerPhoto = '/images/tumbler-designs.jpeg'
 const clearTumblerPhoto = '/images/mug-designs.jpeg'
@@ -23,7 +24,7 @@ const categories = [
   { name: 'Mugs', count: '2 designs', image: mugsCategoryPhoto },
   { name: 'Tumblers', count: '2 designs', image: tumblersCategoryPhoto },
   { name: 'Tote Bags', count: '2 designs', image: toteCategoryPhoto },
-  { name: 'Gift Hampers', count: '1 bundle', image: christmasHamperPhoto },
+  { name: 'Gift Hampers', count: '2 bundles', image: newChristmasHamperPhoto },
   { name: 'Mystery Books', count: '2 titles', image: mysteryBookBundlePhoto },
 ]
 
@@ -99,6 +100,17 @@ const products = [
     category: 'Gift Hampers',
     image: christmasHamperPhoto,
     description: 'A festive reading hamper with a Secret Book, hand-decorated accessories, a mini tote and a handmade Christmas candle.',
+  },
+  {
+    id: 11,
+    name: 'Christmas Hamper',
+    price: '€49.90',
+    tag: 'New Christmas gift set',
+    tone: 'Festive reading hamper',
+    category: 'Gift Hampers',
+    image: newChristmasHamperPhoto,
+    description: 'A festive Secret Book gift set with a Christmas tumbler, reading tote, cookie-scented candle and seasonal accessories.',
+    asksGenre: true,
   },
   {
     id: 9,
@@ -351,7 +363,7 @@ function App() {
 
           <div className="hero-visual" aria-label="Featured products collage">
             <div className="product-card large-card">
-              <img src={christmasHamperPhoto} alt="Christmas gift hamper" />
+              <img src={newChristmasHamperPhoto} alt="Christmas gift hamper" />
             </div>
             <div className="mini-stack">
               <div className="product-card small-card">
