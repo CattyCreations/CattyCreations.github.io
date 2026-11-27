@@ -73,17 +73,23 @@ button {
   gap: 14px;
 }
 
-.brand-mark {
+.brand-logo-wrap {
+  position: relative;
+  flex: 0 0 42px;
   width: 42px;
   height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), #d9b19c);
-  color: white;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem;
-  font-weight: 700;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.brand-logo {
+  position: absolute;
+  width: 151%;
+  height: 180%;
+  max-width: none;
+  object-fit: fill;
+  transform: translate(-17%, -27.3%);
 }
 
 .brand-wrap h1,

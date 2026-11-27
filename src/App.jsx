@@ -8,6 +8,7 @@ const giftBoxPhoto = 'https://live.staticflickr.com/5300/5473213508_350de4664c.j
 const teaHamperPhoto = 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg4ODg0MTktaW1hZ2Uta3d5bzk5Z3guanBn.jpg'
 const bookCoffeePhoto = 'https://live.staticflickr.com/8543/29183443693_b793d66aa8_b.jpg'
 const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_b.jpg'
+const logoPhoto = '/images/WhatsApp%20Image%202026-11-27%20at%209.25.27%20PM.jpeg'
 const christmasHamperPhoto = '/images/christmas-hamper.jpeg'
 const newChristmasHamperPhoto = '/images/christmas-hamper-new.jpeg'
 const mysteryBookBundlePhoto = '/images/mystery-book-bundle.jpeg'
@@ -255,7 +256,9 @@ function App() {
     <div className="page-shell">
       <header className="topbar">
         <div className="brand-wrap">
-          <div className="brand-mark">C</div>
+          <div className="brand-logo-wrap" aria-hidden="true">
+            <img className="brand-logo" src={logoPhoto} alt="" />
+          </div>
           <div>
             <p className="eyebrow">Gifted finds</p>
             <h1>Catty Creations</h1>
