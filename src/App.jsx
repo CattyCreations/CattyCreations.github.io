@@ -25,6 +25,15 @@ const categories = [
 
 const products = [
   {
+    id: 8,
+    name: 'Gift Hamper',
+    price: '€49.90',
+    tag: 'Best seller',
+    category: 'Gift Hampers',
+    image: christmasHamperPhoto,
+    description: 'A festive reading hamper with a Secret Book, hand-decorated accessories, a tote and a handmade Christmas candle.',
+  },
+  {
     id: 1,
     name: 'Mugs',
     price: '€19.00',
@@ -45,15 +54,6 @@ const products = [
     price: '€24.00',
     category: 'Tote Bags',
     image: toteCategoryPhoto,
-  },
-  {
-    id: 8,
-    name: 'Gift Hamper',
-    price: '€49.90',
-    tag: 'Best seller',
-    category: 'Gift Hampers',
-    image: christmasHamperPhoto,
-    description: 'A festive reading hamper with a Secret Book, hand-decorated accessories, a tote and a handmade Christmas candle.',
   },
   {
     id: 11,
