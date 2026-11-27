@@ -362,7 +362,6 @@ function App() {
         {activeTab === 'For sellers' && (
           <section className="seller-panel" id="seller-panel">
             <div className="seller-copy">
-              <p className="eyebrow accent">For sellers</p>
               <h3>Sell into Germany and the EU with confidence</h3>
               <p>
                 We are building a unified marketplace for premium print-on-demand products, curated book finds, and seller brands — with Germany as the home base for EU-ready fulfilment, customer confidence and operational support.
