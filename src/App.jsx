@@ -103,13 +103,13 @@ const sellerBenefits = [
   'Offer premium gift bundles, personalisation and branded packaging',
 ]
 
-const tabs = ['Shop', 'For sellers']
+const tabs = ['Catalogue', 'Fulfillment Services']
 const productFilters = ['All', 'Mugs', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
 
 function App() {
-  const [activeTab, setActiveTab] = useState('Shop')
+  const [activeTab, setActiveTab] = useState('Catalogue')
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
@@ -146,8 +146,8 @@ function App() {
 
   const markets = useMemo(
     () => ({
-      Shop: 'The best in personalised gifts, thoughtful bundles and heritage book finds.',
-      'For sellers': 'Built for non-EU businesses that want fulfilment, packaging and EU market readiness in Germany.',
+      Catalogue: 'The best in personalised gifts, thoughtful bundles and heritage book finds.',
+      'Fulfillment Services': 'Built for non-EU businesses that want fulfilment, packaging and EU market readiness in Germany.',
     }),
     []
   )
@@ -167,7 +167,7 @@ function App() {
   }
 
   const browseCategory = (category) => {
-    setActiveTab('Shop')
+    setActiveTab('Catalogue')
     setSelectedCategory(category)
     setShowBestsellers(false)
     scrollToCatalog()
@@ -307,11 +307,11 @@ function App() {
       </header>
 
       <main>
-        <section className={activeTab === 'For sellers' ? 'hero seller-hero' : 'hero'}>
+        <section className={activeTab === 'Fulfillment Services' ? 'hero seller-hero' : 'hero'}>
           <div className="hero-copy">
             <h2>{markets[activeTab]}</h2>
             <p className="subtext">
-              {activeTab === 'For sellers'
+              {activeTab === 'Fulfillment Services'
                 ? 'Bring your brand to Germany and the EU with fulfilment, packaging and operational support.'
                 : 'Personalised mugs, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.'}
             </p>
@@ -319,15 +319,15 @@ function App() {
               <button
                 className="primary-button large"
                 type="button"
-                onClick={activeTab === 'For sellers' ? scrollToSellerPanel : scrollToCatalog}
+                onClick={activeTab === 'Fulfillment Services' ? scrollToSellerPanel : scrollToCatalog}
               >
-                {activeTab === 'For sellers' ? 'Explore seller benefits' : 'Shop the collection'}
+                {activeTab === 'Fulfillment Services' ? 'Explore seller benefits' : 'Shop the collection'}
               </button>
             </div>
 
           </div>
 
-          {activeTab === 'Shop' && (
+          {activeTab === 'Catalogue' && (
             <div className="hero-visual" aria-label="Featured products collage">
               <button
                 className="product-card large-card hero-product-button"
@@ -359,7 +359,7 @@ function App() {
           )}
         </section>
 
-        {activeTab === 'For sellers' && (
+        {activeTab === 'Fulfillment Services' && (
           <section className="seller-panel" id="seller-panel">
             <div className="seller-copy">
               <h3>Sell into Germany and the EU with confidence</h3>
@@ -375,7 +375,7 @@ function App() {
           </section>
         )}
 
-        {activeTab === 'For sellers' && (
+        {activeTab === 'Fulfillment Services' && (
           <section className="seller-support">
             <h3>Seller support</h3>
             <div className="seller-cards">
@@ -389,7 +389,7 @@ function App() {
           </section>
         )}
 
-        {activeTab === 'For sellers' && (
+        {activeTab === 'Fulfillment Services' && (
           <section className="seller-products">
             <h3>Products We Cover</h3>
             <div className="seller-product-grid">
@@ -403,7 +403,7 @@ function App() {
           </section>
         )}
 
-        {activeTab === 'Shop' && <section className="categories">
+        {activeTab === 'Catalogue' && <section className="categories">
           {categories.map((item) => (
             <button
               key={item.name}
@@ -420,7 +420,7 @@ function App() {
           ))}
         </section>}
 
-        {activeTab === 'Shop' && <section className="christmas-hamper" id="christmas-hamper">
+        {activeTab === 'Catalogue' && <section className="christmas-hamper" id="christmas-hamper">
           <div className="hamper-gallery">
             <div className="hamper-main-image">
               <img src={newChristmasHamperPhoto} alt="Christmas hamper" />
@@ -533,7 +533,7 @@ function App() {
           </div>
         </section>}
 
-        {activeTab === 'Shop' && <section id="catalog" className="catalog-section">
+        {activeTab === 'Catalogue' && <section id="catalog" className="catalog-section">
           <div className="section-header">
             <div>
               <h3>Shop by category</h3>
@@ -542,7 +542,7 @@ function App() {
               className="secondary-button"
               type="button"
               onClick={() => {
-                setActiveTab('Shop')
+                setActiveTab('Catalogue')
                 setSelectedCategory('All')
                 setShowBestsellers(true)
                 scrollToCatalog()
@@ -592,7 +592,7 @@ function App() {
           </div>
         </section>}
 
-        {activeTab === 'Shop' && <section className="feature-band">
+        {activeTab === 'Catalogue' && <section className="feature-band">
           <div className="feature-copy">
             <p className="eyebrow accent">Why customers choose us</p>
             <h3>Beautiful design meets thoughtful fulfilment</h3>
