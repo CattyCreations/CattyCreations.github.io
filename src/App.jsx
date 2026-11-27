@@ -28,19 +28,17 @@ const products = [
     id: 1,
     name: 'Mugs',
     price: '€19.00',
-    tag: 'Best seller',
-    tone: 'Stoneware',
+    tone: 'Personalised name',
     category: 'Mugs',
     image: mugsCategoryPhoto,
-    description: 'A smooth stoneware mug personalised with the name of your choice, finished in a warm neutral glaze.',
+    description: 'A mug personalised with the name of your choice, finished in a warm neutral glaze.',
     personalisation: 'name',
   },
   {
     id: 3,
     name: 'Tumblers',
     price: '€22.00',
-    tag: 'Everyday essential',
-    tone: 'Stainless steel',
+    tone: 'Everyday essential',
     category: 'Tumblers',
     image: tumblersCategoryPhoto,
     description: 'A reusable insulated tumbler that keeps drinks at the right temperature while you travel, work or read.',
@@ -49,8 +47,7 @@ const products = [
     id: 5,
     name: 'Tote Bags',
     price: '€24.00',
-    tag: 'Limited drop',
-    tone: 'Cotton canvas',
+    tone: 'Limited drop',
     category: 'Tote Bags',
     image: toteCategoryPhoto,
     description: 'A sturdy cotton-canvas tote with a festive winter design, offering plenty of room for books, errands and weekend essentials.',
@@ -59,8 +56,8 @@ const products = [
     id: 8,
     name: 'Gift Hamper',
     price: '€49.90',
-    tag: 'Mystery Book',
-    tone: 'Curated gift hamper',
+    tag: 'Best seller',
+    tone: 'Mystery Book',
     category: 'Gift Hampers',
     image: christmasHamperPhoto,
     description: 'A festive reading hamper with a Secret Book, hand-decorated accessories, a mini tote and a handmade Christmas candle.',
@@ -80,8 +77,7 @@ const products = [
     id: 10,
     name: 'Mystery Book Pack',
     price: '€18.50',
-    tag: 'Blind Date with a Book',
-    tone: 'Book bundle',
+    tone: 'Blind Date with a Book',
     category: 'Mystery Books',
     image: mysteryBookBundlePhoto,
     description: 'A paired collection of pre-loved poetry and classic literature, curated for a thoughtful reading gift.',
@@ -493,7 +489,7 @@ function App() {
                 <button className="product-open" type="button" onClick={() => openProductDetails(product)}>
                   <div className="product-image-wrap">
                     <img src={product.image} alt={product.name} />
-                    <span className="product-tag">{product.tag}</span>
+                    {product.tag && <span className="product-tag">{product.tag}</span>}
                   </div>
                   <div className="product-meta">
                     <div>
