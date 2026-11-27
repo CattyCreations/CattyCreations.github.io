@@ -364,6 +364,11 @@ button {
   color: var(--muted);
 }
 
+.christmas-hamper,
+.catalog-section {
+  scroll-margin-top: 120px;
+}
+
 .christmas-hamper {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);

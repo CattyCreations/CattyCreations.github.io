@@ -163,6 +163,16 @@ function App() {
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
+  const browseCategory = (category) => {
+    setActiveTab('Shop')
+    setSelectedCategory(category)
+    scrollToCatalog()
+  }
+
+  const scrollToHamper = () => {
+    document.getElementById('christmas-hamper')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   const openProductDetails = (product) => {
     setPersonalisationName('')
     setPersonalisationPhoto(null)
@@ -309,8 +319,8 @@ function App() {
             <button
               className="product-card large-card hero-product-button"
               type="button"
-              aria-label="View Christmas hamper"
-              onClick={() => openProductDetails(products.find((product) => product.id === 11))}
+              aria-label="Browse Christmas hamper"
+              onClick={scrollToHamper}
             >
               <img src={newChristmasHamperPhoto} alt="" />
             </button>
@@ -318,16 +328,16 @@ function App() {
               <button
                 className="product-card small-card hero-product-button"
                 type="button"
-                aria-label="View mystery book pack"
-                onClick={() => openProductDetails(products.find((product) => product.id === 10))}
+                aria-label="Browse mystery books"
+                onClick={() => browseCategory('Mystery Books')}
               >
                 <img src={mysteryBookBundlePhoto} alt="" />
               </button>
               <button
                 className="product-card small-card hero-product-button"
                 type="button"
-                aria-label="View tumblers"
-                onClick={() => openProductDetails(products.find((product) => product.id === 3))}
+                aria-label="Browse tumblers"
+                onClick={() => browseCategory('Tumblers')}
               >
                 <img src={tumblersCategoryPhoto} alt="" />
               </button>
@@ -341,11 +351,7 @@ function App() {
               key={item.name}
               type="button"
               className="category-card category-button"
-              onClick={() => {
-                setActiveTab('Shop')
-                setSelectedCategory(item.name)
-                scrollToCatalog()
-              }}
+              onClick={() => browseCategory(item.name)}
             >
               <img src={item.image} alt={item.name} />
               <div className="category-copy">
