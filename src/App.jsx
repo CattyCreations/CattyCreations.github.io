@@ -57,7 +57,6 @@ const products = [
     name: 'Gift Hamper',
     price: '€49.90',
     tag: 'Best seller',
-    tone: 'Mystery Book',
     category: 'Gift Hampers',
     image: christmasHamperPhoto,
     description: 'A festive reading hamper with a Secret Book, hand-decorated accessories, a mini tote and a handmade Christmas candle.',
@@ -493,7 +492,7 @@ function App() {
                   </div>
                   <div className="product-meta">
                     <div>
-                      <p>{product.tone}</p>
+                      {product.tone && <p>{product.tone}</p>}
                       <h4>{product.name}</h4>
                     </div>
                     <strong>{product.price}</strong>
