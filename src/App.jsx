@@ -11,7 +11,8 @@ const teaHamperPhoto = 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRl
 const bookPhoto = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1200&q=85'
 const bookCoffeePhoto = 'https://live.staticflickr.com/8543/29183443693_b793d66aa8_b.jpg'
 const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_b.jpg'
-const christmasHamperPhoto = '/images/christmas-book-hamper.jpeg'
+const christmasHamperPhoto = '/images/christmas-hamper.jpeg'
+const mysteryBookBundlePhoto = '/images/mystery-book-bundle.jpeg'
 const tumblerPhoto = '/images/tumbler-designs.jpeg'
 const clearTumblerPhoto = '/images/mug-designs.jpeg'
 const tumblersCategoryPhoto = '/images/tumblers-category.jpeg'
@@ -23,7 +24,7 @@ const categories = [
   { name: 'Tumblers', count: '2 designs', image: tumblersCategoryPhoto },
   { name: 'Tote Bags', count: '2 designs', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '1 bundle', image: christmasHamperPhoto },
-  { name: 'Mystery Books', count: '2 titles', image: bookPhoto },
+  { name: 'Mystery Books', count: '2 titles', image: mysteryBookBundlePhoto },
 ]
 
 const products = [
@@ -117,7 +118,7 @@ const products = [
     tag: 'Curated',
     tone: 'Book bundle',
     category: 'Mystery Books',
-    image: bookCoffeePhoto,
+    image: mysteryBookBundlePhoto,
     description: 'A paired collection of pre-loved poetry and classic literature, curated for a thoughtful reading gift.',
     asksGenre: true,
   },
@@ -350,7 +351,7 @@ function App() {
 
           <div className="hero-visual" aria-label="Featured products collage">
             <div className="product-card large-card">
-              <img src={christmasHamperPhoto} alt="Christmas mystery book hamper" />
+              <img src={christmasHamperPhoto} alt="Christmas gift hamper" />
             </div>
             <div className="mini-stack">
               <div className="product-card small-card">
