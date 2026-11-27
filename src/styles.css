@@ -1040,12 +1040,13 @@ button {
 .seller-panel {
   margin-top: 32px;
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   align-items: start;
 }
 
 .seller-copy {
+  max-width: 900px;
   padding: 12px 6px;
 }
 
@@ -1071,6 +1072,19 @@ button {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+
+.seller-support {
+  margin-top: 32px;
+}
+
+.seller-support h3 {
+  margin: 0 0 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text);
 }
 
 .seller-card {

@@ -373,7 +373,12 @@ function App() {
                 ))}
               </ul>
             </div>
+          </section>
+        )}
 
+        {activeTab === 'For sellers' && (
+          <section className="seller-support">
+            <h3>Seller support</h3>
             <div className="seller-cards">
               {sellers.map((seller) => (
                 <article key={seller.title} className="seller-card">
