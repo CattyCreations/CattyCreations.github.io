@@ -1105,6 +1105,11 @@ button {
   margin-top: 40px;
 }
 
+.seller-exclusions .seller-product-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 620px;
+}
+
 .seller-exclusions h3 {
   margin: 0 0 16px;
   font-family: 'Cormorant Garamond', serif;
@@ -1112,13 +1117,6 @@ button {
   font-weight: 600;
   letter-spacing: -0.03em;
   color: var(--text);
-}
-
-.seller-exclusions ul {
-  margin: 0;
-  padding-left: 22px;
-  color: var(--muted);
-  line-height: 1.8;
 }
 
 .seller-product-grid {
@@ -1147,6 +1145,17 @@ button {
   flex: 0 0 44px;
   border-radius: 50%;
   object-fit: cover;
+}
+
+.seller-product-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--panel-strong);
+  font-size: 1.35rem;
 }
 
 .seller-card {

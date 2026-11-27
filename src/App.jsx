@@ -406,10 +406,16 @@ function App() {
         {activeTab === 'Fulfillment Services' && (
           <section className="seller-exclusions">
             <h3>Products Not Included in Fulfillment Services</h3>
-            <ul>
-              <li>Cosmetic items</li>
-              <li>Consumable goods</li>
-            </ul>
+            <div className="seller-product-grid">
+              <div className="seller-product-item">
+                <span className="seller-product-icon" aria-hidden="true">💄</span>
+                <span>Cosmetic items</span>
+              </div>
+              <div className="seller-product-item">
+                <span className="seller-product-icon" aria-hidden="true">🥫</span>
+                <span>Consumable goods</span>
+              </div>
+            </div>
           </section>
         )}
 
