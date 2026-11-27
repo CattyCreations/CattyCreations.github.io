@@ -403,6 +403,16 @@ function App() {
           </section>
         )}
 
+        {activeTab === 'Fulfillment Services' && (
+          <section className="seller-exclusions">
+            <h3>Products Not Included in Fulfillment Services</h3>
+            <ul>
+              <li>Cosmetic items</li>
+              <li>Consumable goods</li>
+            </ul>
+          </section>
+        )}
+
         {activeTab === 'Catalogue' && <section className="categories">
           {categories.map((item) => (
             <button
