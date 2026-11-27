@@ -369,9 +369,8 @@ function App() {
               <div className="product-card small-card">
                 <img src={mysteryBookBundlePhoto} alt="Mystery book bundle" />
               </div>
-              <div className="pill-card">
-                <span>Gift ready</span>
-                <strong>Curated bundles</strong>
+              <div className="product-card small-card">
+                <img src={tumblerPhoto} alt="Decorated glass tumblers" />
               </div>
             </div>
           </div>

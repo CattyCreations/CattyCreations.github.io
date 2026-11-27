@@ -208,7 +208,7 @@ button {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 16px;
-  min-height: 520px;
+  height: 520px;
 }
 
 .product-card,
@@ -224,10 +224,12 @@ button {
 }
 
 .large-card {
-  min-height: 520px;
+  min-height: 0;
+  height: 100%;
 }
 
 .large-card img,
+.small-card img,
 .product-image-wrap img,
 .category-card img {
   width: 100%;
@@ -237,11 +239,14 @@ button {
 
 .mini-stack {
   display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  min-height: 0;
 }
 
 .small-card {
-  min-height: 250px;
+  min-height: 0;
+  height: 100%;
 }
 
 .pill-card {
@@ -1185,6 +1190,17 @@ button {
 
   .hero-copy h2 {
     font-size: 3.1rem;
+  }
+
+  .hero-visual {
+    height: min(112vw, 420px);
+    min-height: 300px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 10px;
+  }
+
+  .mini-stack {
+    gap: 10px;
   }
 
   .christmas-hamper {
