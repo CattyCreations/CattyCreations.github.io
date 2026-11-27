@@ -95,7 +95,7 @@ const products = [
     id: 8,
     name: 'Gift Hamper',
     price: '€49.90',
-    tag: 'Limited Christmas edition',
+    tag: 'Mystery Book',
     tone: 'Curated gift hamper',
     category: 'Gift Hampers',
     image: christmasHamperPhoto,
@@ -367,7 +367,7 @@ function App() {
             </div>
             <div className="mini-stack">
               <div className="product-card small-card">
-                <img src={toteCategoryPhoto} alt="Christmas tote bag" />
+                <img src={mysteryBookBundlePhoto} alt="Mystery book bundle" />
               </div>
               <div className="pill-card">
                 <span>Gift ready</span>
