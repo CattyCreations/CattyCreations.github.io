@@ -162,6 +162,10 @@ function App() {
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
+  const scrollToSellerPanel = () => {
+    document.getElementById('seller-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   const browseCategory = (category) => {
     setActiveTab('Shop')
     setSelectedCategory(category)
@@ -303,51 +307,85 @@ function App() {
       </header>
 
       <main>
-        <section className="hero">
+        <section className={activeTab === 'For sellers' ? 'hero seller-hero' : 'hero'}>
           <div className="hero-copy">
             <h2>{markets[activeTab]}</h2>
             <p className="subtext">
-              Personalised mugs, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.
+              {activeTab === 'For sellers'
+                ? 'Bring your brand to Germany and the EU with fulfilment, packaging and operational support.'
+                : 'Personalised mugs, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.'}
             </p>
             <div className="cta-row">
-              <button className="primary-button large" type="button" onClick={scrollToCatalog}>
-                Shop the collection
+              <button
+                className="primary-button large"
+                type="button"
+                onClick={activeTab === 'For sellers' ? scrollToSellerPanel : scrollToCatalog}
+              >
+                {activeTab === 'For sellers' ? 'Explore seller benefits' : 'Shop the collection'}
               </button>
             </div>
 
           </div>
 
-          <div className="hero-visual" aria-label="Featured products collage">
-            <button
-              className="product-card large-card hero-product-button"
-              type="button"
-              aria-label="Browse Christmas hamper"
-              onClick={scrollToHamper}
-            >
-              <img src={newChristmasHamperPhoto} alt="" />
-            </button>
-            <div className="mini-stack">
+          {activeTab === 'Shop' && (
+            <div className="hero-visual" aria-label="Featured products collage">
               <button
-                className="product-card small-card hero-product-button"
+                className="product-card large-card hero-product-button"
                 type="button"
-                aria-label="Browse mystery books"
-                onClick={() => browseCategory('Mystery Books')}
+                aria-label="Browse Christmas hamper"
+                onClick={scrollToHamper}
               >
-                <img src={mysteryBookBundlePhoto} alt="" />
+                <img src={newChristmasHamperPhoto} alt="" />
               </button>
-              <button
-                className="product-card small-card hero-product-button"
-                type="button"
-                aria-label="Browse tumblers"
-                onClick={() => browseCategory('Tumblers')}
-              >
-                <img src={tumblersCategoryPhoto} alt="" />
-              </button>
+              <div className="mini-stack">
+                <button
+                  className="product-card small-card hero-product-button"
+                  type="button"
+                  aria-label="Browse mystery books"
+                  onClick={() => browseCategory('Mystery Books')}
+                >
+                  <img src={mysteryBookBundlePhoto} alt="" />
+                </button>
+                <button
+                  className="product-card small-card hero-product-button"
+                  type="button"
+                  aria-label="Browse tumblers"
+                  onClick={() => browseCategory('Tumblers')}
+                >
+                  <img src={tumblersCategoryPhoto} alt="" />
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </section>
 
-        <section className="categories">
+        {activeTab === 'For sellers' && (
+          <section className="seller-panel" id="seller-panel">
+            <div className="seller-copy">
+              <p className="eyebrow accent">For sellers</p>
+              <h3>Sell into Germany and the EU with confidence</h3>
+              <p>
+                We are building a unified marketplace for premium print-on-demand products, curated book finds, and seller brands — with Germany as the home base for EU-ready fulfilment, customer confidence and operational support.
+              </p>
+              <ul className="seller-benefits">
+                {sellerBenefits.map((benefit) => (
+                  <li key={benefit}>{benefit}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="seller-cards">
+              {sellers.map((seller) => (
+                <article key={seller.title} className="seller-card">
+                  <h4>{seller.title}</h4>
+                  <p>{seller.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {activeTab === 'Shop' && <section className="categories">
           {categories.map((item) => (
             <button
               key={item.name}
@@ -362,9 +400,9 @@ function App() {
               </div>
             </button>
           ))}
-        </section>
+        </section>}
 
-        <section className="christmas-hamper" id="christmas-hamper">
+        {activeTab === 'Shop' && <section className="christmas-hamper" id="christmas-hamper">
           <div className="hamper-gallery">
             <div className="hamper-main-image">
               <img src={newChristmasHamperPhoto} alt="Christmas hamper" />
@@ -475,9 +513,9 @@ function App() {
               <span>↗</span> Share
             </button>
           </div>
-        </section>
+        </section>}
 
-        <section id="catalog" className="catalog-section">
+        {activeTab === 'Shop' && <section id="catalog" className="catalog-section">
           <div className="section-header">
             <div>
               <h3>Shop by category</h3>
@@ -534,9 +572,9 @@ function App() {
               </article>
             ))}
           </div>
-        </section>
+        </section>}
 
-        <section className="feature-band">
+        {activeTab === 'Shop' && <section className="feature-band">
           <div className="feature-copy">
             <p className="eyebrow accent">Why customers choose us</p>
             <h3>Beautiful design meets thoughtful fulfilment</h3>
@@ -549,33 +587,7 @@ function App() {
               </div>
             ))}
           </div>
-        </section>
-
-        {activeTab === 'For sellers' && (
-          <section className="seller-panel">
-            <div className="seller-copy">
-              <p className="eyebrow accent">For sellers</p>
-              <h3>Sell into Germany and the EU with confidence</h3>
-              <p>
-                We are building a unified marketplace for premium print-on-demand products, curated book finds, and seller brands — with Germany as the home base for EU-ready fulfilment, customer confidence and operational support.
-              </p>
-              <ul className="seller-benefits">
-                {sellerBenefits.map((benefit) => (
-                  <li key={benefit}>{benefit}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="seller-cards">
-              {sellers.map((seller) => (
-                <article key={seller.title} className="seller-card">
-                  <h4>{seller.title}</h4>
-                  <p>{seller.text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
+        </section>}
       </main>
 
       <footer className="footer">

@@ -190,6 +190,10 @@ button {
   padding: 18px 0 8px;
 }
 
+.hero.seller-hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .hero-copy {
   cursor: default;
 }
@@ -1034,7 +1038,7 @@ button {
 }
 
 .seller-panel {
-  margin-top: 72px;
+  margin-top: 32px;
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: 22px;
