@@ -593,24 +593,6 @@ function App() {
         <div className="footer-links">
           <span>Shipping</span>
           <span>For sellers</span>
-          <a href="https://www.flickr.com/photos/147592390@N06/33766651878" target="_blank" rel="noreferrer">
-            Mug photo: John Beans, CC BY 2.0
-          </a>
-          <a href="https://www.flickr.com/photos/147592390@N06/33722983548" target="_blank" rel="noreferrer">
-            Botanical mug photo: John Beans, CC BY 2.0
-          </a>
-          <a href="https://www.flickr.com/photos/194291384@N08/51616744162" target="_blank" rel="noreferrer">
-            Food hamper photo: britishhamper, CC BY 2.0
-          </a>
-          <a href="https://www.flickr.com/photos/57985295@N07/5473213508" target="_blank" rel="noreferrer">
-            Gift box photo: PrityaBooks, CC BY 2.0
-          </a>
-          <a href="https://www.flickr.com/photos/75625814@N04/13240078724" target="_blank" rel="noreferrer">
-            Floral tote photo: Olga Kuba, CC BY 2.0
-          </a>
-          <a href="https://www.flickr.com/photos/7940758@N07/28554102647" target="_blank" rel="noreferrer">
-            Camera tote photo: MIKI Yoshihito, CC BY 2.0
-          </a>
         </div>
       </footer>
 
