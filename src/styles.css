@@ -755,6 +755,37 @@ button {
   letter-spacing: 0.12em;
 }
 
+.product-option-field {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.product-option-field input,
+.product-option-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--text);
+  outline: none;
+}
+
+.product-option-field input[type='file'] {
+  padding: 10px 12px;
+}
+
+.product-option-field input:focus,
+.product-option-field select:focus {
+  border-color: var(--primary-soft);
+  box-shadow: 0 0 0 3px rgba(200, 141, 114, 0.12);
+}
+
 .product-detail-footer {
   display: flex;
   align-items: center;
@@ -768,6 +799,12 @@ button {
 .product-detail-footer strong {
   font-family: 'Cormorant Garamond', serif;
   font-size: 2rem;
+}
+
+.product-detail-footer .primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  box-shadow: none;
 }
 
 .cart-overlay {

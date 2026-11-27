@@ -26,23 +26,25 @@ const categories = [
 const products = [
   {
     id: 1,
-    name: 'Morning Brew Mug',
+    name: 'Personalised Name Mug',
     price: '€19.00',
     tag: 'Best seller',
     tone: 'Stoneware',
     category: 'Mugs',
     image: mugPhoto,
-    description: 'A smooth stoneware mug for slow mornings, finished in a warm neutral glaze and sized for everyday coffee or tea.',
+    description: 'A smooth stoneware mug personalised with the name of your choice, finished in a warm neutral glaze.',
+    personalisation: 'name',
   },
   {
     id: 2,
-    name: 'Personalised Botanical Mug',
+    name: 'Personalised Photo Mug',
     price: '€19.50',
     tag: 'Personalised',
     tone: 'Ceramic',
     category: 'Mugs',
     image: photoMugPhoto,
-    description: 'A personalised ceramic mug with a delicate botanical design, making it a thoughtful everyday gift.',
+    description: 'A personalised ceramic mug with your chosen photo, making it a thoughtful everyday gift.',
+    personalisation: 'photo',
   },
   {
     id: 3,
@@ -103,6 +105,7 @@ const products = [
     category: 'Mystery Books',
     image: bookPhoto,
     description: 'A thoughtfully selected pre-loved poetry book for quiet reading moments and reflective gifting.',
+    asksGenre: true,
   },
   {
     id: 10,
@@ -113,6 +116,7 @@ const products = [
     category: 'Mystery Books',
     image: bookCoffeePhoto,
     description: 'A paired collection of pre-loved poetry and classic literature, curated for a thoughtful reading gift.',
+    asksGenre: true,
   },
 ]
 
@@ -150,6 +154,9 @@ function App() {
   const [isCartOpen, setIsCartOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState(null)
+  const [personalisationName, setPersonalisationName] = useState('')
+  const [personalisationPhoto, setPersonalisationPhoto] = useState(null)
+  const [mysteryGenre, setMysteryGenre] = useState('')
   const [hamperQuantity, setHamperQuantity] = useState(1)
   const [hamperGenre, setHamperGenre] = useState('')
   const [hamperLanguage, setHamperLanguage] = useState('')
@@ -167,7 +174,7 @@ function App() {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsCartOpen(false)
-        setSelectedProduct(null)
+        closeProductDetails()
       }
     }
 
@@ -192,9 +199,32 @@ function App() {
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const addToCart = (product) => {
+  const openProductDetails = (product) => {
+    setPersonalisationName('')
+    setPersonalisationPhoto(null)
+    setMysteryGenre('')
+    setSelectedProduct(product)
+  }
+
+  const closeProductDetails = () => {
+    setSelectedProduct(null)
+    setPersonalisationName('')
+    setPersonalisationPhoto(null)
+    setMysteryGenre('')
+  }
+
+  const addToCart = (product, options = []) => {
     setCheckoutComplete(false)
     setCartItems((currentItems) => {
+      if (options.length > 0) {
+        return [...currentItems, {
+          ...product,
+          id: `${product.id}-${Date.now()}`,
+          quantity: 1,
+          options,
+        }]
+      }
+
       const existingItem = currentItems.find((item) => item.id === product.id)
       if (existingItem) {
         return currentItems.map((item) =>
@@ -506,7 +536,7 @@ function App() {
           <div className="product-grid">
             {filteredProducts.map((product) => (
               <article key={product.id} className="product-item">
-                <button className="product-open" type="button" onClick={() => setSelectedProduct(product)}>
+                <button className="product-open" type="button" onClick={() => openProductDetails(product)}>
                   <div className="product-image-wrap">
                     <img src={product.image} alt={product.name} />
                     <span className="product-tag">{product.tag}</span>
@@ -520,7 +550,7 @@ function App() {
                   </div>
                 </button>
                 <div className="product-actions">
-                  <button className="add-to-cart" type="button" onClick={() => setSelectedProduct(product)}>
+                  <button className="add-to-cart" type="button" onClick={() => openProductDetails(product)}>
                     Add to cart
                   </button>
                 </div>
@@ -602,11 +632,11 @@ function App() {
         <div
           className="cart-overlay"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setSelectedProduct(null)
+            if (event.target === event.currentTarget) closeProductDetails()
           }}
         >
           <section className="product-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="product-detail-title">
-            <button className="cart-close product-detail-close" type="button" aria-label="Close product details" onClick={() => setSelectedProduct(null)}>
+            <button className="cart-close product-detail-close" type="button" aria-label="Close product details" onClick={closeProductDetails}>
               ×
             </button>
             <img className="product-detail-image" src={selectedProduct.image} alt={selectedProduct.name} />
@@ -615,14 +645,67 @@ function App() {
               <h2 id="product-detail-title">{selectedProduct.name}</h2>
               <p className="product-detail-description">{selectedProduct.description}</p>
               <p className="product-detail-tone">{selectedProduct.tone}</p>
+
+              {selectedProduct.personalisation === 'name' && (
+                <label className="product-option-field">
+                  Name to print
+                  <input
+                    type="text"
+                    value={personalisationName}
+                    onChange={(event) => setPersonalisationName(event.target.value)}
+                    placeholder="Enter the name"
+                    required
+                  />
+                </label>
+              )}
+
+              {selectedProduct.personalisation === 'photo' && (
+                <label className="product-option-field">
+                  Photo to print
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(event) => setPersonalisationPhoto(event.target.files?.[0] || null)}
+                    required
+                  />
+                </label>
+              )}
+
+              {selectedProduct.asksGenre && (
+                <label className="product-option-field">
+                  Choose a genre
+                  <select value={mysteryGenre} onChange={(event) => setMysteryGenre(event.target.value)} required>
+                    <option value="">Select</option>
+                    <option>Romance 💕</option>
+                    <option>Suspense 🕵️‍♀️</option>
+                    <option>Spicy 🌶️</option>
+                    <option>Romantasy 🧚🏼‍♀️</option>
+                  </select>
+                </label>
+              )}
+
               <div className="product-detail-footer">
                 <strong>{selectedProduct.price}</strong>
                 <button
                   className="primary-button"
                   type="button"
+                  disabled={
+                    (selectedProduct.personalisation === 'name' && !personalisationName.trim()) ||
+                    (selectedProduct.personalisation === 'photo' && !personalisationPhoto) ||
+                    (selectedProduct.asksGenre && !mysteryGenre)
+                  }
                   onClick={() => {
-                    addToCart(selectedProduct)
-                    setSelectedProduct(null)
+                    if (selectedProduct.personalisation === 'name' && !personalisationName.trim()) return
+                    if (selectedProduct.personalisation === 'photo' && !personalisationPhoto) return
+                    if (selectedProduct.asksGenre && !mysteryGenre) return
+
+                    const options = []
+                    if (selectedProduct.personalisation === 'name') options.push(`Name: ${personalisationName.trim()}`)
+                    if (selectedProduct.personalisation === 'photo') options.push(`Photo: ${personalisationPhoto.name}`)
+                    if (selectedProduct.asksGenre) options.push(`Genre: ${mysteryGenre}`)
+
+                    addToCart(selectedProduct, options)
+                    closeProductDetails()
                     setIsCartOpen(true)
                   }}
                 >
