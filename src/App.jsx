@@ -16,11 +16,12 @@ const tumblerPhoto = '/images/tumbler-designs.jpeg'
 const clearTumblerPhoto = '/images/mug-designs.jpeg'
 const tumblersCategoryPhoto = '/images/tumblers-category.jpeg'
 const mugsCategoryPhoto = '/images/mugs-category.jpeg'
+const toteCategoryPhoto = '/images/tote-category.jpeg'
 
 const categories = [
   { name: 'Mugs', count: '2 designs', image: mugsCategoryPhoto },
   { name: 'Tumblers', count: '2 designs', image: tumblersCategoryPhoto },
-  { name: 'Tote Bags', count: '2 designs', image: totePhoto },
+  { name: 'Tote Bags', count: '2 designs', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '1 bundle', image: christmasHamperPhoto },
   { name: 'Mystery Books', count: '2 titles', image: bookPhoto },
 ]
