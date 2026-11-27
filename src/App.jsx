@@ -59,7 +59,7 @@ const products = [
     tag: 'Best seller',
     category: 'Gift Hampers',
     image: christmasHamperPhoto,
-    description: 'A festive reading hamper with a Secret Book, hand-decorated accessories, a mini tote and a handmade Christmas candle.',
+    description: 'A festive reading hamper with a Secret Book, hand-decorated accessories, a tote and a handmade Christmas candle.',
   },
   {
     id: 11,
@@ -293,7 +293,6 @@ function App() {
       <main>
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow accent">Thoughtful gifts, beautifully made</p>
             <h2>{markets[activeTab]}</h2>
             <p className="subtext">
               Personalised mugs, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.
@@ -302,24 +301,36 @@ function App() {
               <button className="primary-button large" type="button" onClick={scrollToCatalog}>
                 Shop the collection
               </button>
-              <button className="secondary-button large" type="button">
-                Meet our sellers
-              </button>
             </div>
 
           </div>
 
           <div className="hero-visual" aria-label="Featured products collage">
-            <div className="product-card large-card">
-              <img src={newChristmasHamperPhoto} alt="Christmas gift hamper" />
-            </div>
+            <button
+              className="product-card large-card hero-product-button"
+              type="button"
+              aria-label="View Christmas hamper"
+              onClick={() => openProductDetails(products.find((product) => product.id === 11))}
+            >
+              <img src={newChristmasHamperPhoto} alt="" />
+            </button>
             <div className="mini-stack">
-              <div className="product-card small-card">
-                <img src={mysteryBookBundlePhoto} alt="Mystery book bundle" />
-              </div>
-              <div className="product-card small-card">
-                <img src={tumblersCategoryPhoto} alt="Decorated glass tumblers" />
-              </div>
+              <button
+                className="product-card small-card hero-product-button"
+                type="button"
+                aria-label="View mystery book pack"
+                onClick={() => openProductDetails(products.find((product) => product.id === 10))}
+              >
+                <img src={mysteryBookBundlePhoto} alt="" />
+              </button>
+              <button
+                className="product-card small-card hero-product-button"
+                type="button"
+                aria-label="View tumblers"
+                onClick={() => openProductDetails(products.find((product) => product.id === 3))}
+              >
+                <img src={tumblersCategoryPhoto} alt="" />
+              </button>
             </div>
           </div>
         </section>
@@ -371,8 +382,8 @@ function App() {
               <ul>
                 <li>Secret Book with reading accessories</li>
                 <li>Hand-decorated Christmas glass tumbler with glass straw</li>
-                <li>Random straw stopper and coaster</li>
-                <li>Hand-decorated mini Christmas tote bag</li>
+                <li>Straw cleaner and coaster</li>
+                <li>Hand-decorated Christmas tote bag</li>
                 <li>Handmade candle with a Christmas cookie scent</li>
               </ul>
             </div>
