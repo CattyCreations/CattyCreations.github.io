@@ -11,12 +11,12 @@ const teaHamperPhoto = 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRl
 const bookPhoto = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1200&q=85'
 const bookCoffeePhoto = 'https://live.staticflickr.com/8543/29183443693_b793d66aa8_b.jpg'
 const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_b.jpg'
-const christmasHamperPhoto = '/images/christmas-hamper.jpeg'
+const christmasHamperPhoto = '/images/christmas-book-hamper.jpeg'
 const tumblerPhoto = '/images/tumbler-designs.jpeg'
 const clearTumblerPhoto = '/images/mug-designs.jpeg'
 const tumblersCategoryPhoto = '/images/tumblers-category.jpeg'
 const mugsCategoryPhoto = '/images/mugs-category.jpeg'
-const toteCategoryPhoto = '/images/tote-category.jpeg'
+const toteCategoryPhoto = '/images/christmas-tote.jpeg'
 
 const categories = [
   { name: 'Mugs', count: '2 designs', image: mugsCategoryPhoto },
@@ -76,8 +76,8 @@ const products = [
     tag: 'Limited drop',
     tone: 'Cotton canvas',
     category: 'Tote Bags',
-    image: totePhoto,
-    description: 'A sturdy cotton-canvas tote with a floral print, offering plenty of room for books, errands and weekend essentials.',
+    image: toteCategoryPhoto,
+    description: 'A sturdy cotton-canvas tote with a festive winter design, offering plenty of room for books, errands and weekend essentials.',
   },
   {
     id: 6,
@@ -350,11 +350,11 @@ function App() {
 
           <div className="hero-visual" aria-label="Featured products collage">
             <div className="product-card large-card">
-              <img src={hamperPhoto} alt="Gift hamper" />
+              <img src={christmasHamperPhoto} alt="Christmas mystery book hamper" />
             </div>
             <div className="mini-stack">
               <div className="product-card small-card">
-                <img src={mugPhoto} alt="Personalised mug" />
+                <img src={toteCategoryPhoto} alt="Christmas tote bag" />
               </div>
               <div className="pill-card">
                 <span>Gift ready</span>
