@@ -19,8 +19,8 @@ const categories = [
   { name: 'Mugs', count: '2 designs', image: mugPhoto },
   { name: 'Tumblers', count: '2 designs', image: tumblerPhoto },
   { name: 'Tote Bags', count: '2 designs', image: totePhoto },
-  { name: 'Gift Hampers', count: '2 bundles', image: hamperPhoto },
-  { name: 'Books', count: '2 titles', image: bookPhoto },
+  { name: 'Gift Hampers', count: '1 bundle', image: christmasHamperPhoto },
+  { name: 'Mystery Books', count: '2 titles', image: bookPhoto },
 ]
 
 const products = [
@@ -85,16 +85,6 @@ const products = [
     description: 'A practical canvas tote decorated with a nostalgic camera print for days spent exploring or browsing bookshops.',
   },
   {
-    id: 7,
-    name: 'Artisan Food Hamper',
-    price: '€48.00',
-    tag: 'Gift ready',
-    tone: 'Curated',
-    category: 'Gift Hampers',
-    image: hamperPhoto,
-    description: 'A gift-ready artisan hamper filled with carefully chosen treats, presented for easy gifting and sharing.',
-  },
-  {
     id: 8,
     name: 'Christmas Special Edition Hamper',
     price: '€49.90',
@@ -106,21 +96,21 @@ const products = [
   },
   {
     id: 9,
-    name: 'Milk & Honey Poetry Book',
+    name: 'Mystery Poetry Book',
     price: '€12.50',
     tag: 'Pre-loved',
     tone: 'Paperback',
-    category: 'Books',
+    category: 'Mystery Books',
     image: bookPhoto,
     description: 'A thoughtfully selected pre-loved poetry book for quiet reading moments and reflective gifting.',
   },
   {
     id: 10,
-    name: 'Vintage Poetry Pack',
+    name: 'Mystery Book Pack',
     price: '€18.50',
     tag: 'Curated',
     tone: 'Book bundle',
-    category: 'Books',
+    category: 'Mystery Books',
     image: bookCoffeePhoto,
     description: 'A paired collection of pre-loved poetry and classic literature, curated for a thoughtful reading gift.',
   },
@@ -149,7 +139,7 @@ const sellerBenefits = [
 ]
 
 const tabs = ['Shop', 'For sellers']
-const productFilters = ['All', 'Mugs', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Books']
+const productFilters = ['All', 'Mugs', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
 
