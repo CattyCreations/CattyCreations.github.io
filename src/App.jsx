@@ -390,6 +390,20 @@ function App() {
           </section>
         )}
 
+        {activeTab === 'For sellers' && (
+          <section className="seller-products">
+            <h3>Products We Cover</h3>
+            <div className="seller-product-grid">
+              {categories.map((item) => (
+                <div key={item.name} className="seller-product-item">
+                  <img src={item.image} alt="" />
+                  <span>{item.name}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {activeTab === 'Shop' && <section className="categories">
           {categories.map((item) => (
             <button
