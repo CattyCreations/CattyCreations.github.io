@@ -582,7 +582,6 @@ function App() {
       <footer className="footer">
         <div>
           <p className="eyebrow">Catty Creations</p>
-          <p>Made for thoughtful gifting across Europe.</p>
           <p>© {new Date().getFullYear()} Catty Creations</p>
         </div>
         <div className="footer-links">
