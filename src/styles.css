@@ -1043,6 +1043,7 @@ button {
   grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   align-items: start;
+  cursor: default;
 }
 
 .seller-copy {
