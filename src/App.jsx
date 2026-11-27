@@ -11,6 +11,7 @@ const teaHamperPhoto = 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRl
 const bookPhoto = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1200&q=85'
 const bookCoffeePhoto = 'https://live.staticflickr.com/8543/29183443693_b793d66aa8_b.jpg'
 const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_b.jpg'
+const christmasHamperPhoto = 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=1400&q=85'
 
 const categories = [
   { name: 'Mugs', count: '320 designs', image: mugPhoto },
@@ -137,6 +138,15 @@ const products = [
     category: 'Gift Hampers',
     image: teaHamperPhoto,
   },
+  {
+    id: 13,
+    name: 'Christmas Special Edition Hamper',
+    price: '€49.90',
+    tag: 'Limited Christmas edition',
+    tone: 'Curated gift hamper',
+    category: 'Gift Hampers',
+    image: christmasHamperPhoto,
+  },
 ]
 
 const reasons = [
@@ -172,6 +182,13 @@ function App() {
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
+  const [hamperQuantity, setHamperQuantity] = useState(1)
+  const [hamperGenre, setHamperGenre] = useState('')
+  const [hamperLanguage, setHamperLanguage] = useState('')
+  const [hamperAge, setHamperAge] = useState('')
+  const [hamperGift, setHamperGift] = useState('')
+  const [hamperExcludedBooks, setHamperExcludedBooks] = useState('')
+  const [hamperDedication, setHamperDedication] = useState('')
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
   const cartTotal = cartItems.reduce((total, item) => total + getPriceValue(item.price) * item.quantity, 0)
@@ -215,6 +232,43 @@ function App() {
       }
       return [...currentItems, { ...product, quantity: 1 }]
     })
+  }
+
+  const addChristmasHamperToCart = () => {
+    const hamper = products.find((product) => product.id === 13)
+    const options = [
+      hamperGenre && `Genre: ${hamperGenre}`,
+      hamperLanguage && `Language: ${hamperLanguage}`,
+      hamperAge && `Reader's age: ${hamperAge}`,
+      hamperGift && `Gift: ${hamperGift}`,
+      hamperExcludedBooks && `Books not to receive: ${hamperExcludedBooks}`,
+      hamperDedication && `Card dedication: ${hamperDedication}`,
+    ].filter(Boolean)
+
+    setCheckoutComplete(false)
+    setCartItems((currentItems) => [
+      ...currentItems,
+      {
+        ...hamper,
+        id: `christmas-hamper-${Date.now()}`,
+        quantity: hamperQuantity,
+        options,
+      },
+    ])
+  }
+
+  const shareChristmasHamper = async () => {
+    const shareData = {
+      title: 'Christmas Special Edition Hamper',
+      text: 'Christmas Special Edition Hamper - €49.90',
+      url: window.location.href,
+    }
+
+    if (navigator.share) {
+      await navigator.share(shareData)
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(window.location.href)
+    }
   }
 
   const updateCartQuantity = (productId, change) => {
@@ -339,6 +393,119 @@ function App() {
               </div>
             </button>
           ))}
+        </section>
+
+        <section className="christmas-hamper" id="christmas-hamper">
+          <div className="hamper-gallery">
+            <div className="hamper-main-image">
+              <img src={christmasHamperPhoto} alt="Christmas special edition gift hamper" />
+              <span className="hamper-badge">Christmas Special Edition</span>
+            </div>
+          </div>
+
+          <div className="hamper-details">
+            <p className="eyebrow accent">🎄 Limited holiday edition</p>
+            <h3>Christmas Special Edition Hamper</h3>
+            <p className="hamper-intro">
+              The most special hamper of the year! A festive Christmas edition, perfect for treating yourself or someone you love.
+            </p>
+
+            <div className="hamper-price">
+              <span>Regular price</span>
+              <strong>€49.90</strong>
+              <small>Taxes included. Shipping calculated at checkout.</small>
+            </div>
+
+            <div className="hamper-includes">
+              <h4>What's included</h4>
+              <ul>
+                <li>Secret Book with reading accessories</li>
+                <li>Hand-decorated Christmas glass tumbler with glass straw</li>
+                <li>Random straw stopper and coaster</li>
+                <li>Hand-decorated mini Christmas tote bag</li>
+                <li>Handmade candle with a Christmas cookie scent</li>
+              </ul>
+            </div>
+
+            <div className="hamper-form">
+              <label>
+                Choose the genre
+                <select value={hamperGenre} onChange={(event) => setHamperGenre(event.target.value)}>
+                  <option value="">Select</option>
+                  <option>Romance 💕</option>
+                  <option>Suspense 🕵️‍♀️</option>
+                  <option>Spicy 🌶️</option>
+                  <option>Romantasy 🧚🏼‍♀️</option>
+                </select>
+              </label>
+
+              <label>
+                Language version
+                <select value={hamperLanguage} onChange={(event) => setHamperLanguage(event.target.value)}>
+                  <option value="">Select</option>
+                  <option>Spanish</option>
+                  <option>English</option>
+                </select>
+              </label>
+
+              <label>
+                Reader's age
+                <select value={hamperAge} onChange={(event) => setHamperAge(event.target.value)}>
+                  <option value="">Select</option>
+                  <option>12-14 years</option>
+                  <option>15-17 years</option>
+                  <option>18-21 years</option>
+                  <option>22-35 years</option>
+                  <option>36-50 years</option>
+                  <option>50+ years</option>
+                </select>
+              </label>
+
+              <label>
+                Is it a gift for you or someone else?
+                <select value={hamperGift} onChange={(event) => setHamperGift(event.target.value)}>
+                  <option value="">Select</option>
+                  <option>It's a gift for me</option>
+                  <option>It's a gift for someone else</option>
+                </select>
+              </label>
+
+              <label className="hamper-full-field">
+                Books you would NOT like to receive
+                <textarea
+                  value={hamperExcludedBooks}
+                  onChange={(event) => setHamperExcludedBooks(event.target.value)}
+                  placeholder="Tell us the titles or authors to avoid..."
+                  rows="3"
+                />
+              </label>
+
+              <label className="hamper-full-field">
+                Dedication for the card
+                <textarea
+                  value={hamperDedication}
+                  onChange={(event) => setHamperDedication(event.target.value)}
+                  placeholder="Write your message here..."
+                  rows="3"
+                />
+              </label>
+            </div>
+
+            <div className="hamper-purchase-row">
+              <div className="quantity-control hamper-quantity" aria-label="Hamper quantity">
+                <button type="button" aria-label="Decrease quantity" onClick={() => setHamperQuantity((quantity) => Math.max(1, quantity - 1))}>−</button>
+                <span>{hamperQuantity}</span>
+                <button type="button" aria-label="Increase quantity" onClick={() => setHamperQuantity((quantity) => quantity + 1)}>+</button>
+              </div>
+              <button className="primary-button hamper-add" type="button" onClick={addChristmasHamperToCart}>
+                Add to cart
+              </button>
+            </div>
+
+            <button className="hamper-share" type="button" onClick={shareChristmasHamper}>
+              <span>↗</span> Share
+            </button>
+          </div>
         </section>
 
         <section id="catalog" className="catalog-section">
@@ -513,6 +680,9 @@ function App() {
                       <div className="cart-item-info">
                         <h3>{item.name}</h3>
                         <p>{item.price}</p>
+                        {item.options?.map((option) => (
+                          <p className="cart-option" key={option}>{option}</p>
+                        ))}
                         <div className="quantity-control" aria-label={`${item.name} quantity`}>
                           <button type="button" aria-label={`Remove one ${item.name}`} onClick={() => updateCartQuantity(item.id, -1)}>
                             −
