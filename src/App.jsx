@@ -343,20 +343,6 @@ function App() {
               </button>
             </div>
 
-            <div className="stats-row">
-              <div>
-                <strong>12k+</strong>
-                <span>happy gift shoppers</span>
-              </div>
-              <div>
-                <strong>4.9/5</strong>
-                <span>average rating</span>
-              </div>
-              <div>
-                <strong>48h</strong>
-                <span>dispatch window</span>
-              </div>
-            </div>
           </div>
 
           <div className="hero-visual" aria-label="Featured products collage">
