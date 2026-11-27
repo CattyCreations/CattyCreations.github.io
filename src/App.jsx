@@ -31,7 +31,6 @@ const products = [
     tone: 'Personalised name',
     category: 'Mugs',
     image: mugsCategoryPhoto,
-    description: 'A mug personalised with the name of your choice, finished in a warm neutral glaze.',
     personalisation: 'name',
   },
   {
@@ -41,7 +40,6 @@ const products = [
     tone: 'Everyday essential',
     category: 'Tumblers',
     image: tumblersCategoryPhoto,
-    description: 'A reusable insulated tumbler that keeps drinks at the right temperature while you travel, work or read.',
   },
   {
     id: 5,
@@ -50,7 +48,6 @@ const products = [
     tone: 'Limited drop',
     category: 'Tote Bags',
     image: toteCategoryPhoto,
-    description: 'A sturdy cotton-canvas tote with a festive winter design, offering plenty of room for books, errands and weekend essentials.',
   },
   {
     id: 8,
@@ -79,7 +76,7 @@ const products = [
     tone: 'Blind Date with a Book',
     category: 'Mystery Books',
     image: mysteryBookBundlePhoto,
-    description: 'A paired collection of pre-loved poetry and classic literature, curated for a thoughtful reading gift.',
+    description: 'A paired collection of poetry and classic literature, curated as a thoughtful reading gift.',
     asksGenre: true,
   },
 ]
@@ -88,12 +85,12 @@ const reasons = [
   'Premium personalisation for meaningful gifting',
   'Small-batch production with European quality standards',
   'Thoughtful packaging for gifting occasions all year round',
-  'Curated finds and sustainable pre-loved book selections',
+  'Curated book selections',
 ]
 
 const sellers = [
   { title: 'EU market access', text: 'Unlock a fast path into Germany and the wider EU through a compliant, Germany-based fulfilment partner.' },
-  { title: 'Full design control', text: 'Keep ownership of your artwork, print setup and product variations while we handle production and packaging.' },
+  { title: 'Full control', text: 'Keep ownership of your artwork, print setup and product variations while we handle production and packaging.' },
   { title: 'Pre-shipment quality checks', text: 'Every item can be checked before dispatch to confirm print quality, pack accuracy and order completeness.' },
 ]
 
@@ -103,7 +100,7 @@ const sellerBenefits = [
   'Build custom print-on-demand collections without handling local logistics',
   'Review quality and pack accuracy before each order ships',
   'Offer premium gift bundles, personalisation and branded packaging',
-  'Scale with a marketplace model that can later include non-EU sellers and local EU partners',
+  'As the marketplace grows, bring in sellers from outside the EU and partner with EU-based businesses',
 ]
 
 const tabs = ['Shop', 'For sellers']
@@ -478,11 +475,10 @@ function App() {
         <section id="catalog" className="catalog-section">
           <div className="section-header">
             <div>
-              <p className="eyebrow accent">Shop by category</p>
-              <h3>Browse our bestsellers</h3>
+              <h3>Shop by category</h3>
             </div>
-            <button className="secondary-button" type="button">
-              View all
+            <button className="secondary-button" type="button" onClick={() => browseCategory('All')}>
+              Bestsellers
             </button>
           </div>
 
@@ -512,7 +508,6 @@ function App() {
                       {product.tone && <p>{product.tone}</p>}
                       <h4>{product.name}</h4>
                     </div>
-                    <strong>{product.price}</strong>
                   </div>
                 </button>
                 <div className="product-actions">
@@ -540,29 +535,31 @@ function App() {
           </div>
         </section>
 
-        <section className="seller-panel">
-          <div className="seller-copy">
-            <p className="eyebrow accent">For sellers</p>
-            <h3>Sell into Germany and the EU with confidence</h3>
-            <p>
-              We are building a unified marketplace for premium print-on-demand products, pre-loved book finds, and curated seller brands — with Germany as the home base for EU-ready fulfilment, customer confidence and operational support.
-            </p>
-            <ul className="seller-benefits">
-              {sellerBenefits.map((benefit) => (
-                <li key={benefit}>{benefit}</li>
-              ))}
-            </ul>
-          </div>
+        {activeTab === 'For sellers' && (
+          <section className="seller-panel">
+            <div className="seller-copy">
+              <p className="eyebrow accent">For sellers</p>
+              <h3>Sell into Germany and the EU with confidence</h3>
+              <p>
+                We are building a unified marketplace for premium print-on-demand products, curated book finds, and seller brands — with Germany as the home base for EU-ready fulfilment, customer confidence and operational support.
+              </p>
+              <ul className="seller-benefits">
+                {sellerBenefits.map((benefit) => (
+                  <li key={benefit}>{benefit}</li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="seller-cards">
-            {sellers.map((seller) => (
-              <article key={seller.title} className="seller-card">
-                <h4>{seller.title}</h4>
-                <p>{seller.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+            <div className="seller-cards">
+              {sellers.map((seller) => (
+                <article key={seller.title} className="seller-card">
+                  <h4>{seller.title}</h4>
+                  <p>{seller.text}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
       <footer className="footer">
@@ -591,7 +588,9 @@ function App() {
             <div className="product-detail-copy">
               <p className="eyebrow accent">{selectedProduct.category}</p>
               <h2 id="product-detail-title">{selectedProduct.name}</h2>
-              <p className="product-detail-description">{selectedProduct.description}</p>
+              {selectedProduct.description && (
+                <p className="product-detail-description">{selectedProduct.description}</p>
+              )}
               <p className="product-detail-tone">{selectedProduct.tone}</p>
 
               {selectedProduct.personalisation === 'name' && (
