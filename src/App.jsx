@@ -28,7 +28,6 @@ const products = [
     id: 1,
     name: 'Mugs',
     price: '€19.00',
-    tone: 'Personalised name',
     category: 'Mugs',
     image: mugsCategoryPhoto,
     personalisation: 'name',
@@ -37,7 +36,6 @@ const products = [
     id: 3,
     name: 'Tumblers',
     price: '€22.00',
-    tone: 'Everyday essential',
     category: 'Tumblers',
     image: tumblersCategoryPhoto,
   },
@@ -45,7 +43,6 @@ const products = [
     id: 5,
     name: 'Tote Bags',
     price: '€24.00',
-    tone: 'Limited drop',
     category: 'Tote Bags',
     image: toteCategoryPhoto,
   },
@@ -63,7 +60,6 @@ const products = [
     name: 'Christmas Hamper',
     price: '€49.90',
     tag: 'Limited Edition',
-    tone: 'Festive reading hamper',
     category: 'Gift Hampers',
     image: newChristmasHamperPhoto,
     description: 'A festive Secret Book gift set with a Christmas tumbler, reading tote, cookie-scented candle and seasonal accessories.',
@@ -73,7 +69,6 @@ const products = [
     id: 10,
     name: 'Mystery Book Pack',
     price: '€18.50',
-    tone: 'Blind Date with a Book',
     category: 'Mystery Books',
     image: mysteryBookBundlePhoto,
     description: 'A paired collection of poetry and classic literature, curated as a thoughtful reading gift.',
@@ -505,7 +500,6 @@ function App() {
                   </div>
                   <div className="product-meta">
                     <div>
-                      {product.tone && <p>{product.tone}</p>}
                       <h4>{product.name}</h4>
                     </div>
                   </div>
@@ -591,7 +585,6 @@ function App() {
               {selectedProduct.description && (
                 <p className="product-detail-description">{selectedProduct.description}</p>
               )}
-              <p className="product-detail-tone">{selectedProduct.tone}</p>
 
               {selectedProduct.personalisation === 'name' && (
                 <label className="product-option-field">
