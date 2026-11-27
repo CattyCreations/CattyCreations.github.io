@@ -4,11 +4,9 @@ const mugPhoto = 'https://i.etsystatic.com/9936032/r/il/a4f002/1663338967/il_570
 const photoMugPhoto = 'https://static-assets-prod.fnp.com/images/pr/l/v20250523104322/personalised-warm-nostalgia-mug_3.jpg'
 const coffeeMugPhoto = 'https://live.staticflickr.com/65535/33766651878_638c5c9699_b.jpg'
 const totePhoto = 'https://live.staticflickr.com/7363/13240078724_7d5a4b49ae_b.jpg'
-const cameraTotePhoto = 'https://live.staticflickr.com/915/28554102647_aa4da54657_b.jpg'
 const hamperPhoto = 'https://live.staticflickr.com/65535/51616744162_979e6b8be9_b.jpg'
 const giftBoxPhoto = 'https://live.staticflickr.com/5300/5473213508_350de4664c.jpg'
 const teaHamperPhoto = 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg4ODg0MTktaW1hZ2Uta3d5bzk5Z3guanBn.jpg'
-const bookPhoto = 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1200&q=85'
 const bookCoffeePhoto = 'https://live.staticflickr.com/8543/29183443693_b793d66aa8_b.jpg'
 const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_b.jpg'
 const christmasHamperPhoto = '/images/christmas-hamper.jpeg'
@@ -21,9 +19,9 @@ const toteCategoryPhoto = '/images/christmas-tote.jpeg'
 const categories = [
   { name: 'Mugs', count: '2 designs', image: mugsCategoryPhoto },
   { name: 'Tumblers', count: '2 designs', image: tumblersCategoryPhoto },
-  { name: 'Tote Bags', count: '2 designs', image: toteCategoryPhoto },
+  { name: 'Tote Bags', count: '1 design', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '2 bundles', image: newChristmasHamperPhoto },
-  { name: 'Mystery Books', count: '2 titles', image: mysteryBookBundlePhoto },
+  { name: 'Mystery Books', count: '1 title', image: mysteryBookBundlePhoto },
 ]
 
 const products = [
@@ -34,7 +32,7 @@ const products = [
     tag: 'Best seller',
     tone: 'Stoneware',
     category: 'Mugs',
-    image: mugPhoto,
+    image: mugsCategoryPhoto,
     description: 'A smooth stoneware mug personalised with the name of your choice, finished in a warm neutral glaze.',
     personalisation: 'name',
   },
@@ -45,7 +43,7 @@ const products = [
     tag: 'Personalised',
     tone: 'Ceramic',
     category: 'Mugs',
-    image: photoMugPhoto,
+    image: mugsCategoryPhoto,
     description: 'A personalised ceramic mug with your chosen photo, making it a thoughtful everyday gift.',
     personalisation: 'photo',
   },
@@ -80,16 +78,6 @@ const products = [
     description: 'A sturdy cotton-canvas tote with a festive winter design, offering plenty of room for books, errands and weekend essentials.',
   },
   {
-    id: 6,
-    name: 'Camera Print Tote',
-    price: '€22.00',
-    tag: 'Reader favourite',
-    tone: 'Canvas',
-    category: 'Tote Bags',
-    image: cameraTotePhoto,
-    description: 'A practical canvas tote decorated with a nostalgic camera print for days spent exploring or browsing bookshops.',
-  },
-  {
     id: 8,
     name: 'Gift Hamper',
     price: '€49.90',
@@ -108,17 +96,6 @@ const products = [
     category: 'Gift Hampers',
     image: newChristmasHamperPhoto,
     description: 'A festive Secret Book gift set with a Christmas tumbler, reading tote, cookie-scented candle and seasonal accessories.',
-    asksGenre: true,
-  },
-  {
-    id: 9,
-    name: 'Mystery Poetry Book',
-    price: '€12.50',
-    tag: 'Pre-loved',
-    tone: 'Paperback',
-    category: 'Mystery Books',
-    image: bookPhoto,
-    description: 'A thoughtfully selected pre-loved poetry book for quiet reading moments and reflective gifting.',
     asksGenre: true,
   },
   {
