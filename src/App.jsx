@@ -93,7 +93,7 @@ const products = [
   },
   {
     id: 8,
-    name: 'Christmas Special Edition Hamper',
+    name: 'Gift Hamper',
     price: '€49.90',
     tag: 'Limited Christmas edition',
     tone: 'Curated gift hamper',
@@ -276,8 +276,8 @@ function App() {
 
   const shareChristmasHamper = async () => {
     const shareData = {
-      title: 'Christmas Special Edition Hamper',
-      text: 'Christmas Special Edition Hamper - €49.90',
+      title: 'Gift Hamper',
+      text: 'Gift Hamper - €49.90',
       url: window.location.href,
     }
 
@@ -401,14 +401,14 @@ function App() {
         <section className="christmas-hamper" id="christmas-hamper">
           <div className="hamper-gallery">
             <div className="hamper-main-image">
-              <img src={christmasHamperPhoto} alt="Christmas special edition gift hamper" />
-              <span className="hamper-badge">Christmas Special Edition</span>
+              <img src={christmasHamperPhoto} alt="Gift hamper" />
+              <span className="hamper-badge">Gift Hamper</span>
             </div>
           </div>
 
           <div className="hamper-details">
             <p className="eyebrow accent">🎄 Limited holiday edition</p>
-            <h3>Christmas Special Edition Hamper</h3>
+            <h3>Gift Hamper</h3>
             <p className="hamper-intro">
               The most special hamper of the year! A festive Christmas edition, perfect for treating yourself or someone you love.
             </p>
