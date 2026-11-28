@@ -98,7 +98,7 @@ const reviews = [
     imageAlt: 'Mystery reader box',
   },
   {
-    text: 'Such a charming package with excellent quality, and it reached me in Switzerland really fast. I adored the book and sweet treats - it’s a wonderful gift for yourself or someone special.',
+    text: 'Such a charming package with excellent quality, and it arrived really quickly. I adored the book and sweet treats - it’s a wonderful gift for yourself or someone special.',
     name: 'Shreya',
     image: 'https://cdn.shopify.com/s/files/1/0909/4067/0300/files/6493803C-0B80-459C-8C97-7204E8719250_140x140.jpg?v=1792488737',
     imageAlt: 'Winter blind date with a book box',
@@ -651,6 +651,7 @@ function App() {
             {reviews.map((review) => (
               <article className={review.image ? 'review-card has-image' : 'review-card'} key={review.name}>
                 <div>
+                  <p className="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
                   <p>{review.text}</p>
                   <p className="review-author">{review.name}</p>
                 </div>

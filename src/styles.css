@@ -1122,6 +1122,14 @@ button {
   margin: 0;
 }
 
+.review-card .review-stars {
+  margin-bottom: 12px;
+  color: #b87924;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
 .review-card .review-author {
   margin-top: 18px;
   color: var(--text);
