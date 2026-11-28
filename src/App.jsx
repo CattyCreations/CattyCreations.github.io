@@ -602,7 +602,7 @@ function App() {
                   </div>
                 </button>
                 <div className="product-actions">
-                  <button className="add-to-cart" type="button" onClick={() => openProductDetails(product)}>
+                  <button className="add-to-cart" type="button" onClick={() => addToCart(product)}>
                     Add to cart
                   </button>
                 </div>
@@ -812,7 +812,6 @@ function App() {
 
                     addToCart(selectedProduct, options)
                     closeProductDetails()
-                    setIsCartOpen(true)
                   }}
                 >
                   Add to cart
