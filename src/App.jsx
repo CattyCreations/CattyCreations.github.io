@@ -802,14 +802,34 @@ function App() {
                     </article>
                   ))}
                 </div>
-                <div className="cart-summary">
-                  <span>Subtotal</span>
-                  <strong>{formatEuro(cartTotal)}</strong>
-                </div>
-                <p className="checkout-note">Shipping is calculated at checkout.</p>
-                <button className="primary-button checkout-button" type="button" onClick={completeCheckout}>
-                  Complete demo checkout
-                </button>
+                <form
+                  className="checkout-form"
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    completeCheckout()
+                  }}
+                >
+                  <label>
+                    Email address
+                    <input type="email" name="email" autoComplete="email" required />
+                  </label>
+                  <label>
+                    Phone number
+                    <input type="tel" name="phone" autoComplete="tel" required />
+                  </label>
+                  <label className="checkout-address">
+                    Shipping address
+                    <textarea name="address" autoComplete="street-address" rows="3" required />
+                  </label>
+                  <div className="cart-summary">
+                    <span>Subtotal</span>
+                    <strong>{formatEuro(cartTotal)}</strong>
+                  </div>
+                  <p className="checkout-note">Shipping is calculated at checkout.</p>
+                  <button className="primary-button checkout-button" type="submit">
+                    Complete demo checkout
+                  </button>
+                </form>
               </>
             )}
           </section>
