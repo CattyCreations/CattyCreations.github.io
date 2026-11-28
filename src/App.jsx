@@ -121,6 +121,7 @@ const sellerBenefits = [
   'Build custom print-on-demand collections without handling local logistics',
   'Review quality and pack accuracy before each order ships',
   'Offer premium gift bundles, personalisation and branded packaging',
+  'Act as your EU EPR legal representative for packaging compliance, with shipping coordination support',
 ]
 
 const tabs = ['Catalogue', 'Fulfillment Services']
