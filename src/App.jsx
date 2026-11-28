@@ -92,24 +92,20 @@ const reasons = [
 
 const reviews = [
   {
-    text: 'A perfectly delightful box of comfort and goodies! Everything is wonderful!',
+    text: 'A lovely little box full of cozy treats and thoughtful goodies. Everything inside made me smile!',
     name: 'Rahul',
     image: 'https://cdn.shopify.com/s/files/1/0909/4067/0300/files/93B409FF-67C5-4B9E-A98C-A6C165AAA924_140x140.jpg?v=1776159703',
     imageAlt: 'Mystery reader box',
   },
   {
-    text: 'The cutest package I have ever gotten! Super quality and arrived to me in Switzerland really quick! I loved the book I received and I liked the cute sweet treats! Amazing gift for yourself or someone dear to you',
+    text: 'Such a charming package with excellent quality, and it reached me in Switzerland really fast. I adored the book and sweet treats - it’s a wonderful gift for yourself or someone special.',
     name: 'Shreya',
     image: 'https://cdn.shopify.com/s/files/1/0909/4067/0300/files/6493803C-0B80-459C-8C97-7204E8719250_140x140.jpg?v=1792488737',
     imageAlt: 'Winter blind date with a book box',
   },
   {
-    text: 'Love it thankyou really looking forward to reading the book :)',
+    text: 'I love it and can’t wait to dive into the book!',
     name: 'Christian',
-  },
-  {
-    text: 'It’s my 4th order and they don’t disappoint, such a personalized package with goodies and books I love, thankyou!',
-    name: 'Aislinn',
   },
 ]
 
