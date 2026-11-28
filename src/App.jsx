@@ -11,6 +11,7 @@ const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_
 const logoPhoto = '/images/WhatsApp%20Image%202026-11-27%20at%209.25.27%20PM.jpeg'
 const christmasHamperPhoto = '/images/christmas-hamper.jpeg'
 const newChristmasHamperPhoto = '/images/christmas-hamper-new.jpeg'
+const giftHamperPhoto = '/images/gift-hamper.jpeg'
 const mysteryBookBundlePhoto = '/images/mystery-book-bundle.jpeg'
 const tumblersCategoryPhoto = '/images/tumblers-category.jpeg'
 const mugsCategoryPhoto = '/images/mugs-category.jpeg'
@@ -20,7 +21,7 @@ const categories = [
   { name: 'Mugs', count: '1 design', image: mugsCategoryPhoto },
   { name: 'Tumblers', count: '1 design', image: tumblersCategoryPhoto },
   { name: 'Tote Bags', count: '1 design', image: toteCategoryPhoto },
-  { name: 'Gift Hampers', count: '2 bundles', image: newChristmasHamperPhoto },
+  { name: 'Gift Hampers', count: '2 bundles', image: giftHamperPhoto },
   { name: 'Mystery Books', count: '1 title', image: mysteryBookBundlePhoto },
 ]
 
@@ -31,7 +32,7 @@ const products = [
     price: '€49.90',
     tag: 'Best seller',
     category: 'Gift Hampers',
-    image: newChristmasHamperPhoto,
+    image: giftHamperPhoto,
     description: 'A festive reading hamper with a Secret Book, accessories, a tote and a candle.',
     bestseller: true,
   },
