@@ -34,6 +34,8 @@ const products = [
     category: 'Gift Hampers',
     image: giftHamperPhoto,
     description: 'A festive reading hamper with a Secret Book, accessories, a tote and a candle.',
+    asksGenre: true,
+    asksLanguage: true,
     bestseller: true,
   },
   {
@@ -42,7 +44,6 @@ const products = [
     price: '€19.00',
     category: 'Mugs',
     image: mugsCategoryPhoto,
-    personalisation: 'name',
     bestseller: true,
   },
   {
@@ -70,6 +71,7 @@ const products = [
     image: newChristmasHamperPhoto,
     description: 'A festive Secret Book gift set with a Christmas tumbler, reading tote, cookie-scented candle and seasonal accessories.',
     asksGenre: true,
+    asksLanguage: true,
   },
   {
     id: 10,
@@ -140,13 +142,10 @@ function App() {
   const [personalisationName, setPersonalisationName] = useState('')
   const [personalisationPhoto, setPersonalisationPhoto] = useState(null)
   const [mysteryGenre, setMysteryGenre] = useState('')
+  const [selectedProductLanguage, setSelectedProductLanguage] = useState('')
   const [hamperQuantity, setHamperQuantity] = useState(1)
   const [hamperGenre, setHamperGenre] = useState('')
   const [hamperLanguage, setHamperLanguage] = useState('')
-  const [hamperAge, setHamperAge] = useState('')
-  const [hamperGift, setHamperGift] = useState('')
-  const [hamperExcludedBooks, setHamperExcludedBooks] = useState('')
-  const [hamperDedication, setHamperDedication] = useState('')
   const [showBestsellers, setShowBestsellers] = useState(false)
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
@@ -204,6 +203,7 @@ function App() {
     setPersonalisationName('')
     setPersonalisationPhoto(null)
     setMysteryGenre('')
+    setSelectedProductLanguage('')
     setSelectedProduct(product)
   }
 
@@ -212,6 +212,7 @@ function App() {
     setPersonalisationName('')
     setPersonalisationPhoto(null)
     setMysteryGenre('')
+    setSelectedProductLanguage('')
   }
 
   const addToCart = (product, options = []) => {
@@ -237,14 +238,10 @@ function App() {
   }
 
   const addChristmasHamperToCart = () => {
-    const hamper = products.find((product) => product.id === 8)
+    const hamper = products.find((product) => product.id === 11)
     const options = [
       hamperGenre && `Genre: ${hamperGenre}`,
       hamperLanguage && `Language: ${hamperLanguage}`,
-      hamperAge && `Reader's age: ${hamperAge}`,
-      hamperGift && `Gift: ${hamperGift}`,
-      hamperExcludedBooks && `Books not to receive: ${hamperExcludedBooks}`,
-      hamperDedication && `Card dedication: ${hamperDedication}`,
     ].filter(Boolean)
 
     setCheckoutComplete(false)
@@ -512,47 +509,6 @@ function App() {
                 </select>
               </label>
 
-              <label>
-                Reader's age
-                <select value={hamperAge} onChange={(event) => setHamperAge(event.target.value)}>
-                  <option value="">Select</option>
-                  <option>12-14 years</option>
-                  <option>15-17 years</option>
-                  <option>18-21 years</option>
-                  <option>22-35 years</option>
-                  <option>36-50 years</option>
-                  <option>50+ years</option>
-                </select>
-              </label>
-
-              <label>
-                Is it a gift for you or someone else?
-                <select value={hamperGift} onChange={(event) => setHamperGift(event.target.value)}>
-                  <option value="">Select</option>
-                  <option>It's a gift for me</option>
-                  <option>It's a gift for someone else</option>
-                </select>
-              </label>
-
-              <label className="hamper-full-field">
-                Books you would NOT like to receive
-                <textarea
-                  value={hamperExcludedBooks}
-                  onChange={(event) => setHamperExcludedBooks(event.target.value)}
-                  placeholder="Tell us the titles or authors to avoid..."
-                  rows="3"
-                />
-              </label>
-
-              <label className="hamper-full-field">
-                Dedication for the card
-                <textarea
-                  value={hamperDedication}
-                  onChange={(event) => setHamperDedication(event.target.value)}
-                  placeholder="Write your message here..."
-                  rows="3"
-                />
-              </label>
             </div>
 
             <div className="hamper-purchase-row">
@@ -825,6 +781,21 @@ function App() {
                 </label>
               )}
 
+              {selectedProduct.asksLanguage && (
+                <label className="product-option-field">
+                  Language version
+                  <select
+                    value={selectedProductLanguage}
+                    onChange={(event) => setSelectedProductLanguage(event.target.value)}
+                    required
+                  >
+                    <option value="">Select</option>
+                    <option>Spanish</option>
+                    <option>English</option>
+                  </select>
+                </label>
+              )}
+
               <div className="product-detail-footer">
                 <strong>{selectedProduct.price}</strong>
                 <button
@@ -833,17 +804,20 @@ function App() {
                   disabled={
                     (selectedProduct.personalisation === 'name' && !personalisationName.trim()) ||
                     (selectedProduct.personalisation === 'photo' && !personalisationPhoto) ||
-                    (selectedProduct.asksGenre && !mysteryGenre)
+                    (selectedProduct.asksGenre && !mysteryGenre) ||
+                    (selectedProduct.asksLanguage && !selectedProductLanguage)
                   }
                   onClick={() => {
                     if (selectedProduct.personalisation === 'name' && !personalisationName.trim()) return
                     if (selectedProduct.personalisation === 'photo' && !personalisationPhoto) return
                     if (selectedProduct.asksGenre && !mysteryGenre) return
+                    if (selectedProduct.asksLanguage && !selectedProductLanguage) return
 
                     const options = []
                     if (selectedProduct.personalisation === 'name') options.push(`Name: ${personalisationName.trim()}`)
                     if (selectedProduct.personalisation === 'photo') options.push(`Photo: ${personalisationPhoto.name}`)
                     if (selectedProduct.asksGenre) options.push(`Genre: ${mysteryGenre}`)
+                    if (selectedProduct.asksLanguage) options.push(`Language: ${selectedProductLanguage}`)
 
                     addToCart(selectedProduct, options)
                     closeProductDetails()
