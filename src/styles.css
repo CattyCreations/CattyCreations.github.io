@@ -1183,7 +1183,7 @@ button {
   padding: 38px 44px;
   border: 1px solid var(--line);
   border-radius: 28px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--panel);
   box-shadow: var(--shadow);
   color: var(--muted);
   line-height: 1.75;

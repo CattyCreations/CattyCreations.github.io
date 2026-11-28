@@ -760,7 +760,6 @@ function App() {
           <p>© {new Date().getFullYear()} Catty Creations</p>
         </div>
         <div className="footer-links">
-          <span>Shipping</span>
           <button type="button" onClick={() => setIsPrivacyPolicyOpen(true)}>Privacy Policy</button>
           <a href="mailto:contact@cattycreations.github.io" aria-label="Email contact@cattycreations.github.io">
             Contact Us: contact@cattycreations.github.io
