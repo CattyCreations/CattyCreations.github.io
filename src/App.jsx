@@ -114,6 +114,7 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
+  const [isPrivacyPolicyOpen, setIsPrivacyPolicyOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [personalisationName, setPersonalisationName] = useState('')
@@ -132,18 +133,19 @@ function App() {
   const cartTotal = cartItems.reduce((total, item) => total + getPriceValue(item.price) * item.quantity, 0)
 
   useEffect(() => {
-    if (!isCartOpen && !selectedProduct) return undefined
+    if (!isCartOpen && !selectedProduct && !isPrivacyPolicyOpen) return undefined
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsCartOpen(false)
+        setIsPrivacyPolicyOpen(false)
         closeProductDetails()
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isCartOpen, selectedProduct])
+  }, [isCartOpen, isPrivacyPolicyOpen, selectedProduct])
 
   const markets = useMemo(
     () => ({
@@ -633,69 +635,86 @@ function App() {
           </p>
         </section>
 
-        <section className="privacy-policy" id="privacy-policy" aria-labelledby="privacy-policy-title">
-          <header className="privacy-policy-header">
-            <p className="eyebrow accent">Your information</p>
-            <h2 id="privacy-policy-title">Privacy Policy</h2>
-            <p className="privacy-policy-date">Last updated: November 28, 2026</p>
-          </header>
+        {isPrivacyPolicyOpen && (
+          <div
+            className="cart-overlay privacy-policy-overlay"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setIsPrivacyPolicyOpen(false)
+            }}
+          >
+            <section className="privacy-policy privacy-policy-dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-policy-title">
+              <button
+                className="cart-close privacy-policy-close"
+                type="button"
+                aria-label="Close privacy policy"
+                onClick={() => setIsPrivacyPolicyOpen(false)}
+              >
+                ×
+              </button>
+              <header className="privacy-policy-header">
+                <p className="eyebrow accent">Your information</p>
+                <h2 id="privacy-policy-title">Privacy Policy</h2>
+                <p className="privacy-policy-date">Last updated: November 28, 2026</p>
+              </header>
 
-          <p>
-            This policy explains how Catty Creations handles information when you visit this website or contact us.
-            It reflects the features currently available on this site.
-          </p>
+              <p>
+                This policy explains how Catty Creations handles information when you visit this website or contact us.
+                It reflects the features currently available on this site.
+              </p>
 
-          <h3>Information you provide</h3>
-          <p>
-            The checkout on this website is a demonstration only. It asks for an email address, phone number and shipping address,
-            but does not send or save those details. No order is placed and no payment is taken. Please do not enter real personal
-            information in the demo checkout.
-          </p>
-          <p>
-            If you contact us by email, we receive the information and message you choose to include so we can respond.
-          </p>
+              <h3>Information you provide</h3>
+              <p>
+                The checkout on this website is a demonstration only. It asks for an email address, phone number and shipping address,
+                but does not send or save those details. No order is placed and no payment is taken. Please do not enter real personal
+                information in the demo checkout.
+              </p>
+              <p>
+                If you contact us by email, we receive the information and message you choose to include so we can respond.
+              </p>
 
-          <h3>Technical information and third parties</h3>
-          <p>
-            This site is hosted on GitHub Pages. The site also loads some fonts and images from third-party providers, including
-            Google Fonts and image hosts. Those providers may receive technical information, such as your IP address, when your
-            browser requests their content. Their own privacy policies apply to that information.
-          </p>
-          <p>
-            This site does not currently use customer accounts, online payment processing, analytics, or advertising tools.
-          </p>
+              <h3>Technical information and third parties</h3>
+              <p>
+                This site is hosted on GitHub Pages. The site also loads some fonts and images from third-party providers, including
+                Google Fonts and image hosts. Those providers may receive technical information, such as your IP address, when your
+                browser requests their content. Their own privacy policies apply to that information.
+              </p>
+              <p>
+                This site does not currently use customer accounts, online payment processing, analytics, or advertising tools.
+              </p>
 
-          <h3>Cookies</h3>
-          <p>
-            The site does not intentionally set analytics or advertising cookies. Your browser and hosting or content providers
-            may use technical storage or processes to deliver their services. You can manage cookies through your browser settings.
-          </p>
+              <h3>Cookies</h3>
+              <p>
+                The site does not intentionally set analytics or advertising cookies. Your browser and hosting or content providers
+                may use technical storage or processes to deliver their services. You can manage cookies through your browser settings.
+              </p>
 
-          <h3>Use, retention and security</h3>
-          <p>
-            We do not receive or retain information entered into the demo checkout. Information you send to us by email is used
-            to reply and is kept only as needed for that communication or to meet applicable obligations. We take reasonable care
-            with messages we receive, but email and internet communications cannot be guaranteed to be completely secure.
-          </p>
+              <h3>Use, retention and security</h3>
+              <p>
+                We do not receive or retain information entered into the demo checkout. Information you send to us by email is used
+                to reply and is kept only as needed for that communication or to meet applicable obligations. We take reasonable care
+                with messages we receive, but email and internet communications cannot be guaranteed to be completely secure.
+              </p>
 
-          <h3>Your choices and rights</h3>
-          <p>
-            Depending on where you live, you may have rights to access, correct or delete personal information, restrict or object
-            to certain processing, or request a copy of your information. Contact us to make a request; we may need to verify your
-            identity. You may also contact your local data protection authority.
-          </p>
+              <h3>Your choices and rights</h3>
+              <p>
+                Depending on where you live, you may have rights to access, correct or delete personal information, restrict or object
+                to certain processing, or request a copy of your information. Contact us to make a request; we may need to verify your
+                identity. You may also contact your local data protection authority.
+              </p>
 
-          <h3>Changes to this policy</h3>
-          <p>
-            We may update this policy when the site or our practices change. Any revision will be posted here with a new update date.
-          </p>
+              <h3>Changes to this policy</h3>
+              <p>
+                We may update this policy when the site or our practices change. Any revision will be posted here with a new update date.
+              </p>
 
-          <h3>Contact us</h3>
-          <p>
-            Questions or privacy requests? Email us at{' '}
-            <a href="mailto:contact@cattycreations.github.io">contact@cattycreations.github.io</a>.
-          </p>
-        </section>
+              <h3>Contact us</h3>
+              <p>
+                Questions or privacy requests? Email us at{' '}
+                <a href="mailto:contact@cattycreations.github.io">contact@cattycreations.github.io</a>.
+              </p>
+            </section>
+          </div>
+        )}
       </main>
 
       <footer className="footer">
@@ -705,7 +724,7 @@ function App() {
         </div>
         <div className="footer-links">
           <span>Shipping</span>
-          <a href="#privacy-policy">Privacy Policy</a>
+          <button type="button" onClick={() => setIsPrivacyPolicyOpen(true)}>Privacy Policy</button>
           <a href="mailto:contact@cattycreations.github.io">Contact</a>
         </div>
       </footer>

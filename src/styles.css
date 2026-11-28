@@ -1112,9 +1112,7 @@ button {
 }
 
 .privacy-policy {
-  margin-top: 40px;
   padding: 38px 44px;
-  scroll-margin-top: 120px;
   border: 1px solid var(--line);
   border-radius: 28px;
   background: rgba(255, 255, 255, 0.72);
@@ -1123,8 +1121,26 @@ button {
   line-height: 1.75;
 }
 
+.privacy-policy-overlay {
+  z-index: 32;
+}
+
+.privacy-policy-dialog {
+  position: relative;
+  width: min(820px, 100%);
+  max-height: min(760px, calc(100dvh - 48px));
+  overflow-y: auto;
+}
+
+.privacy-policy-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
 .privacy-policy-header {
   margin-bottom: 24px;
+  padding-right: 48px;
 }
 
 .privacy-policy-header h2 {
@@ -1314,12 +1330,22 @@ button {
   color: var(--muted);
 }
 
-.footer-links a {
+.footer-links a,
+.footer-links button {
   color: inherit;
   text-decoration: none;
 }
 
-.footer-links a:hover {
+.footer-links button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.footer-links a:hover,
+.footer-links button:hover {
   color: var(--text);
 }
 
@@ -1404,6 +1430,18 @@ button {
     max-height: 90dvh;
     padding: 22px 18px;
     border-radius: 22px 22px 0 0;
+  }
+
+  .privacy-policy-dialog {
+    width: 100%;
+    max-height: 90dvh;
+    padding: 32px 20px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .privacy-policy-close {
+    top: 14px;
+    right: 14px;
   }
 
   .product-detail-dialog {
