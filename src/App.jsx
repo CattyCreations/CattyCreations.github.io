@@ -626,13 +626,15 @@ function App() {
           </div>
         </section>}
 
-        <section className="about-section" id="about-us">
-          <p className="eyebrow accent">About Us</p>
-          <h3>Thoughtful gifts, curated with care</h3>
+        <section className="contact-section" id="contact-us">
+          <p className="eyebrow accent">Get in touch</p>
+          <h3>Contact Us</h3>
           <p>
-            Catty Creations brings together personalised gifts, curated reading bundles and premium fulfilment for growing brands.
-            From meaningful presents to reliable EU market support, every detail is designed to feel personal, intentional and memorable.
+            Have a question about our gifts or fulfilment services? We’d love to hear from you.
           </p>
+          <a className="contact-email" href="mailto:contact@cattycreations.github.io">
+            contact@cattycreations.github.io
+          </a>
         </section>
 
         {isPrivacyPolicyOpen && (
@@ -725,7 +727,9 @@ function App() {
         <div className="footer-links">
           <span>Shipping</span>
           <button type="button" onClick={() => setIsPrivacyPolicyOpen(true)}>Privacy Policy</button>
-          <a href="mailto:contact@cattycreations.github.io">Contact</a>
+          <a href="mailto:contact@cattycreations.github.io" aria-label="Email contact@cattycreations.github.io">
+            Contact Us: contact@cattycreations.github.io
+          </a>
         </div>
       </footer>
 
