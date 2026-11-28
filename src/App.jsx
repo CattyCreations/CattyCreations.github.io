@@ -94,13 +94,13 @@ const reasons = [
 
 const reviews = [
   {
-    text: 'A lovely little box full of cozy treats and thoughtful goodies. Everything inside made me smile!',
+    text: 'A lovely little box full of cozy surprises and thoughtful extras. Everything inside made me smile!',
     name: 'Roshan',
     image: 'https://cdn.shopify.com/s/files/1/0909/4067/0300/files/93B409FF-67C5-4B9E-A98C-A6C165AAA924_140x140.jpg?v=1776159703',
     imageAlt: 'Mystery reader box',
   },
   {
-    text: 'Such a charming package with excellent quality, and it arrived really quickly. I adored the book and sweet treats - it’s a wonderful gift for yourself or someone special.',
+    text: 'Such a charming package with excellent quality, and it arrived really quickly. I adored the book and its thoughtful extras - it’s a wonderful gift for yourself or someone special.',
     name: 'Elina',
     image: mysteryBookBundlePhoto,
     imageAlt: 'Mystery book bundle',
@@ -468,7 +468,7 @@ function App() {
             <p className="eyebrow accent">🎄 Limited holiday edition</p>
             <h3>Christmas Hamper</h3>
             <p className="hamper-intro">
-              The most special hamper of the year! A festive Christmas edition, perfect for treating yourself or someone you love.
+              The most special hamper of the year! A festive Christmas edition, perfect for giving to someone you love or enjoying yourself.
             </p>
 
             <div className="hamper-price">
