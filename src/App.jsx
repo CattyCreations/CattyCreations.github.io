@@ -624,8 +624,8 @@ function App() {
           <p>
             Have a question about our gifts or fulfilment services? We’d love to hear from you.
           </p>
-          <a className="contact-email" href="mailto:contact@cattycreations.github.io">
-            contact@cattycreations.github.io
+          <a className="contact-email" href="mailto:contact@cattycreations.eu">
+            contact@cattycreations.eu
           </a>
         </section>
 
@@ -704,7 +704,7 @@ function App() {
               <h3>Contact us</h3>
               <p>
                 Questions or privacy requests? Email us at{' '}
-                <a href="mailto:contact@cattycreations.github.io">contact@cattycreations.github.io</a>.
+                <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a>.
               </p>
             </section>
           </div>
@@ -718,8 +718,8 @@ function App() {
         </div>
         <div className="footer-links">
           <button type="button" onClick={() => setIsPrivacyPolicyOpen(true)}>Privacy Policy</button>
-          <a href="mailto:contact@cattycreations.github.io" aria-label="Email contact@cattycreations.github.io">
-            Contact Us: contact@cattycreations.github.io
+          <a href="mailto:contact@cattycreations.eu" aria-label="Email contact@cattycreations.eu">
+            Contact Us: contact@cattycreations.eu
           </a>
         </div>
       </footer>
