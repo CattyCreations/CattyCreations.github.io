@@ -90,6 +90,29 @@ const reasons = [
   'Curated book selections',
 ]
 
+const reviews = [
+  {
+    text: 'A perfectly delightful box of comfort and goodies! Everything is wonderful!',
+    name: 'Rahul',
+    image: 'https://cdn.shopify.com/s/files/1/0909/4067/0300/files/93B409FF-67C5-4B9E-A98C-A6C165AAA924_140x140.jpg?v=1776159703',
+    imageAlt: 'Mystery reader box',
+  },
+  {
+    text: 'The cutest package I have ever gotten! Super quality and arrived to me in Switzerland really quick! I loved the book I received and I liked the cute sweet treats! Amazing gift for yourself or someone dear to you',
+    name: 'Shreya',
+    image: 'https://cdn.shopify.com/s/files/1/0909/4067/0300/files/6493803C-0B80-459C-8C97-7204E8719250_140x140.jpg?v=1792488737',
+    imageAlt: 'Winter blind date with a book box',
+  },
+  {
+    text: 'Love it thankyou really looking forward to reading the book :)',
+    name: 'Christian',
+  },
+  {
+    text: 'It’s my 4th order and they don’t disappoint, such a personalized package with goodies and books I love, thankyou!',
+    name: 'Aislinn',
+  },
+]
+
 const sellers = [
   { title: 'EU market access', text: 'Unlock a fast path into Germany and the wider EU through a compliant, Germany-based fulfilment partner.' },
   { title: 'Full Brand Control', text: 'Keep ownership of your artwork, print setup and product variations while we handle production and packaging.' },
@@ -625,6 +648,21 @@ function App() {
             ))}
           </div>
         </section>}
+
+        <section className="reviews-section" aria-labelledby="reviews-title">
+          <h3 id="reviews-title">Reviews</h3>
+          <div className="review-grid">
+            {reviews.map((review) => (
+              <article className={review.image ? 'review-card has-image' : 'review-card'} key={review.name}>
+                <div>
+                  <p>{review.text}</p>
+                  <p className="review-author">{review.name}</p>
+                </div>
+                {review.image && <img src={review.image} alt={review.imageAlt} />}
+              </article>
+            ))}
+          </div>
+        </section>
 
         <section className="contact-section" id="contact-us">
           <p className="eyebrow accent">Get in touch</p>
