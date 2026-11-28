@@ -31,7 +31,7 @@ const products = [
     price: '€49.90',
     tag: 'Best seller',
     category: 'Gift Hampers',
-    image: christmasHamperPhoto,
+    image: newChristmasHamperPhoto,
     description: 'A festive reading hamper with a Secret Book, accessories, a tote and a candle.',
     bestseller: true,
   },
@@ -622,6 +622,15 @@ function App() {
             ))}
           </div>
         </section>}
+
+        <section className="about-section" id="about-us">
+          <p className="eyebrow accent">About Us</p>
+          <h3>Thoughtful gifts, curated with care</h3>
+          <p>
+            Catty Creations brings together personalised gifts, curated reading bundles and premium fulfilment for growing brands.
+            From meaningful presents to reliable EU market support, every detail is designed to feel personal, intentional and memorable.
+          </p>
+        </section>
       </main>
 
       <footer className="footer">
