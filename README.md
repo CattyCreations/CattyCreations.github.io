@@ -11,6 +11,9 @@ The site is deployed from the `main` branch using GitHub Actions:
 
 The published site is available at <https://cattycreations.github.io/>.
 
+The production build prerenders the storefront and `/studio/` to readable HTML
+before deployment, then hydrates those pages in the browser for interactive use.
+
 ## Design studio
 
 Visit `/studio/` to create a mug-wrap or tumbler design with stickers, uploaded

@@ -1,0 +1,38 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { renderPage } from '../.vite/prerender/entry-server.mjs'
+
+const template = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
+const storefront = {
+  path: '/',
+  title: 'Catty Creations | Personalised Gifts and Curated Finds',
+  description: 'Shop personalised mugs, tumblers, tote bags, thoughtful gift hampers and curated book finds from Catty Creations.',
+  canonical: 'https://cattycreations.eu/',
+}
+const studio = {
+  path: '/studio',
+  title: 'Design Studio | Catty Creations',
+  description: 'Create a custom mug wrap or tumbler design with stickers, text and your own SVG or PNG artwork. Download a transparent 300 DPI PNG.',
+  canonical: 'https://cattycreations.eu/studio/',
+}
+
+for (const page of [storefront, studio]) {
+  const markup = renderPage(page.path)
+  const html = template
+    .replace('<title>Catty Creations</title>', `<title>${page.title}</title>`)
+    .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${page.description}" />`)
+    .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${page.canonical}" />`)
+    .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${page.title}" />`)
+    .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${page.description}" />`)
+    .replace('<div id="root"></div>', `<div id="root">${markup}</div>`)
+
+  if (!html.includes(markup)) {
+    throw new Error(`Failed to prerender ${page.path}: root element was not found in the HTML template.`)
+  }
+
+  const output = page.path === '/'
+    ? new URL('../dist/index.html', import.meta.url)
+    : new URL('../dist/studio/index.html', import.meta.url)
+  if (page.path !== '/') await mkdir(new URL('../dist/studio/', import.meta.url), { recursive: true })
+  await writeFile(output, html)
+  console.log(`Prerendered ${page.path}`)
+}
