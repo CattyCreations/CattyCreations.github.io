@@ -42,6 +42,24 @@ const stickerGroups = [
       ['🪞', 'Mirror'], ['🪄', 'Magic wand'], ['💌', 'Love letter'], ['🎁', 'Gift'],
     ],
   },
+  {
+    name: 'Christmas',
+    stickers: [
+      ['🎄', 'Christmas tree', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="m64 15 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#e8aa45"/><path d="m64 34-24 31h14L34 83h18l-26 30h76L76 83h18L74 65h14z" fill="#38734c"/><circle cx="53" cy="68" r="4" fill="#f3c45f"/><circle cx="73" cy="81" r="4" fill="#d97869"/><circle cx="57" cy="98" r="4" fill="#d97869"/><path d="M57 113h14v11H57z" fill="#a66c49"/></svg>`],
+      ['🍃', 'Holly sprig', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="M22 104Q56 67 104 25" fill="none" stroke="#527b4c" stroke-width="7" stroke-linecap="round"/><path d="M35 88Q18 89 15 72q13 1 17-11 13 8 23 0 3 19-20 27Zm28-25Q43 60 49 43q12 7 21-1 9 13 21 9-5 18-28 12Zm28-28Q77 29 86 13q10 9 21 3 7 15 19 14-8 17-35 5Z" fill="#4d8754"/><circle cx="67" cy="89" r="10" fill="#c94d50"/><circle cx="86" cy="79" r="10" fill="#d65b53"/><circle cx="76" cy="68" r="10" fill="#b83d47"/><path d="m71 98 9 8m-9-8-10 2" stroke="#527b4c" stroke-width="3" stroke-linecap="round"/></svg>`],
+      ['❄️', 'Snowflake', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" stroke="#72a9c5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M64 14v100M21 39l86 50M21 89l86-50M64 14l-11 12m11-12 11 12M64 114l-11-12m11 12 11-12M21 39l16 1m-16-1 5 15m77 35-5-15m5 15-16-1M21 89l5-15m-5 15 16-1m61-49-16 1m16-1-5 15"/></svg>`],
+      ['🍬', 'Candy cane', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="M43 112V49a22 22 0 1 1 44 0v8" fill="none" stroke="#fff9f0" stroke-width="24" stroke-linecap="round"/><path d="M43 112V49a22 22 0 1 1 44 0v8" fill="none" stroke="#d95356" stroke-width="13" stroke-linecap="round" stroke-dasharray="15 18"/></svg>`],
+      ['🔔', 'Jingle bell', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="M47 29a17 17 0 0 1 34 0" fill="none" stroke="#d59d3c" stroke-width="8"/><path d="M64 24c-25 0-34 20-34 47 0 15-8 21-12 26h92c-4-5-12-11-12-26 0-27-9-47-34-47Z" fill="#e5b34d" stroke="#c28c2d" stroke-width="5" stroke-linejoin="round"/><path d="M49 101a15 15 0 0 0 30 0" fill="#c78e32"/><path d="M48 42c-8 10-9 22-9 34" fill="none" stroke="#f8dfa0" stroke-width="5" stroke-linecap="round"/></svg>`],
+      ['🎁', 'Ribbon gift', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="M20 53h88v62H20z" fill="#c95657"/><path d="M16 42h96v20H16z" fill="#e27670"/><path d="M56 42h16v73H56z" fill="#f3d37a"/><path d="M64 43C36 41 36 13 49 14c12 1 15 18 15 29Zm0 0c28-2 28-30 15-29-12 1-15 18-15 29Z" fill="none" stroke="#f3d37a" stroke-width="9" stroke-linecap="round"/></svg>`],
+      ['🍪', 'Gingerbread friend', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="M50 24a14 14 0 1 1 28 0c0 5-2 9-5 12l18 13a13 13 0 1 1-12 22l-5-4v24a13 13 0 1 1-26 0V67l-5 4a13 13 0 1 1-12-22l18-13c-3-3-5-7-5-12Z" fill="#bd8051" stroke="#9e613d" stroke-width="4"/><circle cx="54" cy="25" r="3" fill="#fff5df"/><circle cx="74" cy="25" r="3" fill="#fff5df"/><path d="M56 42q8 7 16 0M64 59v2m0 14v2m0 14v2" fill="none" stroke="#fff5df" stroke-width="5" stroke-linecap="round"/><path d="M53 105q11 8 22 0" fill="none" stroke="#fff5df" stroke-width="5" stroke-linecap="round"/></svg>`],
+      ['🧦', 'Christmas stocking', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="M44 21h49v60c0 19 20 20 18 34-2 15-34 16-52 8-17-8-26-22-15-40z" fill="#c95358"/><path d="M44 21h49v19H44z" fill="#fff4e8"/><path d="M54 82c-7 13-7 22-1 31" fill="none" stroke="#e9867b" stroke-width="7" stroke-linecap="round"/><path d="M70 18a10 10 0 1 1 20 0" fill="none" stroke="#9f694a" stroke-width="5"/></svg>`],
+      ['🦌', 'Reindeer', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="M44 48 32 22l-15-8m15 8-2 16M84 48l12-26 15-8m-15 8 2 16" fill="none" stroke="#956744" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 37c-24 0-37 18-34 44 2 22 15 35 34 35s32-13 34-35c3-26-10-44-34-44Z" fill="#bd8a60"/><ellipse cx="64" cy="91" rx="22" ry="15" fill="#f2d5b5"/><circle cx="52" cy="70" r="4" fill="#382a27"/><circle cx="76" cy="70" r="4" fill="#382a27"/><circle cx="64" cy="87" r="7" fill="#c85156"/></svg>`],
+      ['🌟', 'Christmas star', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="m64 10 14 34 36 2-28 23 9 35-31-20-31 20 9-35-28-23 36-2z" fill="#f0c85e" stroke="#d7a840" stroke-width="4" stroke-linejoin="round"/><path d="m64 25 8 27 28 2-22 17 7 27-21-16-21 16 7-27-22-17 28-2z" fill="#ffe59a"/></svg>`],
+      ['🕯️', 'Holiday candle', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="M64 13c-2 14-14 18-10 30 5 12 20 8 20-3 8 11 5 20-1 25H55c-12-9-8-24 1-34 7-7 8-12 8-18Z" fill="#efa94c"/><rect x="39" y="59" width="50" height="55" rx="4" fill="#d96e70"/><path d="M39 72h50v8H39z" fill="#f4d18c"/><path d="M32 113h64" stroke="#9a644a" stroke-width="7" stroke-linecap="round"/><path d="M54 90h20" stroke="#f6c1a8" stroke-width="5" stroke-linecap="round"/></svg>`],
+      ['❄️', 'Snow globe', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="M64 13a43 43 0 0 0-43 43c0 18 10 31 22 40h42c12-9 22-22 22-40a43 43 0 0 0-43-43Z" fill="#d9eef2" stroke="#78a9b5" stroke-width="5"/><rect x="37" y="94" width="54" height="18" rx="4" fill="#a96350"/><path d="M48 82h32v12H48z" fill="#c57b5c"/><path d="M64 43 68 53l11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z" fill="#e5b84f"/><circle cx="41" cy="50" r="3" fill="#fff"/><circle cx="86" cy="40" r="3" fill="#fff"/><circle cx="84" cy="72" r="3" fill="#fff"/><circle cx="47" cy="70" r="2" fill="#fff"/></svg>`],
+      ['🌿', 'Mistletoe', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><path d="M64 104V43m0 28C50 52 38 39 23 34m41 52c14-17 27-27 44-32" fill="none" stroke="#5d8050" stroke-width="5" stroke-linecap="round"/><ellipse cx="34" cy="38" rx="12" ry="22" transform="rotate(-48 34 38)" fill="#8dab72"/><ellipse cx="52" cy="55" rx="11" ry="20" transform="rotate(-42 52 55)" fill="#739765"/><ellipse cx="91" cy="60" rx="12" ry="22" transform="rotate(48 91 60)" fill="#8dab72"/><ellipse cx="75" cy="78" rx="11" ry="20" transform="rotate(42 75 78)" fill="#739765"/><circle cx="54" cy="90" r="9" fill="#f2e9da"/><circle cx="74" cy="92" r="9" fill="#fff4e7"/><path d="m55 19 9 8 9-8m-18 0 2-9m16 9-2-9" fill="none" stroke="#c95e59" stroke-width="4" stroke-linecap="round"/></svg>`],
+    ],
+  },
 ]
 
 const toInches = (centimeters) => centimeters / 2.54
@@ -194,7 +212,17 @@ function Studio() {
     })
   }, [objects, selectedId, previewHeight])
 
-  const addSticker = (sticker) => {
+  const addSticker = async (sticker) => {
+    let image
+    if (sticker.svg) {
+      try {
+        image = await loadSvgImage(sanitizeSvg(sticker.svg))
+      } catch (error) {
+        setUploadError(error instanceof Error ? error.message : 'The SVG sticker could not be opened.')
+        return
+      }
+    }
+
     const id = crypto.randomUUID()
     const index = objects.length
     setObjects((current) => [...current, {
@@ -202,6 +230,7 @@ function Studio() {
       type: 'sticker',
       value: sticker.emoji,
       name: sticker.name,
+      image,
       x: clamp(0.5 + ((index % 5) - 2) * 0.08, 0.12, 0.88),
       y: clamp(0.5 + (Math.floor(index / 5) % 3 - 1) * 0.12, 0.12, 0.88),
       size: 0.12,
@@ -390,11 +419,11 @@ function Studio() {
             ))}
           </div>
           <div className="studio-sticker-grid">
-            {stickerGroups.find((group) => group.name === activeGroup).stickers.map(([emoji, name]) => (
+            {stickerGroups.find((group) => group.name === activeGroup).stickers.map(([emoji, name, svg]) => (
               <button
                 className="studio-sticker"
                 key={name}
-                onClick={() => addSticker({ emoji, name })}
+                onClick={() => addSticker({ emoji, name, svg })}
                 type="button"
                 aria-label={`Add ${name} sticker`}
                 title={`Add ${name}`}
