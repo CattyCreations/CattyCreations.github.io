@@ -140,6 +140,13 @@ const loadSvgImage = (source) => new Promise((resolve, reject) => {
   image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`
 })
 
+const colorDistance = (pixels, first, second) => {
+  const red = pixels[first] - pixels[second]
+  const green = pixels[first + 1] - pixels[second + 1]
+  const blue = pixels[first + 2] - pixels[second + 2]
+  return Math.sqrt(red * red + green * green + blue * blue)
+}
+
 const pngToSvg = async (file) => {
   const buffer = await file.arrayBuffer()
   const signature = new Uint8Array(buffer, 0, Math.min(buffer.byteLength, 8))
@@ -156,19 +163,101 @@ const pngToSvg = async (file) => {
   }
 
   const { width, height } = bitmap
-  bitmap.close()
-  if (!width || !height || width > 12000 || height > 12000 || width * height > 40000000) {
-    throw new Error('This PNG has unsupported dimensions. Use an image under 40 megapixels.')
+  if (!width || !height || width > 12000 || height > 12000 || width * height > 8000000) {
+    bitmap.close()
+    throw new Error('This PNG has unsupported dimensions. Use an image under 8 megapixels.')
   }
 
-  const dataUrl = await new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(reader.result)
-    reader.onerror = () => reject(new Error('The PNG could not be read. Please try another file.'))
-    reader.readAsDataURL(file)
-  })
-  const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1)
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><image width="${width}" height="${height}" href="data:image/png;base64,${base64}"/></svg>`
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const context = canvas.getContext('2d', { willReadFrequently: true })
+  if (!context) {
+    bitmap.close()
+    throw new Error('Your browser could not process this PNG. Please try another browser.')
+  }
+
+  context.drawImage(bitmap, 0, 0)
+  bitmap.close()
+
+  let backgroundRemoved = false
+  try {
+    const imageData = context.getImageData(0, 0, width, height)
+    const { data } = imageData
+    const corners = [0, (width - 1) * 4, (height - 1) * width * 4, (height * width - 1) * 4]
+    const opaqueCorners = corners.filter((index) => data[index + 3] >= 250)
+    if (opaqueCorners.length === 0) {
+      return { svg: canvas.toDataURL('image/png'), backgroundRemoved: false }
+    }
+
+    let bestColor
+    let bestCount = 0
+    for (const candidate of opaqueCorners) {
+      const matchingCorners = opaqueCorners.filter((corner) => colorDistance(data, candidate, corner) <= 48)
+      if (matchingCorners.length > bestCount) {
+        bestCount = matchingCorners.length
+        bestColor = candidate
+      }
+    }
+    if (bestCount < 2) {
+      throw new Error('Could not identify a consistent background. Use a PNG with a solid background or existing transparency.')
+    }
+
+    const background = [data[bestColor], data[bestColor + 1], data[bestColor + 2]]
+    const visited = new Uint8Array(width * height)
+    const queue = new Uint32Array(width * height)
+    let head = 0
+    let tail = 0
+    const addPixel = (pixel) => {
+      if (visited[pixel]) return
+      const index = pixel * 4
+      if (data[index + 3] === 0) return
+      const red = data[index] - background[0]
+      const green = data[index + 1] - background[1]
+      const blue = data[index + 2] - background[2]
+      if (Math.sqrt(red * red + green * green + blue * blue) > 76) return
+      visited[pixel] = 1
+      queue[tail++] = pixel
+    }
+
+    for (let x = 0; x < width; x += 1) {
+      addPixel(x)
+      addPixel((height - 1) * width + x)
+    }
+    for (let y = 1; y < height - 1; y += 1) {
+      addPixel(y * width)
+      addPixel(y * width + width - 1)
+    }
+
+    while (head < tail) {
+      const pixel = queue[head++]
+      const x = pixel % width
+      const y = Math.floor(pixel / width)
+      const index = pixel * 4
+      const red = data[index] - background[0]
+      const green = data[index + 1] - background[1]
+      const blue = data[index + 2] - background[2]
+      const distance = Math.sqrt(red * red + green * green + blue * blue)
+      const edgeFade = Math.max(0, Math.min(1, (distance - 20) / 56))
+      data[index + 3] = Math.round(data[index + 3] * edgeFade)
+      backgroundRemoved ||= data[index + 3] === 0
+
+      if (x > 0) addPixel(pixel - 1)
+      if (x + 1 < width) addPixel(pixel + 1)
+      if (y > 0) addPixel(pixel - width)
+      if (y + 1 < height) addPixel(pixel + width)
+    }
+
+    context.putImageData(imageData, 0, 0)
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith('Could not identify')) throw error
+    if (error instanceof DOMException && error.name === 'SecurityError') {
+      throw new Error('This PNG could not be processed safely. Please try another image.')
+    }
+    throw error
+  }
+
+  return { svg: canvas.toDataURL('image/png'), backgroundRemoved }
 }
 
 function Studio() {
@@ -284,7 +373,8 @@ function Studio() {
       if (!['svg', 'png'].includes(extension) || file.size > 5 * 1024 * 1024) {
         throw new Error('Choose an SVG or PNG file smaller than 5 MB.')
       }
-      const svg = extension === 'png' ? await pngToSvg(file) : await file.text()
+      const pngResult = extension === 'png' ? await pngToSvg(file) : null
+      const svg = pngResult ? pngResult.svg : await file.text()
       const image = await loadSvgImage(sanitizeSvg(svg))
       const id = crypto.randomUUID()
       const name = file.name.replace(/\.(svg|png)$/i, '') || 'Custom sticker'
@@ -302,7 +392,11 @@ function Studio() {
       }])
       setSelectedId(id)
       setUploadError('')
-      setMessage('')
+      setMessage(pngResult
+        ? pngResult.backgroundRemoved
+          ? 'PNG background removed and converted to an SVG sticker.'
+          : 'PNG already had transparency; converted to an SVG sticker.'
+        : '')
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : 'The SVG could not be uploaded.')
     }
