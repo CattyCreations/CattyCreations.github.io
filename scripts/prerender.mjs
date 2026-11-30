@@ -17,7 +17,7 @@ const studio = {
 const fulfillment = {
   path: '/fulfillment-services',
   title: 'Fulfillment Services | Catty Creations',
-  description: 'Helping non-EU small businesses sell to EU customers with manufacturing, packing, delivery, and legal representation for EU packaging EPR requirements, while keeping full brand control.',
+  description: 'Helping businesses based outside the EU sell to EU customers with manufacturing, packing, delivery, and legal representation for EU packaging EPR requirements, while keeping full brand control.',
   canonical: 'https://cattycreations.eu/fulfillment-services/',
 }
 

@@ -162,7 +162,7 @@ function App({ initialTab = 'Catalogue' }) {
   const markets = useMemo(
     () => ({
       Catalogue: 'The best in personalised gifts, thoughtful bundles and heritage book finds.',
-      'Fulfillment Services': 'Your route into the EU market as a non-EU small business.',
+      'Fulfillment Services': 'Your route into the EU market as a business based outside the EU.',
     }),
     []
   )
@@ -385,7 +385,7 @@ function App({ initialTab = 'Catalogue' }) {
             <div className="seller-copy">
               <h3>Bring your non-EU business to EU customers</h3>
               <p>
-                We help small businesses based outside the EU sell to customers across the EU. We coordinate manufacturing, packing, and delivery, and act as your legal representative for EU packaging EPR requirements. You keep control of your brand and the products sold to your customers.
+                We help businesses based outside the EU sell to customers across the EU. We coordinate manufacturing, packing, and delivery, and act as your legal representative for EU packaging EPR requirements. You keep control of your brand and the products sold to your customers.
               </p>
               <ul className="seller-benefits">
                 {sellerBenefits.map((benefit) => (
@@ -402,7 +402,7 @@ function App({ initialTab = 'Catalogue' }) {
             <div className="seller-cards">
               <article className="seller-card">
                 <h4>Who it’s for</h4>
-                <p>Small businesses based outside the EU that want to reach EU customers while selling under their own brand.</p>
+                <p>Businesses based outside the EU that want to reach EU customers while selling under their own brand.</p>
               </article>
               <article className="seller-card">
                 <h4>What’s included</h4>
@@ -643,7 +643,7 @@ function App({ initialTab = 'Catalogue' }) {
           <p className="eyebrow accent">Get in touch</p>
           <h3>Contact Us</h3>
           <p>
-            Are you a small business outside the EU looking to sell to EU customers? Email us about your products, brand, and target markets.
+            Are you a business based outside the EU looking to sell to EU customers? Email us about your products, brand, and target markets.
           </p>
           <a className="contact-email" href="mailto:contact@cattycreations.eu">
             contact@cattycreations.eu

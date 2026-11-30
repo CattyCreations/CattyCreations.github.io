@@ -24,8 +24,8 @@ browser and are not uploaded.
 
 ## Fulfillment services
 
-Visit `/fulfillment-services/` for help entering the EU market as a small
-business based outside the EU. Services cover manufacturing, packing, delivery,
+Visit `/fulfillment-services/` for help entering the EU market as a business
+based outside the EU. Services cover manufacturing, packing, delivery,
 and legal representation for EU packaging EPR requirements, while you retain
 full control of your brand and products. There is no minimum order; typical
 turnaround is 3–4 days. Inquiries go to <mailto:contact@cattycreations.eu>.
