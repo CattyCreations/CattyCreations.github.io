@@ -103,7 +103,10 @@ const sanitizeSvg = (source) => {
         throw new Error('This SVG contains unsupported or unsafe content.')
       }
       if ((localName === 'href' || localName === 'src') && !value.startsWith('#')) {
-        throw new Error('SVG stickers cannot link to external files.')
+        const isEmbeddedPng = element.localName === 'image'
+          && localName === 'href'
+          && /^data:image\/png;base64,[a-z0-9+/]+={0,2}$/i.test(value)
+        if (!isEmbeddedPng) throw new Error('SVG stickers cannot link to external files.')
       }
       if (/url\(([^)]*)\)/gi.test(value)) {
         const urls = value.matchAll(/url\(([^)]*)\)/gi)
@@ -136,6 +139,37 @@ const loadSvgImage = (source) => new Promise((resolve, reject) => {
   image.onerror = () => reject(new Error('Your SVG could not be opened as an image.'))
   image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`
 })
+
+const pngToSvg = async (file) => {
+  const buffer = await file.arrayBuffer()
+  const signature = new Uint8Array(buffer, 0, Math.min(buffer.byteLength, 8))
+  const validSignature = [137, 80, 78, 71, 13, 10, 26, 10].every((byte, index) => signature[index] === byte)
+  if (!validSignature) {
+    throw new Error('This PNG does not look valid. Choose a working PNG image and try again.')
+  }
+
+  let bitmap
+  try {
+    bitmap = await createImageBitmap(new Blob([buffer], { type: 'image/png' }))
+  } catch {
+    throw new Error('This PNG could not be decoded. It may be damaged or use an unsupported format.')
+  }
+
+  const { width, height } = bitmap
+  bitmap.close()
+  if (!width || !height || width > 12000 || height > 12000 || width * height > 40000000) {
+    throw new Error('This PNG has unsupported dimensions. Use an image under 40 megapixels.')
+  }
+
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result)
+    reader.onerror = () => reject(new Error('The PNG could not be read. Please try another file.'))
+    reader.readAsDataURL(file)
+  })
+  const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1)
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><image width="${width}" height="${height}" href="data:image/png;base64,${base64}"/></svg>`
+}
 
 function Studio() {
   const [activeGroup, setActiveGroup] = useState('Florals')
@@ -246,12 +280,14 @@ function Studio() {
     if (!file) return
 
     try {
-      if (!file.name.toLowerCase().endsWith('.svg') || file.size > 5 * 1024 * 1024) {
-        throw new Error('Choose an SVG file smaller than 5 MB.')
+      const extension = file.name.split('.').pop().toLowerCase()
+      if (!['svg', 'png'].includes(extension) || file.size > 5 * 1024 * 1024) {
+        throw new Error('Choose an SVG or PNG file smaller than 5 MB.')
       }
-      const image = await loadSvgImage(sanitizeSvg(await file.text()))
+      const svg = extension === 'png' ? await pngToSvg(file) : await file.text()
+      const image = await loadSvgImage(sanitizeSvg(svg))
       const id = crypto.randomUUID()
-      const name = file.name.replace(/\.svg$/i, '') || 'Custom SVG'
+      const name = file.name.replace(/\.(svg|png)$/i, '') || 'Custom sticker'
       const index = objects.length
       setObjects((current) => [...current, {
         id,
@@ -438,18 +474,18 @@ function Studio() {
               ref={svgInputRef}
               className="studio-file-input"
               type="file"
-              accept=".svg,image/svg+xml"
+              accept=".svg,image/svg+xml,.png,image/png"
               onChange={handleSvgUpload}
-              aria-label="Upload a custom SVG sticker"
+              aria-label="Upload a custom SVG or PNG sticker"
             />
             <button
               className="studio-upload-button"
               type="button"
               onClick={() => svgInputRef.current?.click()}
             >
-              <span aria-hidden="true">＋</span> Upload custom SVG
+              <span aria-hidden="true">＋</span> Upload SVG or PNG
             </button>
-            <small>SVG file · up to 5 MB</small>
+            <small>SVG or PNG · up to 5 MB</small>
             {uploadError && <p className="studio-upload-error" role="alert">{uploadError}</p>}
           </div>
           <p className="studio-hint">Tap a sticker to add it. Drag it around on your design.</p>

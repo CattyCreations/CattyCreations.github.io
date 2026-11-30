@@ -14,8 +14,9 @@ The published site is available at <https://cattycreations.github.io/>.
 ## Design studio
 
 Visit `/studio/` to create a mug-wrap or tumbler design with stickers, uploaded
-SVG artwork and text, then download it as a transparent 300 DPI PNG. Designs
-are created in your browser and are not uploaded.
+SVG or PNG artwork and text, then download it as a transparent 300 DPI PNG.
+PNG artwork is embedded in an SVG for the editor. Designs are created in your
+browser and are not uploaded.
 
 ## Custom domain
 
