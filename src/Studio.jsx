@@ -44,9 +44,10 @@ const stickerGroups = [
   },
 ]
 
+const toInches = (centimeters) => centimeters / 2.54
 const presets = {
-  'Mug wrap': { width: 9.5, height: 4.25 },
-  'Skinny tumbler': { width: 9.3, height: 8.2 },
+  '11 oz mug wrap': { width: toInches(21.6), height: toInches(8.9) },
+  '16 oz tumbler wrap': { width: toInches(25), height: toInches(11) },
   'Mason jar tumbler': { width: 10, height: 4.5 },
   'Square sticker sheet': { width: 8, height: 8 },
 }
@@ -59,9 +60,9 @@ const toCentimeters = (inches) => Number((inches * 2.54).toFixed(1))
 
 function Studio() {
   const [activeGroup, setActiveGroup] = useState('Florals')
-  const [preset, setPreset] = useState('Mug wrap')
-  const [width, setWidth] = useState(presets['Mug wrap'].width)
-  const [height, setHeight] = useState(presets['Mug wrap'].height)
+  const [preset, setPreset] = useState('11 oz mug wrap')
+  const [width, setWidth] = useState(presets['11 oz mug wrap'].width)
+  const [height, setHeight] = useState(presets['11 oz mug wrap'].height)
   const [objects, setObjects] = useState([])
   const [selectedId, setSelectedId] = useState(null)
   const [text, setText] = useState('')
