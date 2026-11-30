@@ -180,6 +180,11 @@ const pngToSvg = async (file) => {
   context.drawImage(bitmap, 0, 0)
   bitmap.close()
 
+  const wrapPngAsSvg = () => {
+    const pngData = canvas.toDataURL('image/png')
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><image width="${width}" height="${height}" href="${pngData}"/></svg>`
+  }
+
   let backgroundRemoved = false
   try {
     const imageData = context.getImageData(0, 0, width, height)
@@ -187,7 +192,7 @@ const pngToSvg = async (file) => {
     const corners = [0, (width - 1) * 4, (height - 1) * width * 4, (height * width - 1) * 4]
     const opaqueCorners = corners.filter((index) => data[index + 3] >= 250)
     if (opaqueCorners.length === 0) {
-      return { svg: canvas.toDataURL('image/png'), backgroundRemoved: false }
+      return { svg: wrapPngAsSvg(), backgroundRemoved: false }
     }
 
     let bestColor
@@ -257,7 +262,7 @@ const pngToSvg = async (file) => {
     throw error
   }
 
-  return { svg: canvas.toDataURL('image/png'), backgroundRemoved }
+  return { svg: wrapPngAsSvg(), backgroundRemoved }
 }
 
 function Studio() {
