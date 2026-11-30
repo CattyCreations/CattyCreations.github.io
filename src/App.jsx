@@ -307,6 +307,7 @@ function App() {
               {tab}
             </button>
           ))}
+          <a className="nav-item" href="/studio/">Studio</a>
         </nav>
 
         <div className="nav-actions">

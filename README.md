@@ -10,3 +10,28 @@ The site is deployed from the `main` branch using GitHub Actions:
 2. Push a commit to `main`, or run the **Deploy to GitHub Pages** workflow manually.
 
 The published site is available at <https://cattycreations.github.io/>.
+
+## Design studio
+
+Visit `/studio/` to create a mug-wrap or tumbler design with stickers and text,
+then download it as a transparent 300 DPI PNG. Designs are created in your
+browser and are not uploaded.
+
+## Custom domain
+
+The site is configured for <https://cattycreations.eu/>.
+
+In the domain registrar's DNS settings, configure both the apex domain and `www`
+subdomain:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `cattycreations.github.io` |
+
+Then, in the GitHub repository, open **Settings > Pages** and verify
+`cattycreations.eu` as the custom domain. Enable **Enforce HTTPS** after DNS
+verification succeeds.
