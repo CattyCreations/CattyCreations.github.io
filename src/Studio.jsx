@@ -58,6 +58,67 @@ const allStickers = stickerGroups.flatMap((group) =>
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max)
 const toCentimeters = (inches) => Number((inches * 2.54).toFixed(1))
 
+const sanitizeSvg = (source) => {
+  const document = new DOMParser().parseFromString(source, 'image/svg+xml')
+  const root = document.documentElement
+  const blockedElements = new Set(['script', 'foreignobject', 'iframe', 'object', 'embed', 'audio', 'video', 'link', 'animate', 'animatemotion', 'animatetransform', 'set'])
+
+  if (document.doctype || !root || root.localName !== 'svg' || root.namespaceURI !== 'http://www.w3.org/2000/svg' || document.querySelector('parsererror')) {
+    throw new Error('Choose a valid SVG file.')
+  }
+
+  if ([...document.childNodes].some((node) => node.nodeType === Node.PROCESSING_INSTRUCTION_NODE)) {
+    throw new Error('This SVG contains unsupported instructions.')
+  }
+
+  const elements = [root, ...root.querySelectorAll('*')]
+  for (const element of elements) {
+    if (blockedElements.has(element.localName.toLowerCase())) {
+      throw new Error('This SVG contains unsupported or unsafe content.')
+    }
+
+    for (const attribute of element.attributes) {
+      const name = attribute.name.toLowerCase()
+      const localName = attribute.localName.toLowerCase()
+      const value = attribute.value.trim()
+      if (name.startsWith('on') || name === 'xml:base') {
+        throw new Error('This SVG contains unsupported or unsafe content.')
+      }
+      if ((localName === 'href' || localName === 'src') && !value.startsWith('#')) {
+        throw new Error('SVG stickers cannot link to external files.')
+      }
+      if (/url\(([^)]*)\)/gi.test(value)) {
+        const urls = value.matchAll(/url\(([^)]*)\)/gi)
+        for (const match of urls) {
+          const target = match[1].trim().replace(/^['"]|['"]$/g, '')
+          if (!target.startsWith('#')) {
+            throw new Error('SVG stickers cannot load external files.')
+          }
+        }
+      }
+      if (/@import|expression\s*\(/i.test(value)) {
+        throw new Error('This SVG contains unsupported or unsafe content.')
+      }
+    }
+  }
+
+  for (const style of root.querySelectorAll('style')) {
+    const css = style.textContent || ''
+    if (/@import|url\((?!\s*['"]?#)/i.test(css) || /expression\s*\(/i.test(css)) {
+      throw new Error('SVG stickers cannot load external files.')
+    }
+  }
+
+  return new XMLSerializer().serializeToString(root)
+}
+
+const loadSvgImage = (source) => new Promise((resolve, reject) => {
+  const image = new Image()
+  image.onload = () => resolve(image)
+  image.onerror = () => reject(new Error('Your SVG could not be opened as an image.'))
+  image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`
+})
+
 function Studio() {
   const [activeGroup, setActiveGroup] = useState('Florals')
   const [preset, setPreset] = useState('11 oz mug wrap')
@@ -68,7 +129,9 @@ function Studio() {
   const [text, setText] = useState('')
   const [textColor, setTextColor] = useState('#8d5e4d')
   const [message, setMessage] = useState('')
+  const [uploadError, setUploadError] = useState('')
   const canvasRef = useRef(null)
+  const svgInputRef = useRef(null)
   const dragRef = useRef(null)
   const selected = objects.find((object) => object.id === selectedId)
   const aspectRatio = width / height
@@ -98,18 +161,30 @@ function Studio() {
       context.rotate((object.rotation * Math.PI) / 180)
       context.textAlign = 'center'
       context.textBaseline = 'middle'
-      context.font = `${fontSize}px ${object.type === 'text' ? 'Georgia, serif' : '"Apple Color Emoji", "Segoe UI Emoji", sans-serif'}`
-      context.fillStyle = object.color || '#2a1f1a'
-      if (object.type === 'text') {
-        context.fillText(object.value, 0, 0, previewWidth * 0.8)
+      let boxWidth
+      let boxHeight
+      if (object.image) {
+        const imageAspect = object.image.naturalWidth / object.image.naturalHeight
+        const imageWidth = imageAspect >= 1 ? fontSize : fontSize * imageAspect
+        const imageHeight = imageAspect >= 1 ? fontSize / imageAspect : fontSize
+        context.drawImage(object.image, -imageWidth / 2, -imageHeight / 2, imageWidth, imageHeight)
+        boxWidth = imageWidth + 22
+        boxHeight = imageHeight + 22
       } else {
-        context.fillText(object.value, 0, 0)
+        context.font = `${fontSize}px ${object.type === 'text' ? 'Georgia, serif' : '"Apple Color Emoji", "Segoe UI Emoji", sans-serif'}`
+        context.fillStyle = object.color || '#2a1f1a'
+        if (object.type === 'text') {
+          context.fillText(object.value, 0, 0, previewWidth * 0.8)
+        } else {
+          context.fillText(object.value, 0, 0)
+        }
+
+        const bounds = context.measureText(object.value)
+        boxWidth = Math.max(bounds.width, fontSize) + 22
+        boxHeight = fontSize + 22
       }
 
       if (object.id === selectedId) {
-        const bounds = context.measureText(object.value)
-        const boxWidth = Math.max(bounds.width, fontSize) + 22
-        const boxHeight = fontSize + 22
         context.strokeStyle = '#b96f52'
         context.lineWidth = 3
         context.setLineDash([9, 7])
@@ -134,6 +209,38 @@ function Studio() {
     }])
     setSelectedId(id)
     setMessage('')
+  }
+
+  const handleSvgUpload = async (event) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    try {
+      if (!file.name.toLowerCase().endsWith('.svg') || file.size > 5 * 1024 * 1024) {
+        throw new Error('Choose an SVG file smaller than 5 MB.')
+      }
+      const image = await loadSvgImage(sanitizeSvg(await file.text()))
+      const id = crypto.randomUUID()
+      const name = file.name.replace(/\.svg$/i, '') || 'Custom SVG'
+      const index = objects.length
+      setObjects((current) => [...current, {
+        id,
+        type: 'sticker',
+        value: name,
+        name,
+        image,
+        x: clamp(0.5 + ((index % 5) - 2) * 0.08, 0.12, 0.88),
+        y: clamp(0.5 + (Math.floor(index / 5) % 3 - 1) * 0.12, 0.12, 0.88),
+        size: 0.16,
+        rotation: 0,
+      }])
+      setSelectedId(id)
+      setUploadError('')
+      setMessage('')
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : 'The SVG could not be uploaded.')
+    }
   }
 
   const addText = (event) => {
@@ -205,9 +312,17 @@ function Studio() {
       context.rotate((object.rotation * Math.PI) / 180)
       context.textAlign = 'center'
       context.textBaseline = 'middle'
-      context.font = `${Math.max(1, Math.round(object.size * output.width))}px ${object.type === 'text' ? 'Georgia, serif' : '"Apple Color Emoji", "Segoe UI Emoji", sans-serif'}`
-      context.fillStyle = object.color || '#2a1f1a'
-      context.fillText(object.value, 0, 0, output.width * 0.8)
+      const size = Math.max(1, Math.round(object.size * output.width))
+      if (object.image) {
+        const imageAspect = object.image.naturalWidth / object.image.naturalHeight
+        const imageWidth = imageAspect >= 1 ? size : size * imageAspect
+        const imageHeight = imageAspect >= 1 ? size / imageAspect : size
+        context.drawImage(object.image, -imageWidth / 2, -imageHeight / 2, imageWidth, imageHeight)
+      } else {
+        context.font = `${size}px ${object.type === 'text' ? 'Georgia, serif' : '"Apple Color Emoji", "Segoe UI Emoji", sans-serif'}`
+        context.fillStyle = object.color || '#2a1f1a'
+        context.fillText(object.value, 0, 0, output.width * 0.8)
+      }
       context.restore()
     })
 
@@ -288,6 +403,25 @@ function Studio() {
                 <small>{name}</small>
               </button>
             ))}
+          </div>
+          <div className="studio-upload-control">
+            <input
+              ref={svgInputRef}
+              className="studio-file-input"
+              type="file"
+              accept=".svg,image/svg+xml"
+              onChange={handleSvgUpload}
+              aria-label="Upload a custom SVG sticker"
+            />
+            <button
+              className="studio-upload-button"
+              type="button"
+              onClick={() => svgInputRef.current?.click()}
+            >
+              <span aria-hidden="true">＋</span> Upload custom SVG
+            </button>
+            <small>SVG file · up to 5 MB</small>
+            {uploadError && <p className="studio-upload-error" role="alert">{uploadError}</p>}
           </div>
           <p className="studio-hint">Tap a sticker to add it. Drag it around on your design.</p>
         </aside>
