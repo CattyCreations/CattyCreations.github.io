@@ -55,6 +55,7 @@ const allStickers = stickerGroups.flatMap((group) =>
   group.stickers.map(([emoji, name]) => ({ emoji, name, category: group.name }))
 )
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max)
+const toCentimeters = (inches) => Number((inches * 2.54).toFixed(1))
 
 function Studio() {
   const [activeGroup, setActiveGroup] = useState('Florals')
@@ -217,7 +218,7 @@ function Studio() {
       const url = URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
-      link.download = `catty-studio-${width}x${height}in-300dpi.png`
+      link.download = `catty-studio-${toCentimeters(width)}x${toCentimeters(height)}cm-300dpi.png`
       link.click()
       URL.revokeObjectURL(url)
       setMessage('Your transparent PNG is ready to print.')
@@ -421,38 +422,41 @@ function Studio() {
             </select>
             <div className="studio-dimensions">
               <label>
-                Width <span>in</span>
+                Width <span>cm</span>
                 <input
                   type="number"
-                  min="1"
-                  max="14"
+                  min="2.5"
+                  max="35.6"
                   step="0.1"
-                  value={width}
+                  value={toCentimeters(width)}
                   onChange={(event) => {
                     setPreset('Custom size')
-                    setWidth(clamp(Number(event.target.value) || 1, 1, 14))
+                    setWidth(clamp((Number(event.target.value) || 2.54) / 2.54, 1, 14))
                   }}
-                  aria-label="Artwork width in inches"
+                  aria-label="Artwork width in centimeters"
                 />
               </label>
               <span className="studio-dimensions-times">×</span>
               <label>
-                Height <span>in</span>
+                Height <span>cm</span>
                 <input
                   type="number"
-                  min="1"
-                  max="14"
+                  min="2.5"
+                  max="35.6"
                   step="0.1"
-                  value={height}
+                  value={toCentimeters(height)}
                   onChange={(event) => {
                     setPreset('Custom size')
-                    setHeight(clamp(Number(event.target.value) || 1, 1, 14))
+                    setHeight(clamp((Number(event.target.value) || 2.54) / 2.54, 1, 14))
                   }}
-                  aria-label="Artwork height in inches"
+                  aria-label="Artwork height in centimeters"
                 />
               </label>
             </div>
-            <p className="studio-size-note">Sized for print at 300 DPI. Choose a custom size for your blank.</p>
+            <p className="studio-size-note">
+              Sized for print at 300 DPI · {toCentimeters(width)} × {toCentimeters(height)} cm.
+              {' '}Choose a custom size for your blank.
+            </p>
           </div>
 
           <div className="studio-export-card">
