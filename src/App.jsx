@@ -112,12 +112,11 @@ const reviews = [
 ]
 
 const sellerBenefits = [
-  'Launch into the EU market with Germany-based fulfilment support',
-  'Retain full creative control over design, artwork, and product variations',
-  'Build custom print-on-demand collections without handling local logistics',
-  'Review quality and pack accuracy before each order ships',
-  'Offer premium gift bundles, personalisation and branded packaging',
-  'Act as your EU EPR legal representative for packaging compliance, with shipping coordination support',
+  'EU market-entry support for small businesses based outside the EU',
+  'Manufacturing, packing, and delivery coordinated for your products',
+  'Legal representation for EU packaging EPR requirements',
+  'Keep full control of your brand, designs, and product choices',
+  'Pre-shipment checks for print quality and order accuracy',
 ]
 
 const tabs = ['Catalogue', 'Fulfillment Services']
@@ -163,7 +162,7 @@ function App({ initialTab = 'Catalogue' }) {
   const markets = useMemo(
     () => ({
       Catalogue: 'The best in personalised gifts, thoughtful bundles and heritage book finds.',
-      'Fulfillment Services': 'Germany-based production and fulfillment support for brands, bulk orders, and event gifting.',
+      'Fulfillment Services': 'Your route into the EU market as a non-EU small business.',
     }),
     []
   )
@@ -334,7 +333,7 @@ function App({ initialTab = 'Catalogue' }) {
             <h2>{markets[activeTab]}</h2>
             <p className="subtext">
               {activeTab === 'Fulfillment Services'
-                ? 'For B2B brands, event gifting, and bulk orders: production, packaging, and Germany-based EU fulfillment.'
+                ? 'We handle manufacturing, packing, delivery, and EU packaging EPR representation—while you keep full control of your brand and products.'
                 : 'Personalised mugs, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.'}
             </p>
             <div className="cta-row">
@@ -384,9 +383,9 @@ function App({ initialTab = 'Catalogue' }) {
         {activeTab === 'Fulfillment Services' && (
           <section className="seller-panel" id="seller-panel">
             <div className="seller-copy">
-              <h3>Fulfillment for brands, events, and bulk orders</h3>
+              <h3>Bring your non-EU business to EU customers</h3>
               <p>
-                Get support with print-on-demand production, packaging, and Germany-based fulfillment for orders serving Germany and the wider EU. Keep control of your brand and product variations, with pre-shipment quality checks.
+                We help small businesses based outside the EU sell to customers across the EU. We coordinate manufacturing, packing, and delivery, and act as your legal representative for EU packaging EPR requirements. You keep control of your brand and the products sold to your customers.
               </p>
               <ul className="seller-benefits">
                 {sellerBenefits.map((benefit) => (
@@ -403,28 +402,29 @@ function App({ initialTab = 'Catalogue' }) {
             <div className="seller-cards">
               <article className="seller-card">
                 <h4>Who it’s for</h4>
-                <p>B2B brands growing into the EU, teams planning event gifts, and businesses placing bulk gifting or product orders.</p>
+                <p>Small businesses based outside the EU that want to reach EU customers while selling under their own brand.</p>
               </article>
               <article className="seller-card">
                 <h4>What’s included</h4>
                 <ul className="seller-service-list">
-                  <li>Print-on-demand production and product setup</li>
-                  <li>Packaging and brand-controlled product options</li>
-                  <li>Germany-based fulfillment and EU shipping coordination</li>
+                  <li>Manufacturing to your product requirements</li>
+                  <li>Packing and delivery to your EU customers</li>
+                  <li>Legal representation for EU packaging EPR requirements</li>
+                  <li>Your brand and product choices stay under your control</li>
                   <li>Pre-shipment quality checks</li>
                 </ul>
               </article>
               <article className="seller-card">
                 <h4>Minimums &amp; turnaround</h4>
                 <p><strong>No minimum order.</strong></p>
-                <p>Typical turnaround is <strong>3–4 days</strong>. We’ll confirm timing for your project.</p>
+                <p>Typical turnaround is <strong>3–4 days</strong>. We’ll confirm the schedule and delivery timing for your project.</p>
                 <a
                   className="seller-inquiry-link"
                   href="mailto:contact@cattycreations.eu?subject=Fulfillment%20Services%20Inquiry"
                 >
                   Ask about your project <span aria-hidden="true">↗</span>
                 </a>
-                <p className="seller-inquiry-note">Include the products, quantity if known, destination, and date you need them.</p>
+                <p className="seller-inquiry-note">Tell us about your products, brand, target EU countries, and ideal launch date.</p>
               </article>
             </div>
           </section>
@@ -643,7 +643,7 @@ function App({ initialTab = 'Catalogue' }) {
           <p className="eyebrow accent">Get in touch</p>
           <h3>Contact Us</h3>
           <p>
-            For product questions, B2B fulfillment, event gifting, or bulk orders, email us and tell us a little about your project.
+            Are you a small business outside the EU looking to sell to EU customers? Email us about your products, brand, and target markets.
           </p>
           <a className="contact-email" href="mailto:contact@cattycreations.eu">
             contact@cattycreations.eu

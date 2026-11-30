@@ -17,7 +17,7 @@ const studio = {
 const fulfillment = {
   path: '/fulfillment-services',
   title: 'Fulfillment Services | Catty Creations',
-  description: 'Germany-based production and fulfillment for B2B brands, event gifting, and bulk orders. No minimum order; typical turnaround is 3–4 days.',
+  description: 'Helping non-EU small businesses sell to EU customers with manufacturing, packing, delivery, and legal representation for EU packaging EPR requirements, while keeping full brand control.',
   canonical: 'https://cattycreations.eu/fulfillment-services/',
 }
 
