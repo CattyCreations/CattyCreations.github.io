@@ -111,12 +111,6 @@ const reviews = [
   },
 ]
 
-const sellers = [
-  { title: 'EU market access', text: 'Unlock a fast path into Germany and the wider EU through a compliant, Germany-based fulfilment partner.' },
-  { title: 'Full Brand Control', text: 'Keep ownership of your artwork, print setup and product variations while we handle production and packaging.' },
-  { title: 'Pre-shipment quality checks', text: 'Every item can be checked before dispatch to confirm print quality, pack accuracy and order completeness.' },
-]
-
 const sellerBenefits = [
   'Launch into the EU market with Germany-based fulfilment support',
   'Retain full creative control over design, artwork, and product variations',
@@ -131,8 +125,8 @@ const productFilters = ['All', 'Mugs', 'Tumblers', 'Tote Bags', 'Gift Hampers', 
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
 
-function App() {
-  const [activeTab, setActiveTab] = useState('Catalogue')
+function App({ initialTab = 'Catalogue' }) {
+  const [activeTab, setActiveTab] = useState(initialTab)
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
@@ -169,7 +163,7 @@ function App() {
   const markets = useMemo(
     () => ({
       Catalogue: 'The best in personalised gifts, thoughtful bundles and heritage book finds.',
-      'Fulfillment Services': 'Built for non-EU businesses that want fulfilment, packaging and EU market readiness in Germany.',
+      'Fulfillment Services': 'Germany-based production and fulfillment support for brands, bulk orders, and event gifting.',
     }),
     []
   )
@@ -184,8 +178,8 @@ function App() {
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const scrollToSellerPanel = () => {
-    document.getElementById('seller-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const scrollToFulfillmentDetails = () => {
+    document.getElementById('fulfillment-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   const browseCategory = (category) => {
@@ -291,22 +285,30 @@ function App() {
             <img className="brand-logo" src={logoPhoto} alt="" />
           </div>
           <div>
-            <p className="eyebrow">Gifted finds</p>
             <h1>Catty Creations</h1>
           </div>
         </a>
 
         <nav className="main-nav" aria-label="Main navigation">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              className={activeTab === tab ? 'nav-item active' : 'nav-item'}
-              onClick={() => setActiveTab(tab)}
-              type="button"
-            >
-              {tab}
-            </button>
-          ))}
+          {tabs.map((tab) => {
+            const className = activeTab === tab ? 'nav-item active' : 'nav-item'
+            if (tab === 'Fulfillment Services') {
+              return <a key={tab} className={className} href="/fulfillment-services/">{tab}</a>
+            }
+            if (initialTab === 'Fulfillment Services') {
+              return <a key={tab} className={className} href="/">{tab}</a>
+            }
+            return (
+              <button
+                key={tab}
+                className={className}
+                onClick={() => setActiveTab(tab)}
+                type="button"
+              >
+                {tab}
+              </button>
+            )
+          })}
         </nav>
 
         <div className="nav-actions">
@@ -332,16 +334,16 @@ function App() {
             <h2>{markets[activeTab]}</h2>
             <p className="subtext">
               {activeTab === 'Fulfillment Services'
-                ? 'Bring your brand to Germany and the EU with fulfilment, packaging and operational support.'
+                ? 'For B2B brands, event gifting, and bulk orders: production, packaging, and Germany-based EU fulfillment.'
                 : 'Personalised mugs, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.'}
             </p>
             <div className="cta-row">
               <button
                 className="primary-button large"
                 type="button"
-                onClick={activeTab === 'Fulfillment Services' ? scrollToSellerPanel : scrollToCatalog}
+                onClick={activeTab === 'Fulfillment Services' ? scrollToFulfillmentDetails : scrollToCatalog}
               >
-                {activeTab === 'Fulfillment Services' ? 'Explore seller benefits' : 'Shop the collection'}
+                {activeTab === 'Fulfillment Services' ? 'See service details' : 'Shop the collection'}
               </button>
             </div>
 
@@ -382,9 +384,9 @@ function App() {
         {activeTab === 'Fulfillment Services' && (
           <section className="seller-panel" id="seller-panel">
             <div className="seller-copy">
-              <h3>Sell into Germany and the EU with confidence</h3>
+              <h3>Fulfillment for brands, events, and bulk orders</h3>
               <p>
-                We are building a unified marketplace for premium print-on-demand products, curated book finds, and seller brands — with Germany as the home base for EU-ready fulfilment, customer confidence and operational support.
+                Get support with print-on-demand production, packaging, and Germany-based fulfillment for orders serving Germany and the wider EU. Keep control of your brand and product variations, with pre-shipment quality checks.
               </p>
               <ul className="seller-benefits">
                 {sellerBenefits.map((benefit) => (
@@ -396,15 +398,34 @@ function App() {
         )}
 
         {activeTab === 'Fulfillment Services' && (
-          <section className="seller-support">
-            <h3>Seller support</h3>
+          <section className="seller-support" id="fulfillment-details">
+            <h3>Fulfillment, clearly</h3>
             <div className="seller-cards">
-              {sellers.map((seller) => (
-                <article key={seller.title} className="seller-card">
-                  <h4>{seller.title}</h4>
-                  <p>{seller.text}</p>
-                </article>
-              ))}
+              <article className="seller-card">
+                <h4>Who it’s for</h4>
+                <p>B2B brands growing into the EU, teams planning event gifts, and businesses placing bulk gifting or product orders.</p>
+              </article>
+              <article className="seller-card">
+                <h4>What’s included</h4>
+                <ul className="seller-service-list">
+                  <li>Print-on-demand production and product setup</li>
+                  <li>Packaging and brand-controlled product options</li>
+                  <li>Germany-based fulfillment and EU shipping coordination</li>
+                  <li>Pre-shipment quality checks</li>
+                </ul>
+              </article>
+              <article className="seller-card">
+                <h4>Minimums &amp; turnaround</h4>
+                <p><strong>No minimum order.</strong></p>
+                <p>Typical turnaround is <strong>3–4 days</strong>. We’ll confirm timing for your project.</p>
+                <a
+                  className="seller-inquiry-link"
+                  href="mailto:contact@cattycreations.eu?subject=Fulfillment%20Services%20Inquiry"
+                >
+                  Ask about your project <span aria-hidden="true">↗</span>
+                </a>
+                <p className="seller-inquiry-note">Include the products, quantity if known, destination, and date you need them.</p>
+              </article>
             </div>
           </section>
         )}
@@ -622,7 +643,7 @@ function App() {
           <p className="eyebrow accent">Get in touch</p>
           <h3>Contact Us</h3>
           <p>
-            Have a question about our gifts or fulfilment services? We’d love to hear from you.
+            For product questions, B2B fulfillment, event gifting, or bulk orders, email us and tell us a little about your project.
           </p>
           <a className="contact-email" href="mailto:contact@cattycreations.eu">
             contact@cattycreations.eu

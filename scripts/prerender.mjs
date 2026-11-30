@@ -14,8 +14,14 @@ const studio = {
   description: 'Create a custom mug wrap or tumbler design with stickers, text and your own SVG or PNG artwork. Download a transparent 300 DPI PNG.',
   canonical: 'https://cattycreations.eu/studio/',
 }
+const fulfillment = {
+  path: '/fulfillment-services',
+  title: 'Fulfillment Services | Catty Creations',
+  description: 'Germany-based production and fulfillment for B2B brands, event gifting, and bulk orders. No minimum order; typical turnaround is 3–4 days.',
+  canonical: 'https://cattycreations.eu/fulfillment-services/',
+}
 
-for (const page of [storefront, studio]) {
+for (const page of [storefront, studio, fulfillment]) {
   const markup = renderPage(page.path)
   const html = template
     .replace('<title>Catty Creations</title>', `<title>${page.title}</title>`)
@@ -31,8 +37,8 @@ for (const page of [storefront, studio]) {
 
   const output = page.path === '/'
     ? new URL('../dist/index.html', import.meta.url)
-    : new URL('../dist/studio/index.html', import.meta.url)
-  if (page.path !== '/') await mkdir(new URL('../dist/studio/', import.meta.url), { recursive: true })
+    : new URL(`../dist${page.path}/index.html`, import.meta.url)
+  if (page.path !== '/') await mkdir(new URL(`../dist${page.path}/`, import.meta.url), { recursive: true })
   await writeFile(output, html)
   console.log(`Prerendered ${page.path}`)
 }

@@ -11,8 +11,9 @@ The site is deployed from the `main` branch using GitHub Actions:
 
 The published site is available at <https://cattycreations.github.io/>.
 
-The production build prerenders the storefront and `/studio/` to readable HTML
-before deployment, then hydrates those pages in the browser for interactive use.
+The production build prerenders the storefront, `/studio/`, and
+`/fulfillment-services/` to readable HTML before deployment, then hydrates those
+pages in the browser for interactive use.
 
 ## Design studio
 
@@ -20,6 +21,13 @@ Visit `/studio/` to create a mug-wrap or tumbler design with stickers, uploaded
 SVG or PNG artwork and text, then download it as a transparent 300 DPI PNG.
 PNG artwork is embedded in an SVG for the editor. Designs are created in your
 browser and are not uploaded.
+
+## Fulfillment services
+
+Visit `/fulfillment-services/` for production and Germany-based EU fulfillment
+for B2B brands, event gifting, and bulk orders. There is no minimum order;
+typical turnaround is 3–4 days. Inquiries go to
+<mailto:contact@cattycreations.eu>.
 
 ## Custom domain
 

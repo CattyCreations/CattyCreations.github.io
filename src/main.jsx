@@ -4,9 +4,15 @@ import App from './App'
 import Studio from './Studio'
 import './styles.css'
 
+const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
+const isStudioPage = pathname === '/studio'
+const isFulfillmentPage = pathname === '/fulfillment-services'
+
 hydrateRoot(
   document.getElementById('root'),
   <React.StrictMode>
-    {window.location.pathname.replace(/\/+$/, '') === '/studio' ? <Studio /> : <App />}
+    {isStudioPage
+      ? <Studio />
+      : <App initialTab={isFulfillmentPage ? 'Fulfillment Services' : 'Catalogue'} />}
   </React.StrictMode>
 )
