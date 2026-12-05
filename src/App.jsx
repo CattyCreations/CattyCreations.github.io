@@ -47,6 +47,7 @@ const products = [
     price: '€19.00',
     category: 'Mugs',
     image: mugsCategoryPhoto,
+    description: 'A classic mug for coffee, tea and other everyday drinks.',
     bestseller: true,
   },
   {
@@ -55,6 +56,7 @@ const products = [
     price: '€22.00',
     category: 'Tumblers',
     image: tumblersCategoryPhoto,
+    description: 'A classic tumbler for enjoying your favorite drinks.',
     bestseller: true,
   },
   {
@@ -76,6 +78,7 @@ const products = [
     price: '€24.00',
     category: 'Tote Bags',
     image: toteCategoryPhoto,
+    description: 'A practical tote bag for carrying everyday essentials.',
     bestseller: true,
   },
   {
@@ -85,7 +88,7 @@ const products = [
     tag: 'Limited Edition',
     category: 'Gift Hampers',
     image: newChristmasHamperPhoto,
-    description: 'A festive Secret Book gift set with a Christmas tumbler, reading tote, cookie-scented candle and seasonal accessories.',
+    description: 'A festive Secret Book gift set with reading accessories, a glass tumbler and straw, straw cleaner, coaster, tote bag and candle.',
     asksGenre: true,
     asksLanguage: true,
   },
@@ -160,9 +163,7 @@ function App({ initialTab = 'Catalogue' }) {
   const [personalisationPhoto, setPersonalisationPhoto] = useState(null)
   const [mysteryGenre, setMysteryGenre] = useState('')
   const [selectedProductLanguage, setSelectedProductLanguage] = useState('')
-  const [hamperQuantity, setHamperQuantity] = useState(1)
-  const [hamperGenre, setHamperGenre] = useState('')
-  const [hamperLanguage, setHamperLanguage] = useState('')
+  const [selectedProductQuantity, setSelectedProductQuantity] = useState(1)
   const [showBestsellers, setShowBestsellers] = useState(false)
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
@@ -316,6 +317,7 @@ function App({ initialTab = 'Catalogue' }) {
     setPersonalisationPhoto(null)
     setMysteryGenre('')
     setSelectedProductLanguage('')
+    setSelectedProductQuantity(1)
     setSelectedProduct(product)
   }
 
@@ -325,6 +327,7 @@ function App({ initialTab = 'Catalogue' }) {
     setPersonalisationPhoto(null)
     setMysteryGenre('')
     setSelectedProductLanguage('')
+    setSelectedProductQuantity(1)
   }
 
   const addToCart = (product, options = [], quantityToAdd = 1) => {
@@ -332,16 +335,6 @@ function App({ initialTab = 'Catalogue' }) {
     setCheckoutCanceled(false)
     setCheckoutError('')
     setCartItems((currentItems) => addItemToCart(currentItems, product, options, quantityToAdd))
-  }
-
-  const addChristmasHamperToCart = () => {
-    const hamper = products.find((product) => product.id === 11)
-    const options = [
-      hamperGenre && `Genre: ${hamperGenre}`,
-      hamperLanguage && `Language: ${hamperLanguage}`,
-    ].filter(Boolean)
-
-    addToCart(hamper, options, hamperQuantity)
   }
 
   const shareChristmasHamper = async () => {
@@ -665,46 +658,13 @@ function App({ initialTab = 'Catalogue' }) {
               </ul>
             </div>
 
-            <div className="hamper-form">
-              <label>
-                Choose the genre
-                <select value={hamperGenre} onChange={(event) => setHamperGenre(event.target.value)}>
-                  <option value="">Select</option>
-                  <option>Romance 💕</option>
-                  <option>Suspense 🕵️‍♀️</option>
-                  <option>Spicy 🌶️</option>
-                  <option>Romantasy 🧚🏼‍♀️</option>
-                </select>
-              </label>
-
-              <label>
-                Language version
-                <select value={hamperLanguage} onChange={(event) => setHamperLanguage(event.target.value)}>
-                  <option value="">Select</option>
-                  <option>Spanish</option>
-                  <option>English</option>
-                </select>
-              </label>
-
-            </div>
-
-            <div className="hamper-purchase-row">
-              <div className="quantity-control hamper-quantity" aria-label="Hamper quantity">
-                <button type="button" aria-label="Decrease quantity" onClick={() => setHamperQuantity((quantity) => Math.max(1, quantity - 1))}>−</button>
-                <span>{hamperQuantity}</span>
-                <button
-                  type="button"
-                  aria-label="Increase quantity"
-                  disabled={hamperQuantity >= 99}
-                  onClick={() => setHamperQuantity((quantity) => Math.min(99, quantity + 1))}
-                >
-                  +
-                </button>
-              </div>
-              <button className="primary-button hamper-add" type="button" onClick={addChristmasHamperToCart}>
-                Add to cart
-              </button>
-            </div>
+            <button
+              className="primary-button hamper-add"
+              type="button"
+              onClick={() => openProductDetails(products.find((product) => product.id === 11))}
+            >
+              Customize and add to cart
+            </button>
 
             <button className="hamper-share" type="button" onClick={shareChristmasHamper}>
               <span>↗</span> Share
@@ -767,7 +727,7 @@ function App({ initialTab = 'Catalogue' }) {
                   </div>
                 </button>
                 <div className="product-actions">
-                  <button className="add-to-cart" type="button" onClick={() => addToCart(product)}>
+                  <button className="add-to-cart" type="button" onClick={() => openProductDetails(product)}>
                     Add to cart
                   </button>
                 </div>
@@ -993,8 +953,31 @@ function App({ initialTab = 'Catalogue' }) {
                 </label>
               )}
 
+              <div className="product-detail-quantity">
+                <span>Quantity</span>
+                <div className="quantity-control" aria-label={`${selectedProduct.name} quantity`}>
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    disabled={selectedProductQuantity <= 1}
+                    onClick={() => setSelectedProductQuantity((quantity) => Math.max(1, quantity - 1))}
+                  >
+                    −
+                  </button>
+                  <span>{selectedProductQuantity}</span>
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    disabled={selectedProductQuantity >= 99}
+                    onClick={() => setSelectedProductQuantity((quantity) => Math.min(99, quantity + 1))}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
               <div className="product-detail-footer">
-                <strong>{selectedProduct.price}</strong>
+                <strong>{formatEuro(getPriceValue(selectedProduct.price) * selectedProductQuantity)}</strong>
                 <button
                   className="primary-button"
                   type="button"
@@ -1016,7 +999,7 @@ function App({ initialTab = 'Catalogue' }) {
                     if (selectedProduct.asksGenre) options.push(`Genre: ${mysteryGenre}`)
                     if (selectedProduct.asksLanguage) options.push(`Language: ${selectedProductLanguage}`)
 
-                    addToCart(selectedProduct, options)
+                    addToCart(selectedProduct, options, selectedProductQuantity)
                     closeProductDetails()
                   }}
                 >
