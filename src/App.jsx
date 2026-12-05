@@ -150,7 +150,7 @@ function App({ initialTab = 'Catalogue' }) {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
-  const [isPrivacyPolicyOpen, setIsPrivacyPolicyOpen] = useState(false)
+  const [activePolicy, setActivePolicy] = useState(null)
   const [isLogoOpen, setIsLogoOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
   const [checkoutCanceled, setCheckoutCanceled] = useState(false)
@@ -263,12 +263,12 @@ function App({ initialTab = 'Catalogue' }) {
   }, [])
 
   useEffect(() => {
-    if (!isCartOpen && !selectedProduct && !isPrivacyPolicyOpen && !isLogoOpen) return undefined
+    if (!isCartOpen && !selectedProduct && !activePolicy && !isLogoOpen) return undefined
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsCartOpen(false)
-        setIsPrivacyPolicyOpen(false)
+        setActivePolicy(null)
         setIsLogoOpen(false)
         closeProductDetails()
       }
@@ -276,7 +276,7 @@ function App({ initialTab = 'Catalogue' }) {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isCartOpen, isPrivacyPolicyOpen, isLogoOpen, selectedProduct])
+  }, [isCartOpen, activePolicy, isLogoOpen, selectedProduct])
 
   const markets = useMemo(
     () => ({
@@ -290,10 +290,7 @@ function App({ initialTab = 'Catalogue' }) {
     ? products.filter((product) => product.bestseller)
     : selectedCategory === 'All'
       ? []
-      : products.filter((product) =>
-        product.category === selectedCategory &&
-        !(selectedCategory === 'Gift Hampers' && product.id === 11)
-      )
+      : products.filter((product) => product.category === selectedCategory)
 
   const scrollToCatalog = () => {
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -313,7 +310,7 @@ function App({ initialTab = 'Catalogue' }) {
     setActiveTab('Catalogue')
     setSelectedCategory(category)
     setShowBestsellers(false)
-    scrollToSection(category === 'Gift Hampers' ? 'christmas-hamper' : 'catalog')
+    scrollToSection('catalog')
   }
 
   const openProductDetails = (product) => {
@@ -616,61 +613,7 @@ function App({ initialTab = 'Catalogue' }) {
         )}
 
         {activeTab === 'Catalogue' && <section id="catalog" className="catalog-section">
-          <div className="section-header">
-            <div>
-              <h3>{showBestsellers ? 'Bestsellers' : selectedCategory === 'All' ? 'By Category' : selectedCategory}</h3>
-            </div>
-            <button
-              className="secondary-button"
-              type="button"
-              onClick={() => {
-                setActiveTab('Catalogue')
-                setSelectedCategory('All')
-                setShowBestsellers(true)
-                scrollToCatalog()
-              }}
-            >
-              Bestsellers
-            </button>
-          </div>
-
-          <div className="filter-row" aria-label="Product filters">
-            {productFilters.map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                className={!showBestsellers && selectedCategory === filter ? 'filter-chip active' : 'filter-chip'}
-                onClick={() => {
-                  setShowBestsellers(false)
-                  setSelectedCategory(filter)
-                  if (filter === 'Gift Hampers') {
-                    scrollToSection('christmas-hamper')
-                  }
-                }}
-              >
-                {filter}
-              </button>
-            ))}
-          </div>
-
-          {!showBestsellers && selectedCategory === 'All' && <section className="categories" id="category-list">
-            {categories.map((item) => (
-              <button
-                key={item.name}
-                type="button"
-                className="category-card category-button"
-                onClick={() => browseCategory(item.name)}
-              >
-                <img src={item.image} alt={item.name} />
-                <div className="category-copy">
-                  <h3>{item.name}</h3>
-                  <p>{item.count}</p>
-                </div>
-              </button>
-            ))}
-          </section>}
-
-          {!showBestsellers && selectedCategory === 'Gift Hampers' && <section className="christmas-hamper" id="christmas-hamper">
+          {!showBestsellers && selectedCategory === 'All' && <section className="christmas-hamper" id="christmas-hamper">
             <div className="hamper-gallery">
               <div className="hamper-main-image">
                 <img src={newChristmasHamperPhoto} alt="Christmas hamper" />
@@ -714,6 +657,60 @@ function App({ initialTab = 'Catalogue' }) {
                 <span>↗</span> Share
               </button>
             </div>
+          </section>}
+
+          <div className="section-header">
+            <div>
+              <h3>{showBestsellers ? 'Bestsellers' : selectedCategory === 'All' ? 'By Category' : selectedCategory}</h3>
+            </div>
+            <button
+              className="secondary-button"
+              type="button"
+              onClick={() => {
+                setActiveTab('Catalogue')
+                setSelectedCategory('All')
+                setShowBestsellers(true)
+                scrollToCatalog()
+              }}
+            >
+              Bestsellers
+            </button>
+          </div>
+
+          <div className="filter-row" aria-label="Product filters">
+            {productFilters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                className={!showBestsellers && selectedCategory === filter ? 'filter-chip active' : 'filter-chip'}
+                onClick={() => {
+                  setShowBestsellers(false)
+                  setSelectedCategory(filter)
+                  if (filter === 'Gift Hampers') {
+                    scrollToSection('catalog')
+                  }
+                }}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+
+          {!showBestsellers && selectedCategory === 'All' && <section className="categories" id="category-list">
+            {categories.map((item) => (
+              <button
+                key={item.name}
+                type="button"
+                className="category-card category-button"
+                onClick={() => browseCategory(item.name)}
+              >
+                <img src={item.image} alt={item.name} />
+                <div className="category-copy">
+                  <h3>{item.name}</h3>
+                  <p>{item.count}</p>
+                </div>
+              </button>
+            ))}
           </section>}
 
           {filteredProducts.length > 0 && <div className="product-grid">
@@ -772,96 +769,159 @@ function App({ initialTab = 'Catalogue' }) {
         </section>
 
         <section className="contact-section" id="contact-us">
-          <p className="eyebrow accent">Get in touch</p>
           <h3>Contact Us</h3>
-          <p>
-            Are you a business based outside the EU looking to sell to EU customers? Email us about your products, brand, and target markets.
-          </p>
-          <a className="contact-email" href="mailto:contact@cattycreations.eu">
-            contact@cattycreations.eu
-          </a>
+          <div className="contact-links">
+            <a className="contact-email" href="mailto:contact@cattycreations.eu">
+              contact@cattycreations.eu
+            </a>
+            <a
+              className="instagram-thumbnail"
+              href="https://www.instagram.com/cattycreations.eu/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit Catty Creations on Instagram"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle className="instagram-dot" cx="17.5" cy="6.5" r="1" />
+              </svg>
+            </a>
+          </div>
         </section>
 
-        {isPrivacyPolicyOpen && (
+        {activePolicy && (
           <div
-            className="cart-overlay privacy-policy-overlay"
+            className="cart-overlay policy-overlay"
             onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setIsPrivacyPolicyOpen(false)
+              if (event.target === event.currentTarget) setActivePolicy(null)
             }}
           >
-            <section className="privacy-policy privacy-policy-dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-policy-title">
+            <section
+              className="policy-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={`${activePolicy}-policy-title`}
+            >
               <button
-                className="cart-close privacy-policy-close"
+                className="cart-close policy-close"
                 type="button"
-                aria-label="Close privacy policy"
-                onClick={() => setIsPrivacyPolicyOpen(false)}
+                aria-label={`Close ${activePolicy} policy`}
+                onClick={() => setActivePolicy(null)}
               >
                 ×
               </button>
-              <header className="privacy-policy-header">
-                <p className="eyebrow accent">Your information</p>
-                <h2 id="privacy-policy-title">Privacy Policy</h2>
-                <p className="privacy-policy-date">Last updated: December 5, 2026</p>
+              <header className="policy-header">
+                <p className="eyebrow accent">
+                  {activePolicy === 'privacy' ? 'Your information' : 'Returns & refunds'}
+                </p>
+                <h2 id={`${activePolicy}-policy-title`}>
+                  {activePolicy === 'privacy' ? 'Privacy Policy' : 'Refund Policy'}
+                </h2>
+                <p className="policy-date">Last updated: December 5, 2026</p>
               </header>
 
-              <p>
-                This policy explains how Catty Creations handles information when you visit this website or contact us.
-                It reflects the features currently available on this site.
-              </p>
+              {activePolicy === 'privacy' ? (
+                <>
+                  <p>
+                    This policy explains how Catty Creations handles information when you visit this website or contact us.
+                    It reflects the features currently available on this site.
+                  </p>
 
-              <h3>Information you provide</h3>
-              <p>
-                When you check out, Stripe collects the contact, delivery and payment information needed to process your order. Your
-                payment details are entered on Stripe's hosted checkout and are not stored by this website. Catty Creations receives
-                order and delivery details through Stripe so we can manage and fulfil your purchase. Stripe processes this information
-                under its own privacy policy.
-              </p>
-              <p>
-                If you contact us by email, we receive the information and message you choose to include so we can respond.
-              </p>
+                  <h3>Information you provide</h3>
+                  <p>
+                    When you check out, Stripe collects the contact, delivery and payment information needed to process your order. Your
+                    payment details are entered on Stripe's hosted checkout and are not stored by this website. Catty Creations receives
+                    order and delivery details through Stripe so we can manage and fulfil your purchase. Stripe processes this information
+                    under its own privacy policy.
+                  </p>
+                  <p>
+                    If you contact us by email, we receive the information and message you choose to include so we can respond.
+                  </p>
 
-              <h3>Technical information and third parties</h3>
-              <p>
-                This site is hosted on GitHub Pages. The site also loads some fonts and images from third-party providers, including
-                Google Fonts and image hosts. Those providers may receive technical information, such as your IP address, when your
-                browser requests their content. Their own privacy policies apply to that information.
-              </p>
-              <p>
-                Payments are processed by Stripe. This site does not use customer accounts, analytics, or advertising tools.
-              </p>
+                  <h3>Technical information and third parties</h3>
+                  <p>
+                    This site is hosted on GitHub Pages. The site also loads some fonts and images from third-party providers, including
+                    Google Fonts and image hosts. Those providers may receive technical information, such as your IP address, when your
+                    browser requests their content. Their own privacy policies apply to that information.
+                  </p>
+                  <p>
+                    Payments are processed by Stripe. This site does not use customer accounts, analytics, or advertising tools.
+                  </p>
 
-              <h3>Cookies</h3>
-              <p>
-                The site does not intentionally set analytics or advertising cookies. Your browser and hosting or content providers
-                may use technical storage or processes to deliver their services. Stripe may use cookies or similar technologies on
-                its hosted checkout. You can manage cookies through your browser settings.
-              </p>
+                  <h3>Cookies</h3>
+                  <p>
+                    The site does not intentionally set analytics or advertising cookies. Your browser and hosting or content providers
+                    may use technical storage or processes to deliver their services. Stripe may use cookies or similar technologies on
+                    its hosted checkout. You can manage cookies through your browser settings.
+                  </p>
 
-              <h3>Use, retention and security</h3>
-              <p>
-                Stripe processes checkout information and payment details. Catty Creations uses order and delivery information received
-                through Stripe to manage and fulfil orders and meet applicable obligations. Information you send to us by email is used
-                to reply and is kept only as needed for that communication or to meet applicable obligations. We take reasonable care
-                with messages we receive, but email and internet communications cannot be guaranteed to be completely secure.
-              </p>
+                  <h3>Use, retention and security</h3>
+                  <p>
+                    Stripe processes checkout information and payment details. Catty Creations uses order and delivery information received
+                    through Stripe to manage and fulfil orders and meet applicable obligations. Information you send to us by email is used
+                    to reply and is kept only as needed for that communication or to meet applicable obligations. We take reasonable care
+                    with messages we receive, but email and internet communications cannot be guaranteed to be completely secure.
+                  </p>
 
-              <h3>Your choices and rights</h3>
-              <p>
-                Depending on where you live, you may have rights to access, correct or delete personal information, restrict or object
-                to certain processing, or request a copy of your information. Contact us to make a request; we may need to verify your
-                identity. You may also contact your local data protection authority.
-              </p>
+                  <h3>Your choices and rights</h3>
+                  <p>
+                    Depending on where you live, you may have rights to access, correct or delete personal information, restrict or object
+                    to certain processing, or request a copy of your information. Contact us to make a request; we may need to verify your
+                    identity. You may also contact your local data protection authority.
+                  </p>
 
-              <h3>Changes to this policy</h3>
-              <p>
-                We may update this policy when the site or our practices change. Any revision will be posted here with a new update date.
-              </p>
+                  <h3>Changes to this policy</h3>
+                  <p>
+                    We may update this policy when the site or our practices change. Any revision will be posted here with a new update date.
+                  </p>
 
-              <h3>Contact us</h3>
-              <p>
-                Questions or privacy requests? Email us at{' '}
-                <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a>.
-              </p>
+                  <h3>Contact us</h3>
+                  <p>
+                    Questions or privacy requests? Email us at{' '}
+                    <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a>.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    This policy explains how to request a cancellation, return, or refund. It does not reduce any rights you have under
+                    applicable consumer law.
+                  </p>
+
+                  <h3>Cancellations</h3>
+                  <p>
+                    If you need to cancel an order, email us as soon as possible with your order details. We may be unable to stop an order
+                    that has already been prepared or dispatched. This does not affect any statutory cancellation or withdrawal rights.
+                  </p>
+
+                  <h3>Returns and withdrawal rights</h3>
+                  <p>
+                    Where applicable law gives you a right to withdraw from an online purchase, you may exercise it within the period
+                    provided by that law. For many EU distance purchases, this period is 14 days after receiving the goods. Exceptions may
+                    apply, including to goods made to your specifications or clearly personalised. Please contact us before returning an
+                    item so we can provide return instructions.
+                  </p>
+
+                  <h3>Faulty, damaged, or incorrect items</h3>
+                  <p>
+                    If your order arrives faulty, damaged, or incorrect, email us with your order details and a description of the issue.
+                    We will review the matter and provide any remedy required by applicable law.
+                  </p>
+
+                  <h3>Refunds</h3>
+                  <p>
+                    Where a refund is due, it will be issued to the original payment method. The time it takes to appear may depend on
+                    your payment provider or bank. Any return costs and delivery charges will be handled in accordance with applicable law.
+                  </p>
+
+                  <h3>Contact us</h3>
+                  <p>
+                    To request a cancellation, return, or refund, email{' '}
+                    <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a> and include your order details.
+                  </p>
+                </>
+              )}
             </section>
           </div>
         )}
@@ -873,7 +933,8 @@ function App({ initialTab = 'Catalogue' }) {
           <p>© {new Date().getFullYear()} Catty Creations</p>
         </div>
         <div className="footer-links">
-          <button type="button" onClick={() => setIsPrivacyPolicyOpen(true)}>Privacy Policy</button>
+          <button type="button" onClick={() => setActivePolicy('privacy')}>Privacy Policy</button>
+          <button type="button" onClick={() => setActivePolicy('refund')}>Refund Policy</button>
           <a href="mailto:contact@cattycreations.eu" aria-label="Email contact@cattycreations.eu">
             Contact Us: contact@cattycreations.eu
           </a>
