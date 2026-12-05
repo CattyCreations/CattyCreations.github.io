@@ -15,6 +15,9 @@ The production build prerenders the storefront, `/studio/`, and
 `/fulfillment-services/` to readable HTML before deployment, then hydrates those
 pages in the browser for interactive use.
 
+Storefront image sources are organized under `public/images/brand/` and
+`public/images/products/`; the build copies them into generated output.
+
 ## Payments and checkout
 
 The storefront uses Stripe-hosted Checkout. Card details are entered on Stripe

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { addCartItem as addItemToCart } from './cart.mjs'
 
 const mugPhoto = 'https://i.etsystatic.com/9936032/r/il/a4f002/1663338967/il_570xN.1663338967_fhmr.jpg'
 const coffeeMugPhoto = 'https://live.staticflickr.com/65535/33766651878_638c5c9699_b.jpg'
@@ -8,18 +9,20 @@ const giftBoxPhoto = 'https://live.staticflickr.com/5300/5473213508_350de4664c.j
 const teaHamperPhoto = 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg4ODg0MTktaW1hZ2Uta3d5bzk5Z3guanBn.jpg'
 const bookCoffeePhoto = 'https://live.staticflickr.com/8543/29183443693_b793d66aa8_b.jpg'
 const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_b.jpg'
-const logoPhoto = '/images/WhatsApp%20Image%202026-11-27%20at%209.25.27%20PM.jpeg'
-const christmasHamperPhoto = '/images/christmas-hamper.jpeg'
-const newChristmasHamperPhoto = '/images/christmas-hamper-new.jpeg'
-const giftHamperPhoto = '/images/gift-hamper.jpeg'
-const mysteryBookBundlePhoto = '/images/mystery-book-bundle.jpeg'
-const tumblersCategoryPhoto = '/images/tumblers-category.jpeg'
-const mugsCategoryPhoto = '/images/mugs-category.jpeg'
-const toteCategoryPhoto = '/images/christmas-tote.jpeg'
+const logoPhoto = '/images/brand/catty-creations-logo.jpeg'
+const christmasHamperPhoto = '/images/products/christmas-hamper.jpeg'
+const newChristmasHamperPhoto = '/images/products/christmas-hamper-new.jpeg'
+const giftHamperPhoto = '/images/products/gift-hamper.jpeg'
+const mysteryBookBundlePhoto = '/images/products/mystery-book-pack.jpeg'
+const tumblersCategoryPhoto = '/images/products/classic-tumbler.jpeg'
+const mugsCategoryPhoto = '/images/products/mug.jpeg'
+const toteCategoryPhoto = '/images/products/tote-bag.jpeg'
+const christmasEditionTumblerPhoto = '/images/products/christmas-edition-tumbler.jpeg'
+const christmasEditionTumblerDesignPhoto = '/images/products/christmas-edition-tumbler-design.jpeg'
 
 const categories = [
   { name: 'Mugs', count: '1 design', image: mugsCategoryPhoto },
-  { name: 'Tumblers', count: '1 design', image: tumblersCategoryPhoto },
+  { name: 'Tumblers', count: '2 designs', image: tumblersCategoryPhoto },
   { name: 'Tote Bags', count: '1 design', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '2 bundles', image: giftHamperPhoto },
   { name: 'Mystery Books', count: '1 title', image: mysteryBookBundlePhoto },
@@ -40,7 +43,7 @@ const products = [
   },
   {
     id: 1,
-    name: 'Mugs',
+    name: 'Mug',
     price: '€19.00',
     category: 'Mugs',
     image: mugsCategoryPhoto,
@@ -48,15 +51,28 @@ const products = [
   },
   {
     id: 3,
-    name: 'Tumblers',
+    name: 'Classic Tumbler',
     price: '€22.00',
     category: 'Tumblers',
     image: tumblersCategoryPhoto,
     bestseller: true,
   },
   {
+    id: 12,
+    name: 'Christmas Edition',
+    price: '€22.00',
+    tag: 'Christmas Edition',
+    category: 'Tumblers',
+    image: christmasEditionTumblerPhoto,
+    gallery: [{
+      src: christmasEditionTumblerDesignPhoto,
+      alt: 'Close-up of the Christmas tumbler design sheet',
+    }],
+    description: 'A festive glass tumbler decorated with a cheerful Santa and Christmas details.',
+  },
+  {
     id: 5,
-    name: 'Tote Bags',
+    name: 'Tote Bag',
     price: '€24.00',
     category: 'Tote Bags',
     image: toteCategoryPhoto,
@@ -306,29 +322,11 @@ function App({ initialTab = 'Catalogue' }) {
     setSelectedProductLanguage('')
   }
 
-  const addToCart = (product, options = []) => {
+  const addToCart = (product, options = [], quantityToAdd = 1) => {
     setCheckoutComplete(false)
     setCheckoutCanceled(false)
     setCheckoutError('')
-    setCartItems((currentItems) => {
-      if (options.length > 0) {
-        return [...currentItems, {
-          ...product,
-          id: `${product.id}-${Date.now()}`,
-          productId: product.id,
-          quantity: 1,
-          options,
-        }]
-      }
-
-      const existingItem = currentItems.find((item) => item.id === product.id)
-      if (existingItem) {
-        return currentItems.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-        )
-      }
-      return [...currentItems, { ...product, quantity: 1 }]
-    })
+    setCartItems((currentItems) => addItemToCart(currentItems, product, options, quantityToAdd))
   }
 
   const addChristmasHamperToCart = () => {
@@ -338,19 +336,7 @@ function App({ initialTab = 'Catalogue' }) {
       hamperLanguage && `Language: ${hamperLanguage}`,
     ].filter(Boolean)
 
-    setCheckoutComplete(false)
-    setCheckoutCanceled(false)
-    setCheckoutError('')
-    setCartItems((currentItems) => [
-      ...currentItems,
-      {
-        ...hamper,
-        id: `christmas-hamper-${Date.now()}`,
-        productId: hamper.id,
-        quantity: hamperQuantity,
-        options,
-      },
-    ])
+    addToCart(hamper, options, hamperQuantity)
   }
 
   const shareChristmasHamper = async () => {
@@ -370,7 +356,7 @@ function App({ initialTab = 'Catalogue' }) {
   const updateCartQuantity = (productId, change) => {
     setCartItems((currentItems) => currentItems.flatMap((item) => {
       if (item.id !== productId) return [item]
-      const quantity = item.quantity + change
+      const quantity = Math.min(99, item.quantity + change)
       return quantity > 0 ? [{ ...item, quantity }] : []
     }))
   }
@@ -701,7 +687,14 @@ function App({ initialTab = 'Catalogue' }) {
               <div className="quantity-control hamper-quantity" aria-label="Hamper quantity">
                 <button type="button" aria-label="Decrease quantity" onClick={() => setHamperQuantity((quantity) => Math.max(1, quantity - 1))}>−</button>
                 <span>{hamperQuantity}</span>
-                <button type="button" aria-label="Increase quantity" onClick={() => setHamperQuantity((quantity) => quantity + 1)}>+</button>
+                <button
+                  type="button"
+                  aria-label="Increase quantity"
+                  disabled={hamperQuantity >= 99}
+                  onClick={() => setHamperQuantity((quantity) => Math.min(99, quantity + 1))}
+                >
+                  +
+                </button>
               </div>
               <button className="primary-button hamper-add" type="button" onClick={addChristmasHamperToCart}>
                 Add to cart
@@ -924,7 +917,12 @@ function App({ initialTab = 'Catalogue' }) {
             <button className="cart-close product-detail-close" type="button" aria-label="Close product details" onClick={closeProductDetails}>
               ×
             </button>
-            <img className="product-detail-image" src={selectedProduct.image} alt={selectedProduct.name} />
+            <div className={selectedProduct.gallery?.length ? 'product-detail-gallery has-extra' : 'product-detail-gallery'}>
+              <img className="product-detail-image" src={selectedProduct.image} alt={selectedProduct.name} />
+              {selectedProduct.gallery?.map((image) => (
+                <img className="product-detail-image" key={image.src} src={image.src} alt={image.alt} />
+              ))}
+            </div>
             <div className="product-detail-copy">
               <p className="eyebrow accent">{selectedProduct.category}</p>
               <h2 id="product-detail-title">{selectedProduct.name}</h2>
@@ -1117,7 +1115,12 @@ function App({ initialTab = 'Catalogue' }) {
                             −
                           </button>
                           <span>{item.quantity}</span>
-                          <button type="button" aria-label={`Add one ${item.name}`} onClick={() => updateCartQuantity(item.id, 1)}>
+                          <button
+                            type="button"
+                            aria-label={`Add one ${item.name}`}
+                            disabled={item.quantity >= 99}
+                            onClick={() => updateCartQuantity(item.id, 1)}
+                          >
                             +
                           </button>
                         </div>
