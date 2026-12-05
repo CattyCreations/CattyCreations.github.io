@@ -130,6 +130,7 @@ function App({ initialTab = 'Catalogue' }) {
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
   const [isPrivacyPolicyOpen, setIsPrivacyPolicyOpen] = useState(false)
+  const [isLogoOpen, setIsLogoOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [personalisationName, setPersonalisationName] = useState('')
@@ -145,19 +146,20 @@ function App({ initialTab = 'Catalogue' }) {
   const cartTotal = cartItems.reduce((total, item) => total + getPriceValue(item.price) * item.quantity, 0)
 
   useEffect(() => {
-    if (!isCartOpen && !selectedProduct && !isPrivacyPolicyOpen) return undefined
+    if (!isCartOpen && !selectedProduct && !isPrivacyPolicyOpen && !isLogoOpen) return undefined
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsCartOpen(false)
         setIsPrivacyPolicyOpen(false)
+        setIsLogoOpen(false)
         closeProductDetails()
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isCartOpen, isPrivacyPolicyOpen, selectedProduct])
+  }, [isCartOpen, isPrivacyPolicyOpen, isLogoOpen, selectedProduct])
 
   const markets = useMemo(
     () => ({
@@ -279,14 +281,23 @@ function App({ initialTab = 'Catalogue' }) {
   return (
     <div className="page-shell">
       <header className="topbar">
-        <a className="brand-wrap" href="/" aria-label="Catty Creations home">
-          <div className="brand-logo-wrap" aria-hidden="true">
-            <img className="brand-logo" src={logoPhoto} alt="" />
-          </div>
-          <div>
-            <h1>Catty Creations</h1>
-          </div>
-        </a>
+        <div className="brand-wrap">
+          <button
+            className="brand-logo-button"
+            type="button"
+            aria-label="View Catty Creations logo"
+            onClick={() => setIsLogoOpen(true)}
+          >
+            <div className="brand-logo-wrap" aria-hidden="true">
+              <img className="brand-logo" src={logoPhoto} alt="" />
+            </div>
+          </button>
+          <a className="brand-title" href="/" aria-label="Catty Creations home">
+            <div>
+              <h1>Catty Creations</h1>
+            </div>
+          </a>
+        </div>
 
         <nav className="main-nav" aria-label="Main navigation">
           {tabs.map((tab) => {
@@ -848,6 +859,27 @@ function App({ initialTab = 'Catalogue' }) {
                 </button>
               </div>
             </div>
+          </section>
+        </div>
+      )}
+
+      {isLogoOpen && (
+        <div
+          className="cart-overlay logo-image-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsLogoOpen(false)
+          }}
+        >
+          <section className="logo-image-dialog" role="dialog" aria-modal="true" aria-label="Catty Creations logo">
+            <button
+              className="cart-close logo-image-close"
+              type="button"
+              aria-label="Close logo image"
+              onClick={() => setIsLogoOpen(false)}
+            >
+              ×
+            </button>
+            <img className="logo-image-preview" src={logoPhoto} alt="Catty Creations logo" />
           </section>
         </div>
       )}
