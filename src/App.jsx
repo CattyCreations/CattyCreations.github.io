@@ -164,10 +164,14 @@ function App({ initialTab = 'Catalogue' }) {
   const [mysteryGenre, setMysteryGenre] = useState('')
   const [selectedProductLanguage, setSelectedProductLanguage] = useState('')
   const [selectedProductQuantity, setSelectedProductQuantity] = useState(1)
+  const [selectedProductImageIndex, setSelectedProductImageIndex] = useState(0)
   const [showBestsellers, setShowBestsellers] = useState(false)
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
   const cartTotal = cartItems.reduce((total, item) => total + getPriceValue(item.price) * item.quantity, 0)
+  const selectedProductImages = selectedProduct
+    ? [{ src: selectedProduct.image, alt: selectedProduct.name }, ...(selectedProduct.gallery ?? [])]
+    : []
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -318,6 +322,7 @@ function App({ initialTab = 'Catalogue' }) {
     setMysteryGenre('')
     setSelectedProductLanguage('')
     setSelectedProductQuantity(1)
+    setSelectedProductImageIndex(0)
     setSelectedProduct(product)
   }
 
@@ -328,6 +333,7 @@ function App({ initialTab = 'Catalogue' }) {
     setMysteryGenre('')
     setSelectedProductLanguage('')
     setSelectedProductQuantity(1)
+    setSelectedProductImageIndex(0)
   }
 
   const addToCart = (product, options = [], quantityToAdd = 1) => {
@@ -883,11 +889,48 @@ function App({ initialTab = 'Catalogue' }) {
             <button className="cart-close product-detail-close" type="button" aria-label="Close product details" onClick={closeProductDetails}>
               ×
             </button>
-            <div className={selectedProduct.gallery?.length ? 'product-detail-gallery has-extra' : 'product-detail-gallery'}>
-              <img className="product-detail-image" src={selectedProduct.image} alt={selectedProduct.name} />
-              {selectedProduct.gallery?.map((image) => (
-                <img className="product-detail-image" key={image.src} src={image.src} alt={image.alt} />
-              ))}
+            <div className="product-detail-gallery" role="group" aria-label={`${selectedProduct.name} images`}>
+              <img
+                className="product-detail-image"
+                src={selectedProductImages[selectedProductImageIndex].src}
+                alt={selectedProductImages[selectedProductImageIndex].alt}
+              />
+              {selectedProductImages.length > 1 && (
+                <>
+                  <button
+                    className="product-gallery-arrow previous"
+                    type="button"
+                    aria-label="Previous image"
+                    onClick={() => setSelectedProductImageIndex((index) => (
+                      (index - 1 + selectedProductImages.length) % selectedProductImages.length
+                    ))}
+                  >
+                    ‹
+                  </button>
+                  <button
+                    className="product-gallery-arrow next"
+                    type="button"
+                    aria-label="Next image"
+                    onClick={() => setSelectedProductImageIndex((index) => (
+                      (index + 1) % selectedProductImages.length
+                    ))}
+                  >
+                    ›
+                  </button>
+                  <div className="product-gallery-indicators" role="group" aria-label="Choose image">
+                    {selectedProductImages.map((image, index) => (
+                      <button
+                        key={image.src}
+                        className={index === selectedProductImageIndex ? 'active' : ''}
+                        type="button"
+                        aria-label={`Show image ${index + 1}`}
+                        aria-pressed={index === selectedProductImageIndex}
+                        onClick={() => setSelectedProductImageIndex(index)}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
             <div className="product-detail-copy">
               <p className="eyebrow accent">{selectedProduct.category}</p>
