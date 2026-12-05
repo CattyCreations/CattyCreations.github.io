@@ -491,13 +491,15 @@ function App({ initialTab = 'Catalogue' }) {
                 ? 'We handle manufacturing, packing, delivery, and EU packaging EPR representation—while you keep full control of your brand and products.'
                 : 'Personalised mugs, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.'}
             </p>
-            {activeTab === 'Fulfillment Services' && (
-              <div className="cta-row">
-                <button className="primary-button large" type="button" onClick={scrollToFulfillmentDetails}>
-                  See service details
-                </button>
-              </div>
-            )}
+            <div className="cta-row">
+              <button
+                className="primary-button large"
+                type="button"
+                onClick={activeTab === 'Fulfillment Services' ? scrollToFulfillmentDetails : scrollToCatalog}
+              >
+                {activeTab === 'Fulfillment Services' ? 'See service details' : 'Shop the collection'}
+              </button>
+            </div>
 
           </div>
 
@@ -616,7 +618,7 @@ function App({ initialTab = 'Catalogue' }) {
         {activeTab === 'Catalogue' && <section id="catalog" className="catalog-section">
           <div className="section-header">
             <div>
-              <h3>{showBestsellers ? 'Bestsellers' : selectedCategory === 'All' ? 'Shop by category' : selectedCategory}</h3>
+              <h3>{showBestsellers ? 'Bestsellers' : selectedCategory === 'All' ? 'By Category' : selectedCategory}</h3>
             </div>
             <button
               className="secondary-button"
