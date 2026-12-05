@@ -284,11 +284,20 @@ function App({ initialTab = 'Catalogue' }) {
   const filteredProducts = showBestsellers
     ? products.filter((product) => product.bestseller)
     : selectedCategory === 'All'
-      ? products
-      : products.filter((product) => product.category === selectedCategory)
+      ? []
+      : products.filter((product) =>
+        product.category === selectedCategory &&
+        !(selectedCategory === 'Gift Hampers' && product.id === 11)
+      )
 
   const scrollToCatalog = () => {
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const scrollToSection = (sectionId) => {
+    window.requestAnimationFrame(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
   }
 
   const scrollToFulfillmentDetails = () => {
@@ -299,11 +308,7 @@ function App({ initialTab = 'Catalogue' }) {
     setActiveTab('Catalogue')
     setSelectedCategory(category)
     setShowBestsellers(false)
-    scrollToCatalog()
-  }
-
-  const scrollToHamper = () => {
-    document.getElementById('christmas-hamper')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    scrollToSection(category === 'Gift Hampers' ? 'christmas-hamper' : 'catalog')
   }
 
   const openProductDetails = (product) => {
@@ -505,7 +510,7 @@ function App({ initialTab = 'Catalogue' }) {
                 className="product-card large-card hero-product-button"
                 type="button"
                 aria-label="Browse Christmas hamper"
-                onClick={scrollToHamper}
+                onClick={() => browseCategory('Gift Hampers')}
               >
                 <img src={newChristmasHamperPhoto} alt="" />
               </button>
@@ -611,7 +616,7 @@ function App({ initialTab = 'Catalogue' }) {
           </section>
         )}
 
-        {activeTab === 'Catalogue' && <section className="categories">
+        {activeTab === 'Catalogue' && !showBestsellers && selectedCategory === 'All' && <section className="categories" id="category-list">
           {categories.map((item) => (
             <button
               key={item.name}
@@ -628,7 +633,7 @@ function App({ initialTab = 'Catalogue' }) {
           ))}
         </section>}
 
-        {activeTab === 'Catalogue' && <section className="christmas-hamper" id="christmas-hamper">
+        {activeTab === 'Catalogue' && !showBestsellers && selectedCategory === 'Gift Hampers' && <section className="christmas-hamper" id="christmas-hamper">
           <div className="hamper-gallery">
             <div className="hamper-main-image">
               <img src={newChristmasHamperPhoto} alt="Christmas hamper" />
@@ -710,7 +715,7 @@ function App({ initialTab = 'Catalogue' }) {
         {activeTab === 'Catalogue' && <section id="catalog" className="catalog-section">
           <div className="section-header">
             <div>
-              <h3>Shop by category</h3>
+              <h3>{showBestsellers ? 'Bestsellers' : selectedCategory === 'All' ? 'Shop by category' : selectedCategory}</h3>
             </div>
             <button
               className="secondary-button"
@@ -735,6 +740,11 @@ function App({ initialTab = 'Catalogue' }) {
                 onClick={() => {
                   setShowBestsellers(false)
                   setSelectedCategory(filter)
+                  if (filter === 'All') {
+                    scrollToSection('category-list')
+                  } else if (filter === 'Gift Hampers') {
+                    scrollToSection('christmas-hamper')
+                  }
                 }}
               >
                 {filter}
@@ -742,7 +752,7 @@ function App({ initialTab = 'Catalogue' }) {
             ))}
           </div>
 
-          <div className="product-grid">
+          {filteredProducts.length > 0 && <div className="product-grid">
             {filteredProducts.map((product) => (
               <article key={product.id} className="product-item">
                 <button className="product-open" type="button" onClick={() => openProductDetails(product)}>
@@ -763,7 +773,7 @@ function App({ initialTab = 'Catalogue' }) {
                 </div>
               </article>
             ))}
-          </div>
+          </div>}
         </section>}
 
         {activeTab === 'Catalogue' && <section className="feature-band">
