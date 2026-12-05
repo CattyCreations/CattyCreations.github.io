@@ -321,8 +321,9 @@ button {
 }
 
 .category-card {
-  position: relative;
-  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   padding: 0;
   text-align: left;
   cursor: pointer;
@@ -330,6 +331,7 @@ button {
 
 .category-card img {
   height: 260px;
+  flex: 0 0 260px;
 }
 
 .category-button {
@@ -341,14 +343,8 @@ button {
 }
 
 .category-copy {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 16px;
   padding: 16px 18px;
   background: rgba(255, 255, 255, 0.78);
-  border-radius: 18px;
-  backdrop-filter: blur(2px);
 }
 
 .category-copy h3 {
