@@ -1065,7 +1065,7 @@ function App({ initialTab = 'Catalogue' }) {
               <div className="checkout-success" role="status">
                 <span className="success-mark">✓</span>
                 <h3>Thank you for your order.</h3>
-                <p>Your payment is confirmed. Stripe will email your receipt.</p>
+                <p>Your payment is confirmed. Thank you for supporting Catty Creations.</p>
                 <button
                   className="primary-button"
                   type="button"

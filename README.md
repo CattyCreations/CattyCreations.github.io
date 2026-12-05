@@ -59,7 +59,9 @@ free plan with usage limits. Live Stripe payments incur transaction fees at
 the rate applicable to the merchant's country and payment method. Before
 accepting live orders, switch the Worker to live Stripe credentials and a
 live-mode shipping rate, and review applicable tax, shipping, and privacy
-requirements.
+requirements. Stripe does not automatically email receipts for test payments.
+For live payments, enable successful-payment receipts in the Stripe dashboard
+if you want Stripe to email customers.
 
 ## Design studio
 
