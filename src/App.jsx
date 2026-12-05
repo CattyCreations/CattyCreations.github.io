@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 const mugPhoto = 'https://i.etsystatic.com/9936032/r/il/a4f002/1663338967/il_570xN.1663338967_fhmr.jpg'
 const coffeeMugPhoto = 'https://live.staticflickr.com/65535/33766651878_638c5c9699_b.jpg'
@@ -121,6 +121,8 @@ const sellerBenefits = [
 
 const tabs = ['Catalogue', 'Fulfillment Services']
 const productFilters = ['All', 'Mugs', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
+const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
+const checkoutCartStorageKey = 'catty-creations-checkout-cart'
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
 
@@ -132,6 +134,11 @@ function App({ initialTab = 'Catalogue' }) {
   const [isPrivacyPolicyOpen, setIsPrivacyPolicyOpen] = useState(false)
   const [isLogoOpen, setIsLogoOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
+  const [checkoutCanceled, setCheckoutCanceled] = useState(false)
+  const [checkoutError, setCheckoutError] = useState('')
+  const [isCheckoutLoading, setIsCheckoutLoading] = useState(false)
+  const [isCheckingPayment, setIsCheckingPayment] = useState(false)
+  const checkoutRequestStarted = useRef(false)
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [personalisationName, setPersonalisationName] = useState('')
   const [personalisationPhoto, setPersonalisationPhoto] = useState(null)
@@ -144,6 +151,95 @@ function App({ initialTab = 'Catalogue' }) {
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
   const cartTotal = cartItems.reduce((total, item) => total + getPriceValue(item.price) * item.quantity, 0)
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const checkoutResult = params.get('checkout')
+    if (!checkoutResult) return undefined
+
+    setIsCartOpen(true)
+    const clearCheckoutParams = () => {
+      params.delete('checkout')
+      params.delete('session_id')
+      const query = params.toString()
+      window.history.replaceState({}, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`)
+    }
+
+    if (checkoutResult === 'cancel') {
+      try {
+        const savedCart = window.sessionStorage.getItem(checkoutCartStorageKey)
+        if (savedCart) {
+          const parsedCart = JSON.parse(savedCart)
+          if (!Array.isArray(parsedCart)) throw new Error('Saved cart is invalid.')
+          setCartItems(parsedCart.map((item, index) => {
+            const product = products.find((candidate) => candidate.id === item.productId)
+            if (
+              !product ||
+              !Number.isInteger(item.quantity) ||
+              item.quantity < 1 ||
+              item.quantity > 99 ||
+              !Array.isArray(item.options) ||
+              item.options.length > 5 ||
+              item.options.some((option) => typeof option !== 'string' || option.length > 100)
+            ) {
+              throw new Error('Saved cart is invalid.')
+            }
+            return { ...product, productId: product.id, id: `restored-${index}`, quantity: item.quantity, options: item.options }
+          }))
+        }
+        window.sessionStorage.removeItem(checkoutCartStorageKey)
+        setCheckoutCanceled(true)
+      } catch {
+        setCheckoutError('We could not restore your cart. Please add your items again or contact us for help.')
+      }
+      clearCheckoutParams()
+      return undefined
+    }
+
+    if (checkoutResult !== 'success') {
+      clearCheckoutParams()
+      return undefined
+    }
+
+    const sessionId = params.get('session_id')
+    if (!sessionId || !checkoutApiUrl) {
+      setCheckoutError('We could not verify your payment. Please contact us before trying to pay again.')
+      return undefined
+    }
+
+    const controller = new AbortController()
+    setIsCheckingPayment(true)
+    fetch(`${checkoutApiUrl}/api/checkout-session?session_id=${encodeURIComponent(sessionId)}`, {
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        let result
+        try {
+          result = await response.json()
+        } catch {
+          throw new Error('Checkout service returned an invalid response. Please contact us.')
+        }
+        if (!response.ok) throw new Error(result?.error || 'We could not verify your payment.')
+        return result
+      })
+      .then((result) => {
+        if (result.paymentStatus !== 'paid' || result.status !== 'complete') {
+          throw new Error('Payment has not been confirmed. Please contact us before trying to pay again.')
+        }
+        setCartItems([])
+        window.sessionStorage.removeItem(checkoutCartStorageKey)
+        setCheckoutComplete(true)
+        clearCheckoutParams()
+      })
+      .catch((error) => {
+        if (error.name !== 'AbortError') setCheckoutError(error.message)
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsCheckingPayment(false)
+      })
+
+    return () => controller.abort()
+  }, [])
 
   useEffect(() => {
     if (!isCartOpen && !selectedProduct && !isPrivacyPolicyOpen && !isLogoOpen) return undefined
@@ -212,11 +308,14 @@ function App({ initialTab = 'Catalogue' }) {
 
   const addToCart = (product, options = []) => {
     setCheckoutComplete(false)
+    setCheckoutCanceled(false)
+    setCheckoutError('')
     setCartItems((currentItems) => {
       if (options.length > 0) {
         return [...currentItems, {
           ...product,
           id: `${product.id}-${Date.now()}`,
+          productId: product.id,
           quantity: 1,
           options,
         }]
@@ -240,11 +339,14 @@ function App({ initialTab = 'Catalogue' }) {
     ].filter(Boolean)
 
     setCheckoutComplete(false)
+    setCheckoutCanceled(false)
+    setCheckoutError('')
     setCartItems((currentItems) => [
       ...currentItems,
       {
         ...hamper,
         id: `christmas-hamper-${Date.now()}`,
+        productId: hamper.id,
         quantity: hamperQuantity,
         options,
       },
@@ -273,9 +375,61 @@ function App({ initialTab = 'Catalogue' }) {
     }))
   }
 
-  const completeCheckout = () => {
-    setCartItems([])
-    setCheckoutComplete(true)
+  const startCheckout = async () => {
+    if (checkoutRequestStarted.current) return
+    setCheckoutError('')
+    setCheckoutCanceled(false)
+    if (!checkoutApiUrl) {
+      setCheckoutError('Online checkout is not configured yet. Please contact us to place an order.')
+      return
+    }
+
+    const items = cartItems.map((item) => ({
+      productId: item.productId ?? item.id,
+      quantity: item.quantity,
+      options: item.options ?? [],
+    }))
+
+    checkoutRequestStarted.current = true
+    try {
+      window.sessionStorage.setItem(checkoutCartStorageKey, JSON.stringify(items))
+    } catch {
+      setCheckoutError('We could not save your cart for checkout. Please enable session storage and try again.')
+      checkoutRequestStarted.current = false
+      return
+    }
+
+    setIsCheckoutLoading(true)
+    try {
+      const response = await fetch(`${checkoutApiUrl}/api/create-checkout-session`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items }),
+      })
+      let result
+      try {
+        result = await response.json()
+      } catch {
+        throw new Error('Checkout service returned an invalid response. Please try again.')
+      }
+      if (!response.ok) throw new Error(result?.error || 'We could not start checkout. Please try again.')
+
+      let checkoutUrl
+      try {
+        checkoutUrl = new URL(result.url)
+      } catch {
+        throw new Error('The checkout provider returned an invalid URL. Please contact us.')
+      }
+      if (checkoutUrl.origin !== 'https://checkout.stripe.com') {
+        throw new Error('The checkout provider returned an invalid URL. Please contact us.')
+      }
+      window.location.assign(checkoutUrl.href)
+    } catch (error) {
+      setCheckoutError(error.message)
+    } finally {
+      checkoutRequestStarted.current = false
+      setIsCheckoutLoading(false)
+    }
   }
 
   return (
@@ -680,7 +834,7 @@ function App({ initialTab = 'Catalogue' }) {
               <header className="privacy-policy-header">
                 <p className="eyebrow accent">Your information</p>
                 <h2 id="privacy-policy-title">Privacy Policy</h2>
-                <p className="privacy-policy-date">Last updated: November 28, 2026</p>
+                <p className="privacy-policy-date">Last updated: December 5, 2026</p>
               </header>
 
               <p>
@@ -690,9 +844,10 @@ function App({ initialTab = 'Catalogue' }) {
 
               <h3>Information you provide</h3>
               <p>
-                The checkout on this website is a demonstration only. It asks for an email address, phone number and shipping address,
-                but does not send or save those details. No order is placed and no payment is taken. Please do not enter real personal
-                information in the demo checkout.
+                When you check out, Stripe collects the contact, delivery and payment information needed to process your order. Your
+                payment details are entered on Stripe's hosted checkout and are not stored by this website. Catty Creations receives
+                order and delivery details through Stripe so we can manage and fulfil your purchase. Stripe processes this information
+                under its own privacy policy.
               </p>
               <p>
                 If you contact us by email, we receive the information and message you choose to include so we can respond.
@@ -705,18 +860,20 @@ function App({ initialTab = 'Catalogue' }) {
                 browser requests their content. Their own privacy policies apply to that information.
               </p>
               <p>
-                This site does not currently use customer accounts, online payment processing, analytics, or advertising tools.
+                Payments are processed by Stripe. This site does not use customer accounts, analytics, or advertising tools.
               </p>
 
               <h3>Cookies</h3>
               <p>
                 The site does not intentionally set analytics or advertising cookies. Your browser and hosting or content providers
-                may use technical storage or processes to deliver their services. You can manage cookies through your browser settings.
+                may use technical storage or processes to deliver their services. Stripe may use cookies or similar technologies on
+                its hosted checkout. You can manage cookies through your browser settings.
               </p>
 
               <h3>Use, retention and security</h3>
               <p>
-                We do not receive or retain information entered into the demo checkout. Information you send to us by email is used
+                Stripe processes checkout information and payment details. Catty Creations uses order and delivery information received
+                through Stripe to manage and fulfil orders and meet applicable obligations. Information you send to us by email is used
                 to reply and is kept only as needed for that communication or to meet applicable obligations. We take reasonable care
                 with messages we receive, but email and internet communications cannot be guaranteed to be completely secure.
               </p>
@@ -895,7 +1052,9 @@ function App({ initialTab = 'Catalogue' }) {
             <header className="cart-header">
               <div>
                 <p className="eyebrow accent">Your selection</p>
-                <h2 id="cart-title">{checkoutComplete ? 'Order confirmed' : 'Shopping cart'}</h2>
+                <h2 id="cart-title">
+                  {checkoutComplete ? 'Order confirmed' : checkoutCanceled ? 'Checkout canceled' : 'Shopping cart'}
+                </h2>
               </div>
               <button className="cart-close" type="button" aria-label="Close cart" onClick={() => setIsCartOpen(false)}>
                 ×
@@ -906,7 +1065,7 @@ function App({ initialTab = 'Catalogue' }) {
               <div className="checkout-success" role="status">
                 <span className="success-mark">✓</span>
                 <h3>Thank you for your order.</h3>
-                <p>This is a demo checkout. No payment was taken.</p>
+                <p>Your payment is confirmed. Stripe will email your receipt.</p>
                 <button
                   className="primary-button"
                   type="button"
@@ -918,15 +1077,31 @@ function App({ initialTab = 'Catalogue' }) {
                   Continue shopping
                 </button>
               </div>
+            ) : isCheckingPayment ? (
+              <div className="checkout-status-message" role="status">
+                <p>Verifying your payment with Stripe…</p>
+              </div>
             ) : cartItems.length === 0 ? (
               <div className="cart-empty">
-                <p>Your cart is empty.</p>
+                {checkoutError ? (
+                  <>
+                    <p className="checkout-error" role="alert">{checkoutError}</p>
+                    <a href="mailto:contact@cattycreations.eu">Contact us about your order</a>
+                  </>
+                ) : (
+                  <p>Your cart is empty.</p>
+                )}
                 <button className="secondary-button" type="button" onClick={() => setIsCartOpen(false)}>
                   Keep browsing
                 </button>
               </div>
             ) : (
               <>
+                {checkoutCanceled && (
+                  <p className="checkout-status-message" role="status">
+                    Checkout was canceled. Your items are still in your cart.
+                  </p>
+                )}
                 <div className="cart-items">
                   {cartItems.map((item) => (
                     <article className="cart-item" key={item.id}>
@@ -955,28 +1130,24 @@ function App({ initialTab = 'Catalogue' }) {
                   className="checkout-form"
                   onSubmit={(event) => {
                     event.preventDefault()
-                    completeCheckout()
+                    startCheckout()
                   }}
                 >
-                  <label>
-                    Email address
-                    <input type="email" name="email" autoComplete="email" required />
-                  </label>
-                  <label>
-                    Phone number
-                    <input type="tel" name="phone" autoComplete="tel" required />
-                  </label>
-                  <label className="checkout-address">
-                    Shipping address
-                    <textarea name="address" autoComplete="street-address" rows="3" required />
-                  </label>
                   <div className="cart-summary">
                     <span>Subtotal</span>
                     <strong>{formatEuro(cartTotal)}</strong>
                   </div>
-                  <p className="checkout-note">Shipping is calculated at checkout.</p>
-                  <button className="primary-button checkout-button" type="submit">
-                    Complete demo checkout
+                  <p className="checkout-note">Shipping is added at secure checkout. Payment is processed by Stripe.</p>
+                  {checkoutError && <p className="checkout-error" role="alert">{checkoutError}</p>}
+                  {!checkoutApiUrl && (
+                    <p className="checkout-note">Online checkout is not configured yet. Please contact us to place an order.</p>
+                  )}
+                  <button
+                    className="primary-button checkout-button"
+                    type="submit"
+                    disabled={!checkoutApiUrl || isCheckoutLoading}
+                  >
+                    {isCheckoutLoading ? 'Connecting to Stripe…' : 'Continue to secure checkout'}
                   </button>
                 </form>
               </>

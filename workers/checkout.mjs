@@ -1,0 +1,237 @@
+const products = new Map([
+  [1, { name: 'Mugs', amount: 1900 }],
+  [3, { name: 'Tumblers', amount: 2200 }],
+  [5, { name: 'Tote Bags', amount: 2400 }],
+  [8, { name: 'Gift Hamper', amount: 4990 }],
+  [10, { name: 'Mystery Book Pack', amount: 1850 }],
+  [11, { name: 'Christmas Hamper', amount: 4990 }],
+])
+
+const euCountries = [
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR',
+  'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK',
+  'SI', 'ES', 'SE',
+]
+
+class CheckoutError extends Error {
+  constructor(status, message) {
+    super(message)
+    this.status = status
+  }
+}
+
+function jsonResponse(body, status, origin) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Cache-Control': 'no-store',
+      'Content-Type': 'application/json; charset=utf-8',
+      Vary: 'Origin',
+    },
+  })
+}
+
+function validateOrigin(env) {
+  if (!env.ALLOWED_ORIGIN) {
+    throw new CheckoutError(503, 'Checkout is not configured. Please contact us.')
+  }
+
+  let allowedOrigin
+  try {
+    allowedOrigin = new URL(env.ALLOWED_ORIGIN)
+  } catch {
+    throw new CheckoutError(503, 'Checkout is not configured. Please contact us.')
+  }
+
+  if (
+    allowedOrigin.origin !== env.ALLOWED_ORIGIN ||
+    (allowedOrigin.protocol !== 'https:' && allowedOrigin.hostname !== 'localhost')
+  ) {
+    throw new CheckoutError(503, 'Checkout is not configured. Please contact us.')
+  }
+  return allowedOrigin.origin
+}
+
+function validateItems(items) {
+  if (!Array.isArray(items) || items.length === 0 || items.length > 20) {
+    throw new CheckoutError(400, 'Your cart is invalid. Please review it and try again.')
+  }
+
+  return items.map((item) => {
+    const product = products.get(item?.productId)
+    if (
+      !item ||
+      !product ||
+      !Number.isInteger(item.quantity) ||
+      item.quantity < 1 ||
+      item.quantity > 99 ||
+      !Array.isArray(item.options) ||
+      item.options.length > 5 ||
+      item.options.some((option) => (
+        typeof option !== 'string' ||
+        option.length > 100 ||
+        /[\u0000-\u001f\u007f]/.test(option)
+      ))
+    ) {
+      throw new CheckoutError(400, 'Your cart contains an invalid item. Please review it and try again.')
+    }
+
+    return { product, quantity: item.quantity, options: item.options }
+  })
+}
+
+async function stripeRequest(path, env, init = {}) {
+  let response
+  try {
+    response = await fetch(`https://api.stripe.com/v1/${path}`, {
+      ...init,
+      headers: {
+        Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+        ...init.headers,
+      },
+    })
+  } catch (error) {
+    console.error('Stripe request failed to reach the provider.', error)
+    throw new CheckoutError(502, 'The payment provider is unavailable. Please try again.')
+  }
+
+  let result
+  try {
+    result = await response.json()
+  } catch (error) {
+    console.error('Stripe returned an invalid response.', error)
+    throw new CheckoutError(502, 'The payment provider returned an invalid response. Please try again.')
+  }
+
+  if (!response.ok) {
+    console.error('Stripe request failed.', response.status, result?.error?.code)
+    throw new CheckoutError(502, 'The payment provider could not process checkout. Please try again.')
+  }
+  return result
+}
+
+async function createCheckoutSession(request, env, origin) {
+  if (!env.STRIPE_SECRET_KEY || !env.STRIPE_SHIPPING_RATE_ID) {
+    throw new CheckoutError(503, 'Checkout is not configured. Please contact us.')
+  }
+
+  if (Number(request.headers.get('Content-Length') || 0) > 16_384) {
+    throw new CheckoutError(413, 'Your cart is too large to check out.')
+  }
+
+  let body
+  try {
+    body = await request.json()
+  } catch {
+    throw new CheckoutError(400, 'Your cart could not be read. Please try again.')
+  }
+
+  const items = validateItems(body?.items)
+  const params = new URLSearchParams()
+  params.set('mode', 'payment')
+  params.set('success_url', `${origin}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`)
+  params.set('cancel_url', `${origin}/?checkout=cancel`)
+  params.set('billing_address_collection', 'required')
+  params.set('metadata[storefront]', 'catty-creations')
+  params.set('shipping_address_collection[allowed_countries][0]', euCountries[0])
+  euCountries.slice(1).forEach((country, index) => {
+    params.set(`shipping_address_collection[allowed_countries][${index + 1}]`, country)
+  })
+  params.set('phone_number_collection[enabled]', 'true')
+  params.set('shipping_options[0][shipping_rate]', env.STRIPE_SHIPPING_RATE_ID)
+
+  items.forEach(({ product, quantity, options }, index) => {
+    params.set(`line_items[${index}][price_data][currency]`, 'eur')
+    params.set(`line_items[${index}][price_data][unit_amount]`, String(product.amount))
+    params.set(`line_items[${index}][price_data][product_data][name]`, product.name)
+    if (options.length > 0) {
+      params.set(`line_items[${index}][price_data][product_data][description]`, options.join(' · '))
+    }
+    params.set(`line_items[${index}][quantity]`, String(quantity))
+  })
+
+  const session = await stripeRequest('checkout/sessions', env, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: params,
+  })
+  let checkoutUrl
+  try {
+    checkoutUrl = new URL(session.url)
+  } catch {
+    checkoutUrl = null
+  }
+  if (checkoutUrl?.origin !== 'https://checkout.stripe.com') {
+    console.error('Stripe did not return a hosted Checkout URL.')
+    throw new CheckoutError(502, 'The payment provider returned an invalid checkout link.')
+  }
+  return jsonResponse({ url: checkoutUrl.href }, 200, origin)
+}
+
+async function getCheckoutSession(request, env, origin) {
+  if (!env.STRIPE_SECRET_KEY) {
+    throw new CheckoutError(503, 'Checkout is not configured. Please contact us.')
+  }
+
+  const sessionId = new URL(request.url).searchParams.get('session_id')
+  if (!sessionId || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) {
+    throw new CheckoutError(400, 'The checkout session is invalid.')
+  }
+
+  const session = await stripeRequest(`checkout/sessions/${encodeURIComponent(sessionId)}`, env)
+  if (
+    session.mode !== 'payment' ||
+    session.currency !== 'eur' ||
+    session.metadata?.storefront !== 'catty-creations'
+  ) {
+    throw new CheckoutError(400, 'The checkout session is invalid.')
+  }
+  return jsonResponse({
+    status: session.status,
+    paymentStatus: session.payment_status,
+  }, 200, origin)
+}
+
+export default {
+  async fetch(request, env) {
+    let origin
+    try {
+      origin = validateOrigin(env)
+      if (request.headers.get('Origin') !== origin) {
+        throw new CheckoutError(403, 'This checkout request is not allowed.')
+      }
+
+      if (request.method === 'OPTIONS') {
+        return new Response(null, {
+          status: 204,
+          headers: {
+            'Access-Control-Allow-Origin': origin,
+            'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type',
+            'Access-Control-Max-Age': '86400',
+            Vary: 'Origin',
+          },
+        })
+      }
+
+      const { pathname } = new URL(request.url)
+      if (pathname === '/api/create-checkout-session' && request.method === 'POST') {
+        return await createCheckoutSession(request, env, origin)
+      }
+      if (pathname === '/api/checkout-session' && request.method === 'GET') {
+        return await getCheckoutSession(request, env, origin)
+      }
+      throw new CheckoutError(404, 'Checkout endpoint not found.')
+    } catch (error) {
+      const status = error instanceof CheckoutError ? error.status : 500
+      const message = error instanceof CheckoutError
+        ? error.message
+        : 'Checkout could not be completed. Please try again.'
+      if (!(error instanceof CheckoutError)) console.error('Checkout request failed.', error)
+      return jsonResponse({ error: message }, status, origin || '*')
+    }
+  },
+}

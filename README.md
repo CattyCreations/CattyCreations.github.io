@@ -15,6 +15,52 @@ The production build prerenders the storefront, `/studio/`, and
 `/fulfillment-services/` to readable HTML before deployment, then hydrates those
 pages in the browser for interactive use.
 
+## Payments and checkout
+
+The storefront uses Stripe-hosted Checkout. Card details are entered on Stripe
+and are never handled by this website. The Cloudflare Worker in
+`workers/checkout.mjs` creates Checkout sessions from a server-side product
+price list, collects contact and EU shipping details, and verifies payment
+status when a customer returns. Orders and receipts are available in the
+Stripe dashboard; automated fulfilment is not configured.
+
+To set up and test checkout:
+
+1. Create a Stripe account and use **test mode**. In the Stripe dashboard, add
+   a fixed EUR shipping rate and copy its test-mode ID.
+2. Deploy the Worker with Wrangler:
+
+   ```sh
+   npx wrangler login
+   npx wrangler deploy
+   npx wrangler secret put STRIPE_SECRET_KEY
+   ```
+
+   Enter the Stripe test secret key only in Wrangler's secure prompt. In the
+   Cloudflare Worker settings, add `STRIPE_SHIPPING_RATE_ID` as a variable with
+   the test shipping rate ID. `ALLOWED_ORIGIN` is set in `wrangler.toml` and
+   should match the storefront's exact origin.
+3. Add a GitHub Actions repository variable named `VITE_CHECKOUT_API_URL` with
+   the deployed Worker URL (for example,
+   `https://catty-creations-checkout.<your-account>.workers.dev`), then run the
+   **Deploy to GitHub Pages** workflow. Without this variable, checkout stays
+   disabled and the site displays a contact message.
+4. Test a complete checkout using Stripe's test card details. Use a test-mode
+   shipping rate and test secret key; never put a Stripe secret in the website
+   or GitHub Actions variables.
+
+The Worker only accepts product IDs and quantities; it determines prices on
+the server and restricts shipping to EU countries. Keep its product list in
+sync with the storefront when product prices change. `npm test` runs the
+focused checkout Worker tests.
+
+Stripe test mode does not charge transaction fees. Cloudflare Workers has a
+free plan with usage limits. Live Stripe payments incur transaction fees at
+the rate applicable to the merchant's country and payment method. Before
+accepting live orders, switch the Worker to live Stripe credentials and a
+live-mode shipping rate, and review applicable tax, shipping, and privacy
+requirements.
+
 ## Design studio
 
 Visit `/studio/` to create a mug-wrap or tumbler design with stickers, uploaded

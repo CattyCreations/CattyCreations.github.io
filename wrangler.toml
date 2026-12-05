@@ -1,0 +1,6 @@
+name = "catty-creations-checkout"
+main = "workers/checkout.mjs"
+compatibility_date = "2026-12-05"
+
+[vars]
+ALLOWED_ORIGIN = "https://cattycreations.eu"
