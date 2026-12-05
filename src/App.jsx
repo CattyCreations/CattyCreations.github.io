@@ -609,69 +609,6 @@ function App({ initialTab = 'Catalogue' }) {
           </section>
         )}
 
-        {activeTab === 'Catalogue' && !showBestsellers && selectedCategory === 'All' && <section className="categories" id="category-list">
-          {categories.map((item) => (
-            <button
-              key={item.name}
-              type="button"
-              className="category-card category-button"
-              onClick={() => browseCategory(item.name)}
-            >
-              <img src={item.image} alt={item.name} />
-              <div className="category-copy">
-                <h3>{item.name}</h3>
-                <p>{item.count}</p>
-              </div>
-            </button>
-          ))}
-        </section>}
-
-        {activeTab === 'Catalogue' && !showBestsellers && selectedCategory === 'Gift Hampers' && <section className="christmas-hamper" id="christmas-hamper">
-          <div className="hamper-gallery">
-            <div className="hamper-main-image">
-              <img src={newChristmasHamperPhoto} alt="Christmas hamper" />
-              <span className="hamper-badge">Christmas Hamper</span>
-            </div>
-          </div>
-
-          <div className="hamper-details">
-            <p className="eyebrow accent">🎄 Limited holiday edition</p>
-            <h3>Christmas Hamper</h3>
-            <p className="hamper-intro">
-              The most special hamper of the year! A festive Christmas edition, perfect for giving to someone you love or enjoying yourself.
-            </p>
-
-            <div className="hamper-price">
-              <span>Regular price</span>
-              <strong>€49.90</strong>
-              <small>Taxes included. Shipping calculated at checkout.</small>
-            </div>
-
-            <div className="hamper-includes">
-              <h4>What's included</h4>
-              <ul>
-                <li>Secret Book with reading accessories</li>
-                <li>Glass tumbler with glass straw</li>
-                <li>Straw cleaner and coaster</li>
-                <li>Tote bag</li>
-                <li>Candle</li>
-              </ul>
-            </div>
-
-            <button
-              className="primary-button hamper-add"
-              type="button"
-              onClick={() => openProductDetails(products.find((product) => product.id === 11))}
-            >
-              Customize and add to cart
-            </button>
-
-            <button className="hamper-share" type="button" onClick={shareChristmasHamper}>
-              <span>↗</span> Share
-            </button>
-          </div>
-        </section>}
-
         {activeTab === 'Catalogue' && <section id="catalog" className="catalog-section">
           <div className="section-header">
             <div>
@@ -700,9 +637,7 @@ function App({ initialTab = 'Catalogue' }) {
                 onClick={() => {
                   setShowBestsellers(false)
                   setSelectedCategory(filter)
-                  if (filter === 'All') {
-                    scrollToSection('category-list')
-                  } else if (filter === 'Gift Hampers') {
+                  if (filter === 'Gift Hampers') {
                     scrollToSection('christmas-hamper')
                   }
                 }}
@@ -711,6 +646,69 @@ function App({ initialTab = 'Catalogue' }) {
               </button>
             ))}
           </div>
+
+          {!showBestsellers && selectedCategory === 'All' && <section className="categories" id="category-list">
+            {categories.map((item) => (
+              <button
+                key={item.name}
+                type="button"
+                className="category-card category-button"
+                onClick={() => browseCategory(item.name)}
+              >
+                <img src={item.image} alt={item.name} />
+                <div className="category-copy">
+                  <h3>{item.name}</h3>
+                  <p>{item.count}</p>
+                </div>
+              </button>
+            ))}
+          </section>}
+
+          {!showBestsellers && selectedCategory === 'Gift Hampers' && <section className="christmas-hamper" id="christmas-hamper">
+            <div className="hamper-gallery">
+              <div className="hamper-main-image">
+                <img src={newChristmasHamperPhoto} alt="Christmas hamper" />
+                <span className="hamper-badge">Christmas Hamper</span>
+              </div>
+            </div>
+
+            <div className="hamper-details">
+              <p className="eyebrow accent">🎄 Limited holiday edition</p>
+              <h3>Christmas Hamper</h3>
+              <p className="hamper-intro">
+                The most special hamper of the year! A festive Christmas edition, perfect for giving to someone you love or enjoying yourself.
+              </p>
+
+              <div className="hamper-price">
+                <span>Regular price</span>
+                <strong>€49.90</strong>
+                <small>Taxes included. Shipping calculated at checkout.</small>
+              </div>
+
+              <div className="hamper-includes">
+                <h4>What's included</h4>
+                <ul>
+                  <li>Secret Book with reading accessories</li>
+                  <li>Glass tumbler with glass straw</li>
+                  <li>Straw cleaner and coaster</li>
+                  <li>Tote bag</li>
+                  <li>Candle</li>
+                </ul>
+              </div>
+
+              <button
+                className="primary-button hamper-add"
+                type="button"
+                onClick={() => openProductDetails(products.find((product) => product.id === 11))}
+              >
+                Customize and add to cart
+              </button>
+
+              <button className="hamper-share" type="button" onClick={shareChristmasHamper}>
+                <span>↗</span> Share
+              </button>
+            </div>
+          </section>}
 
           {filteredProducts.length > 0 && <div className="product-grid">
             {filteredProducts.map((product) => (
