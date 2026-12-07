@@ -674,7 +674,7 @@ function App({ initialTab = 'Catalogue' }) {
         )}
 
         {activeTab === 'Catalogue' && <section id="catalog" className="catalog-section">
-          {selectedCategory === 'All' && <section className="christmas-hamper" id="christmas-hamper">
+          <section className="christmas-hamper" id="christmas-hamper">
             <div className="hamper-gallery">
               <div className="hamper-main-image">
                 <img src={newChristmasHamperPhoto} alt="Christmas hamper" />
@@ -718,7 +718,7 @@ function App({ initialTab = 'Catalogue' }) {
                 <span>↗</span> Share
               </button>
             </div>
-          </section>}
+          </section>
 
           <div className="section-header">
             <div>
