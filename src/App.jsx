@@ -1112,6 +1112,7 @@ function App({ initialTab = 'Catalogue' }) {
                     <option value="">Select</option>
                     <option>Spanish</option>
                     <option>English</option>
+                    <option>German</option>
                   </select>
                 </label>
               )}
