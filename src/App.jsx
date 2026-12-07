@@ -25,10 +25,12 @@ const helloWinterTumblerPhoto = '/images/products/hello-winter-tumbler.jpeg'
 const helloWinterTumblerDesignPhoto = '/images/products/hello-winter-tumbler-design.jpeg'
 const christmasCookieTumblerPhoto = '/images/products/christmas-cookie-tumbler.jpeg'
 const christmasCookieTumblerDesignPhoto = '/images/products/christmas-cookie-tumbler-design.jpeg'
+const christmasCharmTumblerPhoto = '/images/products/christmas-charm-tumbler.jpeg'
+const christmasCharmTumblerDesignPhoto = '/images/products/christmas-charm-tumbler-design.jpeg'
 
 const categories = [
   { name: 'Mugs', count: '1 design', image: mugsCategoryPhoto },
-  { name: 'Tumblers', count: '5 designs', image: tumblersCategoryPhoto },
+  { name: 'Tumblers', count: '6 designs', image: tumblersCategoryPhoto },
   { name: 'Tote Bags', count: '1 design', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '2 bundles', image: giftHamperPhoto },
   { name: 'Mystery Books', count: '1 title', image: mysteryBookBundlePhoto },
@@ -118,6 +120,19 @@ const products = [
     description: 'A festive glass tumbler decorated with Christmas cookies, trees, stars and Merry Christmas lettering.',
   },
   {
+    id: 16,
+    name: 'Christmas Charm',
+    price: '€22.00',
+    tag: 'Christmas Edition',
+    category: 'Tumblers',
+    image: christmasCharmTumblerPhoto,
+    gallery: [{
+      src: christmasCharmTumblerDesignPhoto,
+      alt: 'Christmas charm tumbler design sheet',
+    }],
+    description: 'A festive glass tumbler decorated with Santa, gingerbread, stockings, gifts and Merry Christmas lettering.',
+  },
+  {
     id: 5,
     name: 'Tote Bag',
     price: '€24.00',
@@ -145,6 +160,7 @@ const products = [
     image: mysteryBookBundlePhoto,
     description: 'A paired collection of poetry and classic literature, curated as a thoughtful reading gift.',
     asksGenre: true,
+    asksLanguage: true,
     bestseller: true,
   },
 ]
@@ -658,7 +674,7 @@ function App({ initialTab = 'Catalogue' }) {
         )}
 
         {activeTab === 'Catalogue' && <section id="catalog" className="catalog-section">
-          <section className="christmas-hamper" id="christmas-hamper">
+          {selectedCategory === 'All' && <section className="christmas-hamper" id="christmas-hamper">
             <div className="hamper-gallery">
               <div className="hamper-main-image">
                 <img src={newChristmasHamperPhoto} alt="Christmas hamper" />
@@ -702,7 +718,7 @@ function App({ initialTab = 'Catalogue' }) {
                 <span>↗</span> Share
               </button>
             </div>
-          </section>
+          </section>}
 
           <div className="section-header">
             <div>
