@@ -371,7 +371,7 @@ function App({ initialTab = 'Catalogue' }) {
     setActiveTab('Catalogue')
     setSelectedCategory(category)
     setShowBestsellers(false)
-    scrollToSection('catalog')
+    scrollToSection('catalog-products')
   }
 
   const openProductDetails = (product) => {
@@ -720,7 +720,7 @@ function App({ initialTab = 'Catalogue' }) {
             </div>
           </section>
 
-          <div className="section-header">
+          <div className="section-header" id="catalog-products">
             <div>
               <h3>{showBestsellers ? 'Bestsellers' : selectedCategory === 'All' ? 'By Category' : selectedCategory}</h3>
             </div>
@@ -747,9 +747,6 @@ function App({ initialTab = 'Catalogue' }) {
                 onClick={() => {
                   setShowBestsellers(false)
                   setSelectedCategory(filter)
-                  if (filter === 'Gift Hampers') {
-                    scrollToSection('catalog')
-                  }
                 }}
               >
                 {filter}
