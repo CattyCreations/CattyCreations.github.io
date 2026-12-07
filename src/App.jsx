@@ -19,10 +19,10 @@ const mugsCategoryPhoto = '/images/products/mug.jpeg'
 const toteCategoryPhoto = '/images/products/tote-bag.jpeg'
 const christmasEditionTumblerPhoto = '/images/products/christmas-edition-tumbler.jpeg'
 const christmasEditionTumblerDesignPhoto = '/images/products/christmas-edition-tumbler-design.jpeg'
-const cuteChristmasCatTumblerPhoto = '/images/products/Cat.jfif.jpeg'
-const cuteChristmasCatTumblerDesignPhoto = '/images/products/Cat_1.jfif.jpeg'
-const helloWinterTumblerPhoto = '/images/products/WhatsApp Image 2026-12-07 at 7.38.40 AM.jpeg'
-const helloWinterTumblerDesignPhoto = '/images/products/WhatsApp Image 2026-12-07 at 7.38.40 AM (1).jpeg'
+const cuteChristmasCatTumblerPhoto = '/images/products/cute-christmas-cat-tumbler.jpeg'
+const cuteChristmasCatTumblerDesignPhoto = '/images/products/cute-christmas-cat-tumbler-design.jpeg'
+const helloWinterTumblerPhoto = '/images/products/hello-winter-tumbler.jpeg'
+const helloWinterTumblerDesignPhoto = '/images/products/hello-winter-tumbler-design.jpeg'
 
 const categories = [
   { name: 'Mugs', count: '1 design', image: mugsCategoryPhoto },
