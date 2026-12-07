@@ -23,10 +23,12 @@ const cuteChristmasCatTumblerPhoto = '/images/products/cute-christmas-cat-tumble
 const cuteChristmasCatTumblerDesignPhoto = '/images/products/cute-christmas-cat-tumbler-design.jpeg'
 const helloWinterTumblerPhoto = '/images/products/hello-winter-tumbler.jpeg'
 const helloWinterTumblerDesignPhoto = '/images/products/hello-winter-tumbler-design.jpeg'
+const christmasCookieTumblerPhoto = '/images/products/christmas-cookie-tumbler.jpeg'
+const christmasCookieTumblerDesignPhoto = '/images/products/christmas-cookie-tumbler-design.jpeg'
 
 const categories = [
   { name: 'Mugs', count: '1 design', image: mugsCategoryPhoto },
-  { name: 'Tumblers', count: '4 designs', image: tumblersCategoryPhoto },
+  { name: 'Tumblers', count: '5 designs', image: tumblersCategoryPhoto },
   { name: 'Tote Bags', count: '1 design', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '2 bundles', image: giftHamperPhoto },
   { name: 'Mystery Books', count: '1 title', image: mysteryBookBundlePhoto },
@@ -65,16 +67,16 @@ const products = [
   },
   {
     id: 12,
-    name: 'Christmas Edition',
+    name: 'Christmas Santa',
     price: '€22.00',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: christmasEditionTumblerPhoto,
     gallery: [{
       src: christmasEditionTumblerDesignPhoto,
-      alt: 'Close-up of the Christmas tumbler design sheet',
+      alt: 'Close-up of the Christmas Santa tumbler design sheet',
     }],
-    description: 'A festive glass tumbler decorated with a cheerful Santa and Christmas details.',
+    description: 'A festive glass tumbler decorated with cheerful Santa and Christmas details.',
   },
   {
     id: 13,
@@ -101,6 +103,19 @@ const products = [
       alt: 'Hello Winter tumbler design sheet',
     }],
     description: 'A cozy glass tumbler decorated with snowy blue winter accessories and Hello Winter lettering.',
+  },
+  {
+    id: 15,
+    name: 'Christmas Cookie',
+    price: '€22.00',
+    tag: 'Christmas Edition',
+    category: 'Tumblers',
+    image: christmasCookieTumblerPhoto,
+    gallery: [{
+      src: christmasCookieTumblerDesignPhoto,
+      alt: 'Christmas cookie tumbler design sheet',
+    }],
+    description: 'A festive glass tumbler decorated with Christmas cookies, trees, stars and Merry Christmas lettering.',
   },
   {
     id: 5,
