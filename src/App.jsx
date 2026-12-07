@@ -103,32 +103,6 @@ const products = [
     description: 'A cozy glass tumbler decorated with snowy blue winter accessories and Hello Winter lettering.',
   },
   {
-    id: 13,
-    name: 'Cute Christmas Cat',
-    price: '€22.00',
-    tag: 'Christmas Edition',
-    category: 'Tumblers',
-    image: cuteChristmasCatTumblerPhoto,
-    gallery: [{
-      src: cuteChristmasCatTumblerDesignPhoto,
-      alt: 'Close-up of the Cute Christmas Cat tumbler design sheet',
-    }],
-    description: 'A festive glass tumbler decorated with cute black cats in Christmas outfits and seasonal details.',
-  },
-  {
-    id: 14,
-    name: 'Hello Winter',
-    price: '€22.00',
-    tag: 'Winter Edition',
-    category: 'Tumblers',
-    image: helloWinterTumblerPhoto,
-    gallery: [{
-      src: helloWinterTumblerDesignPhoto,
-      alt: 'Close-up of the Hello Winter tumbler design sheet',
-    }],
-    description: 'A cozy glass tumbler with a blue winter pattern and Hello Winter lettering.',
-  },
-  {
     id: 5,
     name: 'Tote Bag',
     price: '€24.00',
