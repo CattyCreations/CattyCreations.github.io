@@ -37,6 +37,10 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
         { productId: 15, quantity: 1, options: [] },
         { productId: 16, quantity: 1, options: [] },
         { productId: 17, quantity: 1, options: [] },
+        { productId: 5, quantity: 1, options: [] },
+        { productId: 8, quantity: 1, options: [] },
+        { productId: 10, quantity: 1, options: [] },
+        { productId: 11, quantity: 1, options: [] },
       ],
     }),
   })
@@ -48,7 +52,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   assert.equal(result.url, 'https://checkout.stripe.com/c/pay/cs_test_session')
   assert.equal(stripeRequest.url, 'https://api.stripe.com/v1/checkout/sessions')
   assert.equal(stripeRequest.options.headers.Authorization, 'Bearer sk_test_example')
-  assert.equal(params.get('line_items[0][price_data][unit_amount]'), '1690')
+  assert.equal(params.get('line_items[0][price_data][unit_amount]'), '1352')
   assert.equal(params.get('line_items[0][quantity]'), '2')
   assert.equal(params.get('line_items[0][price_data][product_data][name]'), 'Santa Dog Cup')
   assert.equal(
@@ -59,20 +63,28 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   assert.equal(params.get('shipping_address_collection[allowed_countries][0]'), 'AT')
   assert.equal(params.get('metadata[storefront]'), 'catty-creations')
   const expectedProducts = [
-    ['Cute Cat Cup', '1690', 'Material: Premium Porcelain'],
-    ['Hello Winter Cup', '1690', 'Material: Premium Porcelain'],
-    ['Christmas Santa Tumbler', '1990', 'Material: Glass'],
-    ['Cute Christmas Cat Tumbler', '2190', 'Material: Glass'],
-    ['Hello Winter Tumbler', '1990', 'Material: Glass'],
-    ['Christmas Cookie Tumbler', '1990', 'Material: Glass'],
-    ['Christmas Charm Tumbler', '1990', 'Material: Glass'],
-    ['Cute Christmas Dog Tumbler', '2190', 'Material: Glass'],
+    ['Cute Cat Cup', '1352', 'Material: Premium Porcelain'],
+    ['Hello Winter Cup', '1352', 'Material: Premium Porcelain'],
+    ['Christmas Santa Tumbler', '1592', 'Material: Glass'],
+    ['Cute Christmas Cat Tumbler', '1752', 'Material: Glass'],
+    ['Hello Winter Tumbler', '1592', 'Material: Glass'],
+    ['Christmas Cookie Tumbler', '1592', 'Material: Glass'],
+    ['Christmas Charm Tumbler', '1592', 'Material: Glass'],
+    ['Cute Christmas Dog Tumbler', '1752', 'Material: Glass'],
+    ['Tote Bag', '1920', null],
+    ['Gift Hamper', '3992', null],
+    ['Mystery Book Pack', '1480', null],
+    ['Christmas Hamper', '3992', null],
   ]
   expectedProducts.forEach(([name, amount, description], index) => {
     const lineItemIndex = index + 1
     assert.equal(params.get(`line_items[${lineItemIndex}][price_data][unit_amount]`), amount)
     assert.equal(params.get(`line_items[${lineItemIndex}][price_data][product_data][name]`), name)
-    assert.equal(params.get(`line_items[${lineItemIndex}][price_data][product_data][description]`), description)
+    if (description) {
+      assert.equal(params.get(`line_items[${lineItemIndex}][price_data][product_data][description]`), description)
+    } else {
+      assert.equal(params.get(`line_items[${lineItemIndex}][price_data][product_data][description]`), null)
+    }
   })
 })
 

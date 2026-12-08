@@ -201,6 +201,8 @@ const products = [
   },
 ]
 
+const christmasHamperProduct = products.find((product) => product.id === 11)
+
 const reasons = [
   'Premium personalisation for meaningful gifting',
   'Small-batch production with European quality standards',
@@ -220,7 +222,12 @@ const tabs = ['Catalogue', 'Fulfillment Services']
 const productFilters = ['All', 'Cups', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
 const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
+const christmasDiscountPercent = 20
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
+const getDiscountedPriceValue = (price) => Math.round(
+  getPriceValue(price) * 100 * (1 - christmasDiscountPercent / 100)
+) / 100
+const getDiscountedPriceString = (price) => `€${getDiscountedPriceValue(price).toFixed(2)}`
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
 
 function App({ initialTab = 'Catalogue' }) {
@@ -228,6 +235,7 @@ function App({ initialTab = 'Catalogue' }) {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
+  const [isChristmasPopupOpen, setIsChristmasPopupOpen] = useState(initialTab === 'Catalogue')
   const [activePolicy, setActivePolicy] = useState(null)
   const [isLogoOpen, setIsLogoOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
@@ -256,6 +264,7 @@ function App({ initialTab = 'Catalogue' }) {
     const checkoutResult = params.get('checkout')
     if (!checkoutResult) return undefined
 
+    setIsChristmasPopupOpen(false)
     setIsCartOpen(true)
     const clearCheckoutParams = () => {
       params.delete('checkout')
@@ -283,7 +292,15 @@ function App({ initialTab = 'Catalogue' }) {
             ) {
               throw new Error('Saved cart is invalid.')
             }
-            return { ...product, productId: product.id, id: `restored-${index}`, quantity: item.quantity, options: item.options }
+            return {
+              ...product,
+              regularPrice: product.price,
+              price: getDiscountedPriceString(product.price),
+              productId: product.id,
+              id: `restored-${index}`,
+              quantity: item.quantity,
+              options: item.options,
+            }
           }))
         }
         window.sessionStorage.removeItem(checkoutCartStorageKey)
@@ -341,11 +358,12 @@ function App({ initialTab = 'Catalogue' }) {
   }, [])
 
   useEffect(() => {
-    if (!isCartOpen && !selectedProduct && !activePolicy && !isLogoOpen) return undefined
+    if (!isCartOpen && !selectedProduct && !activePolicy && !isLogoOpen && !isChristmasPopupOpen) return undefined
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsCartOpen(false)
+        setIsChristmasPopupOpen(false)
         setActivePolicy(null)
         setIsLogoOpen(false)
         closeProductDetails()
@@ -354,7 +372,7 @@ function App({ initialTab = 'Catalogue' }) {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isCartOpen, activePolicy, isLogoOpen, selectedProduct])
+  }, [isCartOpen, isChristmasPopupOpen, activePolicy, isLogoOpen, selectedProduct])
 
   const markets = useMemo(
     () => ({
@@ -415,13 +433,18 @@ function App({ initialTab = 'Catalogue' }) {
     setCheckoutComplete(false)
     setCheckoutCanceled(false)
     setCheckoutError('')
-    setCartItems((currentItems) => addItemToCart(currentItems, product, options, quantityToAdd))
+    const discountedProduct = {
+      ...product,
+      regularPrice: product.price,
+      price: getDiscountedPriceString(product.price),
+    }
+    setCartItems((currentItems) => addItemToCart(currentItems, discountedProduct, options, quantityToAdd))
   }
 
   const shareChristmasHamper = async () => {
     const shareData = {
       title: 'Christmas Hamper',
-      text: 'Christmas Hamper - €49.90',
+      text: `Christmas Hamper - ${formatEuro(getDiscountedPriceValue(christmasHamperProduct.price))}`,
       url: window.location.href,
     }
 
@@ -708,7 +731,9 @@ function App({ initialTab = 'Catalogue' }) {
 
               <div className="hamper-price">
                 <span>Regular price</span>
-                <strong>€49.90</strong>
+                <del>{formatEuro(getPriceValue(christmasHamperProduct.price))}</del>
+                <span>Christmas price</span>
+                <strong>{formatEuro(getDiscountedPriceValue(christmasHamperProduct.price))}</strong>
                 <small>Taxes included. Shipping calculated at checkout.</small>
               </div>
 
@@ -726,7 +751,7 @@ function App({ initialTab = 'Catalogue' }) {
               <button
                 className="primary-button hamper-add"
                 type="button"
-                onClick={() => openProductDetails(products.find((product) => product.id === 11))}
+                onClick={() => openProductDetails(christmasHamperProduct)}
               >
                 Customize and add to cart
               </button>
@@ -800,7 +825,10 @@ function App({ initialTab = 'Catalogue' }) {
                     <div>
                       <h4>{product.name}</h4>
                     </div>
-                    <strong>{product.price}</strong>
+                    <span className="product-prices">
+                      <del>{formatEuro(getPriceValue(product.price))}</del>
+                      <strong>{formatEuro(getDiscountedPriceValue(product.price))}</strong>
+                    </span>
                   </div>
                 </button>
                 <div className="product-actions">
@@ -1160,7 +1188,10 @@ function App({ initialTab = 'Catalogue' }) {
               </div>
 
               <div className="product-detail-footer">
-                <strong>{formatEuro(getPriceValue(selectedProduct.price) * selectedProductQuantity)}</strong>
+                <div className="product-detail-prices">
+                  <del>{formatEuro(getPriceValue(selectedProduct.price) * selectedProductQuantity)}</del>
+                  <strong>{formatEuro(getDiscountedPriceValue(selectedProduct.price) * selectedProductQuantity)}</strong>
+                </div>
                 <button
                   className="primary-button"
                   type="button"
@@ -1282,7 +1313,10 @@ function App({ initialTab = 'Catalogue' }) {
                       <img src={item.image} alt="" />
                       <div className="cart-item-info">
                         <h3>{item.name}</h3>
-                        <p>{item.price}</p>
+                        <div className="cart-item-prices">
+                          <del>{formatEuro(getPriceValue(item.regularPrice ?? item.price))}</del>
+                          <strong>{item.price}</strong>
+                        </div>
                         {item.options?.map((option) => (
                           <p className="cart-option" key={option}>{option}</p>
                         ))}
@@ -1301,7 +1335,10 @@ function App({ initialTab = 'Catalogue' }) {
                           </button>
                         </div>
                       </div>
-                      <strong>{formatEuro(getPriceValue(item.price) * item.quantity)}</strong>
+                      <div className="cart-item-total">
+                        <del>{formatEuro(getPriceValue(item.regularPrice ?? item.price) * item.quantity)}</del>
+                        <strong>{formatEuro(getPriceValue(item.price) * item.quantity)}</strong>
+                      </div>
                     </article>
                   ))}
                 </div>
@@ -1313,7 +1350,7 @@ function App({ initialTab = 'Catalogue' }) {
                   }}
                 >
                   <div className="cart-summary">
-                    <span>Subtotal</span>
+                    <span>Subtotal (20% Christmas discount applied)</span>
                     <strong>{formatEuro(cartTotal)}</strong>
                   </div>
                   <p className="checkout-note">Shipping is added at secure checkout. Payment is processed by Stripe.</p>
@@ -1331,6 +1368,37 @@ function App({ initialTab = 'Catalogue' }) {
                 </form>
               </>
             )}
+          </section>
+        </div>
+      )}
+
+      {isChristmasPopupOpen && (
+        <div
+          className="cart-overlay christmas-sale-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsChristmasPopupOpen(false)
+          }}
+        >
+          <section
+            className="christmas-sale-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="christmas-sale-title"
+          >
+            <button
+              className="cart-close product-detail-close"
+              type="button"
+              aria-label="Close Christmas discount"
+              onClick={() => setIsChristmasPopupOpen(false)}
+            >
+              ×
+            </button>
+            <p className="eyebrow accent">Christmas special</p>
+            <h2 id="christmas-sale-title">20% off all items</h2>
+            <p>Enjoy 20% off every cup, tumbler, gift and more. The discount is applied automatically at checkout.</p>
+            <button className="primary-button" type="button" onClick={() => setIsChristmasPopupOpen(false)}>
+              Shop now
+            </button>
           </section>
         </div>
       )}
