@@ -16,8 +16,11 @@ const giftHamperPhoto = '/images/products/gift-hamper.jpeg'
 const mysteryBookBundlePhoto = '/images/products/mystery-book-pack.jpeg'
 const cuteChristmasDogPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.26.54 PM (1).jpeg'
 const cuteChristmasDogDesignPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.26.54 PM.jpeg'
+const santaDogMugPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM (2).jpeg'
+const catMugPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM (1).jpeg'
+const helloWinterMugPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM.jpeg'
 const tumblersCategoryPhoto = cuteChristmasDogPhoto
-const mugsCategoryPhoto = '/images/products/mug.jpeg'
+const mugsCategoryPhoto = santaDogMugPhoto
 const toteCategoryPhoto = '/images/products/tote-bag.jpeg'
 const christmasEditionTumblerPhoto = '/images/products/christmas-edition-tumbler.jpeg'
 const christmasEditionTumblerDesignPhoto = '/images/products/christmas-edition-tumbler-design.jpeg'
@@ -31,7 +34,7 @@ const christmasCharmTumblerPhoto = '/images/products/christmas-charm-tumbler.jpe
 const christmasCharmTumblerDesignPhoto = '/images/products/christmas-charm-tumbler-design.jpeg'
 
 const categories = [
-  { name: 'Mugs', count: '1 design', image: mugsCategoryPhoto },
+  { name: 'Mugs', count: '3 designs', image: mugsCategoryPhoto },
   { name: 'Tumblers', count: '6 designs', image: tumblersCategoryPhoto },
   { name: 'Tote Bags', count: '1 design', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '2 bundles', image: giftHamperPhoto },
@@ -52,18 +55,36 @@ const products = [
     bestseller: true,
   },
   {
-    id: 1,
-    name: 'Mug',
-    price: '€19.00',
+    id: 18,
+    name: 'Santa Dog',
+    price: '€16.90',
+    tag: 'Christmas Edition',
     category: 'Mugs',
-    image: mugsCategoryPhoto,
-    description: 'A classic mug for coffee, tea and other everyday drinks.',
-    bestseller: true,
+    image: santaDogMugPhoto,
+    description: 'A festive mug decorated with cheerful Christmas dogs.',
+  },
+  {
+    id: 19,
+    name: 'Cat',
+    price: '€16.90',
+    tag: 'Christmas Edition',
+    category: 'Mugs',
+    image: catMugPhoto,
+    description: 'A festive mug decorated with playful Christmas cats.',
+  },
+  {
+    id: 20,
+    name: 'Hello Winter',
+    price: '€16.90',
+    tag: 'Winter Edition',
+    category: 'Mugs',
+    image: helloWinterMugPhoto,
+    description: 'A cozy mug decorated with Hello Winter lettering and snowy details.',
   },
   {
     id: 17,
     name: 'Cute Christmas Dog',
-    price: '€19.90',
+    price: '€21.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: cuteChristmasDogPhoto,
@@ -89,7 +110,7 @@ const products = [
   {
     id: 13,
     name: 'Cute Christmas Cat',
-    price: '€19.90',
+    price: '€21.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: cuteChristmasCatTumblerPhoto,
@@ -102,7 +123,7 @@ const products = [
   {
     id: 14,
     name: 'Hello Winter',
-    price: '€21.90',
+    price: '€19.90',
     tag: 'Winter Edition',
     category: 'Tumblers',
     image: helloWinterTumblerPhoto,
@@ -128,7 +149,7 @@ const products = [
   {
     id: 16,
     name: 'Christmas Charm',
-    price: '€21.90',
+    price: '€19.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: christmasCharmTumblerPhoto,
