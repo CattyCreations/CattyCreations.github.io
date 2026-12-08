@@ -1406,7 +1406,7 @@ function App({ initialTab = 'Catalogue' }) {
             </button>
             <p className="eyebrow accent">Christmas special</p>
             <h2 id="christmas-sale-title">20% off selected items</h2>
-            <p>Enjoy 20% off selected items. The discount is applied automatically at checkout. Cat, Dog and Winter designs are excluded.</p>
+            <p>Enjoy 20% off selected items. The discount is applied automatically at checkout.</p>
             <button className="primary-button" type="button" onClick={() => setIsChristmasPopupOpen(false)}>
               Shop now
             </button>
