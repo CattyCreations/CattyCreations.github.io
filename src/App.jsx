@@ -61,7 +61,7 @@ const products = [
     tag: 'Christmas Edition',
     category: 'Cups',
     image: santaDogCupPhoto,
-    description: 'A festive cup decorated with cheerful Christmas dogs.',
+    description: 'A festive cup decorated with cheerful Christmas dogs. Material: Premium Porcelain.',
   },
   {
     id: 19,
@@ -70,7 +70,7 @@ const products = [
     tag: 'Christmas Edition',
     category: 'Cups',
     image: catCupPhoto,
-    description: 'A festive cup decorated with playful Christmas cats.',
+    description: 'A festive cup decorated with playful Christmas cats. Material: Premium Porcelain.',
   },
   {
     id: 20,
@@ -79,7 +79,7 @@ const products = [
     tag: 'Winter Edition',
     category: 'Cups',
     image: helloWinterCupPhoto,
-    description: 'A cozy cup decorated with Hello Winter lettering and snowy details.',
+    description: 'A cozy cup decorated with Hello Winter lettering and snowy details. Material: Premium Porcelain.',
   },
   {
     id: 17,
@@ -92,7 +92,7 @@ const products = [
       src: cuteChristmasDogDesignPhoto,
       alt: 'Cute Christmas dog tumbler design sheet',
     }],
-    description: 'A festive glass tumbler featuring an adorable Christmas dog design.',
+    description: 'A festive glass tumbler featuring an adorable Christmas dog design. Material: Glass.',
   },
   {
     id: 12,
@@ -105,7 +105,7 @@ const products = [
       src: christmasEditionTumblerDesignPhoto,
       alt: 'Close-up of the Christmas Santa tumbler design sheet',
     }],
-    description: 'A festive glass tumbler decorated with cheerful Santa and Christmas details.',
+    description: 'A festive glass tumbler decorated with cheerful Santa and Christmas details. Material: Glass.',
   },
   {
     id: 13,
@@ -118,7 +118,7 @@ const products = [
       src: cuteChristmasCatTumblerDesignPhoto,
       alt: 'Cute Christmas cat tumbler design sheet',
     }],
-    description: 'A cheerful glass tumbler featuring adorable black cats in festive Christmas outfits.',
+    description: 'A cheerful glass tumbler featuring adorable black cats in festive Christmas outfits. Material: Glass.',
   },
   {
     id: 14,
@@ -131,7 +131,7 @@ const products = [
       src: helloWinterTumblerDesignPhoto,
       alt: 'Hello Winter tumbler design sheet',
     }],
-    description: 'A cozy glass tumbler decorated with snowy blue winter accessories and Hello Winter lettering.',
+    description: 'A cozy glass tumbler decorated with snowy blue winter accessories and Hello Winter lettering. Material: Glass.',
   },
   {
     id: 15,
@@ -144,7 +144,7 @@ const products = [
       src: christmasCookieTumblerDesignPhoto,
       alt: 'Christmas cookie tumbler design sheet',
     }],
-    description: 'A festive glass tumbler decorated with Christmas cookies, trees, stars and Merry Christmas lettering.',
+    description: 'A festive glass tumbler decorated with Christmas cookies, trees, stars and Merry Christmas lettering. Material: Glass.',
   },
   {
     id: 16,
@@ -157,7 +157,7 @@ const products = [
       src: christmasCharmTumblerDesignPhoto,
       alt: 'Christmas charm tumbler design sheet',
     }],
-    description: 'A festive glass tumbler decorated with Santa, gingerbread, stockings, gifts and Merry Christmas lettering.',
+    description: 'A festive glass tumbler decorated with Santa, gingerbread, stockings, gifts and Merry Christmas lettering. Material: Glass.',
   },
   {
     id: 5,

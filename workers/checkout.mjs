@@ -1,13 +1,13 @@
 const products = new Map([
-  [18, { name: 'Santa Dog Cup', amount: 1690 }],
-  [19, { name: 'Cute Cat Cup', amount: 1690 }],
-  [20, { name: 'Hello Winter Cup', amount: 1690 }],
-  [12, { name: 'Christmas Santa Tumbler', amount: 1990 }],
-  [13, { name: 'Cute Christmas Cat Tumbler', amount: 2190 }],
-  [14, { name: 'Hello Winter Tumbler', amount: 1990 }],
-  [15, { name: 'Christmas Cookie Tumbler', amount: 1990 }],
-  [16, { name: 'Christmas Charm Tumbler', amount: 1990 }],
-  [17, { name: 'Cute Christmas Dog Tumbler', amount: 2190 }],
+  [18, { name: 'Santa Dog Cup', amount: 1690, description: 'Material: Premium Porcelain' }],
+  [19, { name: 'Cute Cat Cup', amount: 1690, description: 'Material: Premium Porcelain' }],
+  [20, { name: 'Hello Winter Cup', amount: 1690, description: 'Material: Premium Porcelain' }],
+  [12, { name: 'Christmas Santa Tumbler', amount: 1990, description: 'Material: Glass' }],
+  [13, { name: 'Cute Christmas Cat Tumbler', amount: 2190, description: 'Material: Glass' }],
+  [14, { name: 'Hello Winter Tumbler', amount: 1990, description: 'Material: Glass' }],
+  [15, { name: 'Christmas Cookie Tumbler', amount: 1990, description: 'Material: Glass' }],
+  [16, { name: 'Christmas Charm Tumbler', amount: 1990, description: 'Material: Glass' }],
+  [17, { name: 'Cute Christmas Dog Tumbler', amount: 2190, description: 'Material: Glass' }],
   [5, { name: 'Tote Bag', amount: 2400 }],
   [8, { name: 'Gift Hamper', amount: 4990 }],
   [10, { name: 'Mystery Book Pack', amount: 1850 }],
@@ -154,8 +154,9 @@ async function createCheckoutSession(request, env, origin) {
     params.set(`line_items[${index}][price_data][currency]`, 'eur')
     params.set(`line_items[${index}][price_data][unit_amount]`, String(product.amount))
     params.set(`line_items[${index}][price_data][product_data][name]`, product.name)
-    if (options.length > 0) {
-      params.set(`line_items[${index}][price_data][product_data][description]`, options.join(' · '))
+    const description = [product.description, ...options].filter(Boolean).join(' · ')
+    if (description) {
+      params.set(`line_items[${index}][price_data][product_data][description]`, description)
     }
     params.set(`line_items[${index}][quantity]`, String(quantity))
   })
