@@ -31,6 +31,9 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
         { productId: 1, quantity: 2, options: ['Personalisation: Ada'] },
         { productId: 12, quantity: 1, options: [] },
         { productId: 13, quantity: 1, options: [] },
+        { productId: 14, quantity: 1, options: [] },
+        { productId: 15, quantity: 1, options: [] },
+        { productId: 16, quantity: 1, options: [] },
         { productId: 17, quantity: 1, options: [] },
       ],
     }),
@@ -50,12 +53,18 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   assert.equal(params.get('shipping_options[0][shipping_rate]'), 'shr_test_example')
   assert.equal(params.get('shipping_address_collection[allowed_countries][0]'), 'AT')
   assert.equal(params.get('metadata[storefront]'), 'catty-creations')
-  assert.equal(params.get('line_items[1][price_data][unit_amount]'), '2200')
-  assert.equal(params.get('line_items[1][price_data][product_data][name]'), 'Christmas Edition')
+  assert.equal(params.get('line_items[1][price_data][unit_amount]'), '2190')
+  assert.equal(params.get('line_items[1][price_data][product_data][name]'), 'Christmas Santa')
   assert.equal(params.get('line_items[2][price_data][unit_amount]'), '1990')
   assert.equal(params.get('line_items[2][price_data][product_data][name]'), 'Cute Christmas Cat')
   assert.equal(params.get('line_items[3][price_data][unit_amount]'), '2190')
-  assert.equal(params.get('line_items[3][price_data][product_data][name]'), 'Cute Christmas Dog')
+  assert.equal(params.get('line_items[3][price_data][product_data][name]'), 'Hello Winter')
+  assert.equal(params.get('line_items[4][price_data][unit_amount]'), '2190')
+  assert.equal(params.get('line_items[4][price_data][product_data][name]'), 'Christmas Cookie')
+  assert.equal(params.get('line_items[5][price_data][unit_amount]'), '2190')
+  assert.equal(params.get('line_items[5][price_data][product_data][name]'), 'Christmas Charm')
+  assert.equal(params.get('line_items[6][price_data][unit_amount]'), '2190')
+  assert.equal(params.get('line_items[6][price_data][product_data][name]'), 'Cute Christmas Dog')
 })
 
 test('checkout rejects category names and invalid quantities before contacting Stripe', async () => {

@@ -1,12 +1,15 @@
 const products = new Map([
   [1, { name: 'Mug', amount: 1900 }],
+  [12, { name: 'Christmas Santa', amount: 2190 }],
   [13, { name: 'Cute Christmas Cat', amount: 1990 }],
+  [14, { name: 'Hello Winter', amount: 2190 }],
+  [15, { name: 'Christmas Cookie', amount: 2190 }],
+  [16, { name: 'Christmas Charm', amount: 2190 }],
   [17, { name: 'Cute Christmas Dog', amount: 2190 }],
   [5, { name: 'Tote Bag', amount: 2400 }],
   [8, { name: 'Gift Hamper', amount: 4990 }],
   [10, { name: 'Mystery Book Pack', amount: 1850 }],
   [11, { name: 'Christmas Hamper', amount: 4990 }],
-  [12, { name: 'Christmas Edition', amount: 2200 }],
 ])
 
 const euCountries = [

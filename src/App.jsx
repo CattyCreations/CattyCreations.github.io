@@ -76,7 +76,7 @@ const products = [
   {
     id: 12,
     name: 'Christmas Santa',
-    price: '€22.00',
+    price: '€21.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: christmasEditionTumblerPhoto,
@@ -102,7 +102,7 @@ const products = [
   {
     id: 14,
     name: 'Hello Winter',
-    price: '€22.00',
+    price: '€21.90',
     tag: 'Winter Edition',
     category: 'Tumblers',
     image: helloWinterTumblerPhoto,
@@ -115,7 +115,7 @@ const products = [
   {
     id: 15,
     name: 'Christmas Cookie',
-    price: '€22.00',
+    price: '€21.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: christmasCookieTumblerPhoto,
@@ -128,7 +128,7 @@ const products = [
   {
     id: 16,
     name: 'Christmas Charm',
-    price: '€22.00',
+    price: '€21.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: christmasCharmTumblerPhoto,
