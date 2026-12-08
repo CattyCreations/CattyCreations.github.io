@@ -178,25 +178,6 @@ const reasons = [
   'Curated book selections',
 ]
 
-const reviews = [
-  {
-    text: 'A lovely little box full of cozy surprises and thoughtful extras. Everything inside made me smile!',
-    name: 'Roshan',
-    image: 'https://cdn.shopify.com/s/files/1/0909/4067/0300/files/93B409FF-67C5-4B9E-A98C-A6C165AAA924_140x140.jpg?v=1776159703',
-    imageAlt: 'Mystery reader box',
-  },
-  {
-    text: 'Such a charming package with excellent quality, and it arrived really quickly. I adored the book and its thoughtful extras - it’s a wonderful gift for yourself or someone special.',
-    name: 'Elina',
-    image: mysteryBookBundlePhoto,
-    imageAlt: 'Mystery book bundle',
-  },
-  {
-    text: 'I love it and can’t wait to dive into the book!',
-    name: 'Christian',
-  },
-]
-
 const sellerBenefits = [
   'EU market-entry support for small businesses based outside the EU',
   'Manufacturing, packing, and delivery coordinated for your products',
@@ -816,22 +797,6 @@ function App({ initialTab = 'Catalogue' }) {
             ))}
           </div>
         </section>}
-
-        <section className="reviews-section" aria-labelledby="reviews-title">
-          <h3 id="reviews-title">Reviews</h3>
-          <div className="review-grid">
-            {reviews.map((review) => (
-              <article className={review.image ? 'review-card has-image' : 'review-card'} key={review.name}>
-                <div>
-                  <p className="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
-                  <p>{review.text}</p>
-                  <p className="review-author">{review.name}</p>
-                </div>
-                {review.image && <img src={review.image} alt={review.imageAlt} />}
-              </article>
-            ))}
-          </div>
-        </section>
 
         <section className="contact-section" id="contact-us">
           <h3>Contact Us</h3>

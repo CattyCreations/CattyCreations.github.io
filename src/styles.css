@@ -1175,67 +1175,6 @@ button {
   line-height: 1.6;
 }
 
-.reviews-section {
-  margin-top: 72px;
-}
-
-.reviews-section h3 {
-  margin: 0 0 22px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.4rem, 4vw, 3.6rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.review-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.review-card {
-  min-width: 0;
-  padding: 24px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: var(--shadow);
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.review-card.has-image {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 100px;
-  align-items: start;
-  gap: 18px;
-}
-
-.review-card p {
-  margin: 0;
-}
-
-.review-card .review-stars {
-  margin-bottom: 12px;
-  color: #b87924;
-  font-size: 1.15rem;
-  letter-spacing: 0.12em;
-  line-height: 1;
-}
-
-.review-card .review-author {
-  margin-top: 18px;
-  color: var(--text);
-  font-weight: 700;
-}
-
-.review-card img {
-  width: 100px;
-  height: 100px;
-  border-radius: 16px;
-  object-fit: cover;
-}
-
 .contact-section {
   margin-top: 72px;
   padding: 44px;
@@ -1618,8 +1557,7 @@ button {
   }
 
   .seller-cards,
-  .feature-list,
-  .review-grid {
+  .feature-list {
     grid-template-columns: 1fr;
   }
 }
