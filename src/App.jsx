@@ -341,7 +341,7 @@ function App({ initialTab = 'Catalogue' }) {
 
   const markets = useMemo(
     () => ({
-      Catalogue: 'The best in personalised gifts, thoughtful bundles and heritage book finds.',
+      Catalogue: 'Personalised gifts, thoughtful bundles & good books.',
       'Fulfillment Services': 'Your route into the EU market as a business based outside the EU.',
     }),
     []
@@ -783,6 +783,7 @@ function App({ initialTab = 'Catalogue' }) {
                     <div>
                       <h4>{product.name}</h4>
                     </div>
+                    <strong>{product.price}</strong>
                   </div>
                 </button>
                 <div className="product-actions">
@@ -871,12 +872,20 @@ function App({ initialTab = 'Catalogue' }) {
               </button>
               <header className="policy-header">
                 <p className="eyebrow accent">
-                  {activePolicy === 'privacy' ? 'Your information' : 'Returns & refunds'}
+                  {activePolicy === 'privacy'
+                    ? 'Your information'
+                    : activePolicy === 'refund'
+                      ? 'Returns & refunds'
+                      : 'Business information'}
                 </p>
                 <h2 id={`${activePolicy}-policy-title`}>
-                  {activePolicy === 'privacy' ? 'Privacy Policy' : 'Refund Policy'}
+                  {activePolicy === 'privacy'
+                    ? 'Privacy Policy'
+                    : activePolicy === 'refund'
+                      ? 'Refund Policy'
+                      : 'Imprint'}
                 </h2>
-                <p className="policy-date">Last updated: December 5, 2026</p>
+                {activePolicy !== 'imprint' && <p className="policy-date">Last updated: December 5, 2026</p>}
               </header>
 
               {activePolicy === 'privacy' ? (
@@ -940,7 +949,7 @@ function App({ initialTab = 'Catalogue' }) {
                     <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a>.
                   </p>
                 </>
-              ) : (
+              ) : activePolicy === 'refund' ? (
                 <>
                   <p>
                     This policy explains how to request a cancellation, return, or refund. It does not reduce any rights you have under
@@ -979,6 +988,17 @@ function App({ initialTab = 'Catalogue' }) {
                     <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a> and include your order details.
                   </p>
                 </>
+              ) : (
+                <>
+                  <h3>Catty Creations</h3>
+                  <p>Location: Berlin, Germany</p>
+                  <p>
+                    Email: <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a>
+                  </p>
+                  <p>
+                    VAT status: Small-business scheme (Kleinunternehmerregelung); no VAT is charged. VAT ID application pending.
+                  </p>
+                </>
               )}
             </section>
           </div>
@@ -993,6 +1013,7 @@ function App({ initialTab = 'Catalogue' }) {
         <div className="footer-links">
           <button type="button" onClick={() => setActivePolicy('privacy')}>Privacy Policy</button>
           <button type="button" onClick={() => setActivePolicy('refund')}>Refund Policy</button>
+          <button type="button" onClick={() => setActivePolicy('imprint')}>Imprint</button>
           <a href="mailto:contact@cattycreations.eu" aria-label="Email contact@cattycreations.eu">
             Contact Us: contact@cattycreations.eu
           </a>
