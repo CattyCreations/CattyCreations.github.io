@@ -53,7 +53,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   assert.equal(params.get('line_items[0][price_data][product_data][name]'), 'Santa Dog Cup')
   assert.equal(
     params.get('line_items[0][price_data][product_data][description]'),
-    'Material: Premium Porcelain · Personalisation: Ada'
+    'Material: Premium Porcelain\nPersonalisation: Ada'
   )
   assert.equal(params.get('shipping_options[0][shipping_rate]'), 'shr_test_example')
   assert.equal(params.get('shipping_address_collection[allowed_countries][0]'), 'AT')

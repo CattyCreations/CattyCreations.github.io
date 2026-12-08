@@ -154,7 +154,7 @@ async function createCheckoutSession(request, env, origin) {
     params.set(`line_items[${index}][price_data][currency]`, 'eur')
     params.set(`line_items[${index}][price_data][unit_amount]`, String(product.amount))
     params.set(`line_items[${index}][price_data][product_data][name]`, product.name)
-    const description = [product.description, ...options].filter(Boolean).join(' · ')
+    const description = [product.description, ...options].filter(Boolean).join('\n')
     if (description) {
       params.set(`line_items[${index}][price_data][product_data][description]`, description)
     }
