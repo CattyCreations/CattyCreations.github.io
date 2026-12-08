@@ -230,6 +230,7 @@ function App({ initialTab = 'Catalogue' }) {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
+  const [isPromoPopupOpen, setIsPromoPopupOpen] = useState(initialTab === 'Catalogue')
   const [activePolicy, setActivePolicy] = useState(null)
   const [isLogoOpen, setIsLogoOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
@@ -258,6 +259,7 @@ function App({ initialTab = 'Catalogue' }) {
     const checkoutResult = params.get('checkout')
     if (!checkoutResult) return undefined
 
+    setIsPromoPopupOpen(false)
     setIsCartOpen(true)
     const clearCheckoutParams = () => {
       params.delete('checkout')
@@ -349,11 +351,12 @@ function App({ initialTab = 'Catalogue' }) {
   }, [])
 
   useEffect(() => {
-    if (!isCartOpen && !selectedProduct && !activePolicy && !isLogoOpen) return undefined
+    if (!isCartOpen && !selectedProduct && !activePolicy && !isLogoOpen && !isPromoPopupOpen) return undefined
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsCartOpen(false)
+        setIsPromoPopupOpen(false)
         setActivePolicy(null)
         setIsLogoOpen(false)
         closeProductDetails()
@@ -362,7 +365,7 @@ function App({ initialTab = 'Catalogue' }) {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isCartOpen, activePolicy, isLogoOpen, selectedProduct])
+  }, [isCartOpen, isPromoPopupOpen, activePolicy, isLogoOpen, selectedProduct])
 
   const markets = useMemo(
     () => ({
@@ -1346,6 +1349,37 @@ function App({ initialTab = 'Catalogue' }) {
                 </form>
               </>
             )}
+          </section>
+        </div>
+      )}
+
+      {isPromoPopupOpen && (
+        <div
+          className="cart-overlay christmas-promo-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsPromoPopupOpen(false)
+          }}
+        >
+          <section
+            className="christmas-promo-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="christmas-promo-title"
+          >
+            <button
+              className="cart-close product-detail-close"
+              type="button"
+              aria-label="Close promotion"
+              onClick={() => setIsPromoPopupOpen(false)}
+            >
+              ×
+            </button>
+            <p className="eyebrow accent">Christmas special</p>
+            <h2 id="christmas-promo-title">10% off with code CHRISTMAS</h2>
+            <p>Enter code CHRISTMAS at checkout for 10% off.</p>
+            <button className="primary-button" type="button" onClick={() => setIsPromoPopupOpen(false)}>
+              Shop now
+            </button>
           </section>
         </div>
       )}
