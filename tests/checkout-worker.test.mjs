@@ -30,6 +30,8 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
       items: [
         { productId: 1, quantity: 2, options: ['Personalisation: Ada'] },
         { productId: 12, quantity: 1, options: [] },
+        { productId: 13, quantity: 1, options: [] },
+        { productId: 17, quantity: 1, options: [] },
       ],
     }),
   })
@@ -50,6 +52,10 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   assert.equal(params.get('metadata[storefront]'), 'catty-creations')
   assert.equal(params.get('line_items[1][price_data][unit_amount]'), '2200')
   assert.equal(params.get('line_items[1][price_data][product_data][name]'), 'Christmas Edition')
+  assert.equal(params.get('line_items[2][price_data][unit_amount]'), '1990')
+  assert.equal(params.get('line_items[2][price_data][product_data][name]'), 'Cute Christmas Cat')
+  assert.equal(params.get('line_items[3][price_data][unit_amount]'), '2190')
+  assert.equal(params.get('line_items[3][price_data][product_data][name]'), 'Cute Christmas Dog')
 })
 
 test('checkout rejects category names and invalid quantities before contacting Stripe', async () => {
@@ -61,6 +67,7 @@ test('checkout rejects category names and invalid quantities before contacting S
 
   for (const item of [
     { productId: 'Tumblers', quantity: 1, options: [] },
+    { productId: 3, quantity: 1, options: [] },
     { productId: 1, quantity: 1_000_000, options: [] },
   ]) {
     const request = new Request('https://checkout-api.example/api/create-checkout-session', {

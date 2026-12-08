@@ -1,6 +1,7 @@
 const products = new Map([
   [1, { name: 'Mug', amount: 1900 }],
-  [3, { name: 'Classic Tumbler', amount: 2200 }],
+  [13, { name: 'Cute Christmas Cat', amount: 1990 }],
+  [17, { name: 'Cute Christmas Dog', amount: 2190 }],
   [5, { name: 'Tote Bag', amount: 2400 }],
   [8, { name: 'Gift Hamper', amount: 4990 }],
   [10, { name: 'Mystery Book Pack', amount: 1850 }],

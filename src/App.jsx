@@ -14,7 +14,9 @@ const christmasHamperPhoto = '/images/products/christmas-hamper.jpeg'
 const newChristmasHamperPhoto = '/images/products/christmas-hamper-new.jpeg'
 const giftHamperPhoto = '/images/products/gift-hamper.jpeg'
 const mysteryBookBundlePhoto = '/images/products/mystery-book-pack.jpeg'
-const tumblersCategoryPhoto = '/images/products/classic-tumbler.jpeg'
+const cuteChristmasDogPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.26.54 PM (1).jpeg'
+const cuteChristmasDogDesignPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.26.54 PM.jpeg'
+const tumblersCategoryPhoto = cuteChristmasDogPhoto
 const mugsCategoryPhoto = '/images/products/mug.jpeg'
 const toteCategoryPhoto = '/images/products/tote-bag.jpeg'
 const christmasEditionTumblerPhoto = '/images/products/christmas-edition-tumbler.jpeg'
@@ -59,13 +61,17 @@ const products = [
     bestseller: true,
   },
   {
-    id: 3,
-    name: 'Classic Tumbler',
-    price: '€22.00',
+    id: 17,
+    name: 'Cute Christmas Dog',
+    price: '€21.90',
+    tag: 'Christmas Edition',
     category: 'Tumblers',
-    image: tumblersCategoryPhoto,
-    description: 'A classic tumbler for enjoying your favorite drinks.',
-    bestseller: true,
+    image: cuteChristmasDogPhoto,
+    gallery: [{
+      src: cuteChristmasDogDesignPhoto,
+      alt: 'Cute Christmas dog tumbler design sheet',
+    }],
+    description: 'A festive glass tumbler featuring an adorable Christmas dog design.',
   },
   {
     id: 12,
@@ -83,7 +89,7 @@ const products = [
   {
     id: 13,
     name: 'Cute Christmas Cat',
-    price: '€22.00',
+    price: '€19.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: cuteChristmasCatTumblerPhoto,
@@ -885,107 +891,99 @@ function App({ initialTab = 'Catalogue' }) {
                       ? 'Refund Policy'
                       : 'Imprint'}
                 </h2>
-                {activePolicy !== 'imprint' && <p className="policy-date">Last updated: December 5, 2026</p>}
+                {activePolicy !== 'imprint' && <p className="policy-date">Last updated: December 8, 2026</p>}
               </header>
 
               {activePolicy === 'privacy' ? (
                 <>
                   <p>
-                    This policy explains how Catty Creations handles information when you visit this website or contact us.
-                    It reflects the features currently available on this site.
+                    We receive personal information when you place an order or contact us. Here is what happens to it.
                   </p>
 
-                  <h3>Information you provide</h3>
+                  <h3>Orders and emails</h3>
                   <p>
-                    When you check out, Stripe collects the contact, delivery and payment information needed to process your order. Your
-                    payment details are entered on Stripe's hosted checkout and are not stored by this website. Catty Creations receives
-                    order and delivery details through Stripe so we can manage and fulfil your purchase. Stripe processes this information
-                    under its own privacy policy.
+                    Stripe handles checkout. You enter your contact, delivery and payment details on Stripe's hosted checkout. We do not
+                    store your card details. Stripe shares the order and delivery information we need to fulfil your purchase, and handles
+                    that information under its own privacy policy.
                   </p>
                   <p>
-                    If you contact us by email, we receive the information and message you choose to include so we can respond.
-                  </p>
-
-                  <h3>Technical information and third parties</h3>
-                  <p>
-                    This site is hosted on GitHub Pages. The site also loads some fonts and images from third-party providers, including
-                    Google Fonts and image hosts. Those providers may receive technical information, such as your IP address, when your
-                    browser requests their content. Their own privacy policies apply to that information.
-                  </p>
-                  <p>
-                    Payments are processed by Stripe. This site does not use customer accounts, analytics, or advertising tools.
+                    If you email us, we receive your email address and whatever information you include. We use it to reply and help with
+                    your request.
                   </p>
 
-                  <h3>Cookies</h3>
+                  <h3>The website and its providers</h3>
                   <p>
-                    The site does not intentionally set analytics or advertising cookies. Your browser and hosting or content providers
-                    may use technical storage or processes to deliver their services. Stripe may use cookies or similar technologies on
-                    its hosted checkout. You can manage cookies through your browser settings.
+                    GitHub Pages hosts this website. Fonts load from Google Fonts, and some images come from other image hosts. When your
+                    browser requests that content, those providers may receive technical information such as your IP address. Their own
+                    privacy notices apply to that information.
+                  </p>
+                  <p>
+                    We do not use customer accounts, analytics, or advertising tools.
                   </p>
 
-                  <h3>Use, retention and security</h3>
+                  <h3>Cookies and browser storage</h3>
                   <p>
-                    Stripe processes checkout information and payment details. Catty Creations uses order and delivery information received
-                    through Stripe to manage and fulfil orders and meet applicable obligations. Information you send to us by email is used
-                    to reply and is kept only as needed for that communication or to meet applicable obligations. We take reasonable care
-                    with messages we receive, but email and internet communications cannot be guaranteed to be completely secure.
+                    We do not set analytics or advertising cookies. When you start checkout, we temporarily save your cart items and
+                    selected options in your browser session storage so we can restore your cart when you return from Stripe. Stripe may
+                    use cookies or similar technologies on its checkout page. You can manage cookies in your browser settings.
+                  </p>
+
+                  <h3>How we use and keep information</h3>
+                  <p>
+                    We use order information to fulfil your purchase and meet our legal obligations. We keep email correspondence for as
+                    long as we need it to respond and handle any follow-up. Please do not email us payment card details; email is not a
+                    secure way to send them.
                   </p>
 
                   <h3>Your choices and rights</h3>
                   <p>
-                    Depending on where you live, you may have rights to access, correct or delete personal information, restrict or object
-                    to certain processing, or request a copy of your information. Contact us to make a request; we may need to verify your
-                    identity. You may also contact your local data protection authority.
+                    Depending on the data protection laws that apply to you, you may be able to ask for a copy of your information, have it
+                    corrected or deleted, or object to or limit how it is used. Email us to make a request. You can also contact your local
+                    data protection authority.
                   </p>
 
-                  <h3>Changes to this policy</h3>
+                  <h3>Changes</h3>
                   <p>
-                    We may update this policy when the site or our practices change. Any revision will be posted here with a new update date.
+                    If our website or the way we handle information changes, we will update this page.
                   </p>
 
                   <h3>Contact us</h3>
                   <p>
-                    Questions or privacy requests? Email us at{' '}
+                    Questions or a privacy request? Email us at{' '}
                     <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a>.
                   </p>
                 </>
               ) : activePolicy === 'refund' ? (
                 <>
                   <p>
-                    This policy explains how to request a cancellation, return, or refund. It does not reduce any rights you have under
-                    applicable consumer law.
+                    Need to cancel an order, return an item, or report a problem? Email us at{' '}
+                    <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a> and include your order number. Nothing on
+                    this page takes away your rights under consumer law.
                   </p>
 
                   <h3>Cancellations</h3>
                   <p>
-                    If you need to cancel an order, email us as soon as possible with your order details. We may be unable to stop an order
-                    that has already been prepared or dispatched. This does not affect any statutory cancellation or withdrawal rights.
+                    If you want to stop an order, email us as soon as possible. We may not be able to stop it once it is being prepared or
+                    has been dispatched. Your legal cancellation rights still apply.
                   </p>
 
-                  <h3>Returns and withdrawal rights</h3>
+                  <h3>Changed your mind?</h3>
                   <p>
-                    Where applicable law gives you a right to withdraw from an online purchase, you may exercise it within the period
-                    provided by that law. For many EU distance purchases, this period is 14 days after receiving the goods. Exceptions may
-                    apply, including to goods made to your specifications or clearly personalised. Please contact us before returning an
-                    item so we can provide return instructions.
+                    For many online purchases in the EU, you can cancel within 14 days of receiving your goods. Some exceptions apply,
+                    including items made to your specifications or clearly personalised. Email us before sending an item back so we can
+                    give you return instructions.
                   </p>
 
-                  <h3>Faulty, damaged, or incorrect items</h3>
+                  <h3>Something wrong with your order?</h3>
                   <p>
-                    If your order arrives faulty, damaged, or incorrect, email us with your order details and a description of the issue.
-                    We will review the matter and provide any remedy required by applicable law.
+                    If an item arrives faulty, damaged, or incorrect, email us your order number and tell us what happened. We will work
+                    with you to provide the remedy required by law.
                   </p>
 
                   <h3>Refunds</h3>
                   <p>
-                    Where a refund is due, it will be issued to the original payment method. The time it takes to appear may depend on
-                    your payment provider or bank. Any return costs and delivery charges will be handled in accordance with applicable law.
-                  </p>
-
-                  <h3>Contact us</h3>
-                  <p>
-                    To request a cancellation, return, or refund, email{' '}
-                    <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a> and include your order details.
+                    If a refund is due, we will send it to your original payment method. Your bank or payment provider controls how long it
+                    takes to appear. Return costs and delivery charges are handled as required by law.
                   </p>
                 </>
               ) : (
