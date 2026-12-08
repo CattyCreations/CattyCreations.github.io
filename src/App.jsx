@@ -240,7 +240,6 @@ function App({ initialTab = 'Catalogue' }) {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
-  const [isChristmasPopupOpen, setIsChristmasPopupOpen] = useState(initialTab === 'Catalogue')
   const [activePolicy, setActivePolicy] = useState(null)
   const [isLogoOpen, setIsLogoOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
@@ -269,7 +268,6 @@ function App({ initialTab = 'Catalogue' }) {
     const checkoutResult = params.get('checkout')
     if (!checkoutResult) return undefined
 
-    setIsChristmasPopupOpen(false)
     setIsCartOpen(true)
     const clearCheckoutParams = () => {
       params.delete('checkout')
@@ -363,12 +361,11 @@ function App({ initialTab = 'Catalogue' }) {
   }, [])
 
   useEffect(() => {
-    if (!isCartOpen && !selectedProduct && !activePolicy && !isLogoOpen && !isChristmasPopupOpen) return undefined
+    if (!isCartOpen && !selectedProduct && !activePolicy && !isLogoOpen) return undefined
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsCartOpen(false)
-        setIsChristmasPopupOpen(false)
         setActivePolicy(null)
         setIsLogoOpen(false)
         closeProductDetails()
@@ -377,7 +374,7 @@ function App({ initialTab = 'Catalogue' }) {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isCartOpen, isChristmasPopupOpen, activePolicy, isLogoOpen, selectedProduct])
+  }, [isCartOpen, activePolicy, isLogoOpen, selectedProduct])
 
   const markets = useMemo(
     () => ({
@@ -1383,36 +1380,6 @@ function App({ initialTab = 'Catalogue' }) {
         </div>
       )}
 
-      {isChristmasPopupOpen && (
-        <div
-          className="cart-overlay christmas-sale-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setIsChristmasPopupOpen(false)
-          }}
-        >
-          <section
-            className="christmas-sale-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="christmas-sale-title"
-          >
-            <button
-              className="cart-close product-detail-close"
-              type="button"
-              aria-label="Close Christmas discount"
-              onClick={() => setIsChristmasPopupOpen(false)}
-            >
-              ×
-            </button>
-            <p className="eyebrow accent">Christmas special</p>
-            <h2 id="christmas-sale-title">20% off selected items</h2>
-            <p>Enjoy 20% off selected items. The discount is applied automatically at checkout.</p>
-            <button className="primary-button" type="button" onClick={() => setIsChristmasPopupOpen(false)}>
-              Shop now
-            </button>
-          </section>
-        </div>
-      )}
     </div>
   )
 }
