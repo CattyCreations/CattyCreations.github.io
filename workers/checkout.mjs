@@ -8,7 +8,7 @@ const products = new Map([
   [15, { name: 'Christmas Cookie Tumbler', amount: 1592, description: 'Material: Glass' }],
   [16, { name: 'Christmas Charm Tumbler', amount: 1592, description: 'Material: Glass' }],
   [17, { name: 'Cute Christmas Dog Tumbler', amount: 1752, description: 'Material: Glass' }],
-  [5, { name: 'Tote Bag', amount: 1920 }],
+  [5, { name: 'Tote Bag', amount: 960 }],
   [8, { name: 'Gift Hamper', amount: 3992 }],
   [10, { name: 'Mystery Book Pack', amount: 1480 }],
   [11, { name: 'Christmas Hamper', amount: 3992 }],

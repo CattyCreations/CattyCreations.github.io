@@ -171,7 +171,7 @@ const products = [
   {
     id: 5,
     name: 'Tote Bag',
-    price: '€24.00',
+    price: '€12.00',
     category: 'Tote Bags',
     image: toteCategoryPhoto,
     description: 'A practical tote bag for carrying everyday essentials.',
