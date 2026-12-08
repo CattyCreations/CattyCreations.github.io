@@ -169,6 +169,7 @@ async function createCheckoutSession(request, env, origin) {
   if (promoCode) {
     params.set('metadata[promo_code]', promoCode)
     params.set('metadata[promo_discount_percent]', String(promoCodeDiscountPercent))
+    params.set('custom_text[submit][message]', 'CHRISTMAS applied: 10% off.')
   }
 
   items.forEach(({ product, quantity, options }, index) => {

@@ -53,6 +53,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   assert.equal(stripeRequest.url, 'https://api.stripe.com/v1/checkout/sessions')
   assert.equal(stripeRequest.options.headers.Authorization, 'Bearer sk_test_example')
   assert.equal(params.get('allow_promotion_codes'), null)
+  assert.equal(params.get('custom_text[submit][message]'), null)
   assert.equal(params.get('line_items[0][price_data][unit_amount]'), '1690')
   assert.equal(params.get('line_items[0][quantity]'), '2')
   assert.equal(params.get('line_items[0][price_data][product_data][name]'), 'Santa Dog Cup')
@@ -119,6 +120,7 @@ test('CHRISTMAS promo code applies a 10% discount to server-side prices', async 
   assert.equal(params.get('line_items[1][price_data][unit_amount]'), '1080')
   assert.equal(params.get('metadata[promo_code]'), 'CHRISTMAS')
   assert.equal(params.get('metadata[promo_discount_percent]'), '10')
+  assert.equal(params.get('custom_text[submit][message]'), 'CHRISTMAS applied: 10% off.')
 })
 
 test('checkout rejects unsupported promo codes before contacting Stripe', async () => {
