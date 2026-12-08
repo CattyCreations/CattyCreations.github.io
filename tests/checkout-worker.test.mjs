@@ -50,20 +50,20 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   assert.equal(stripeRequest.options.headers.Authorization, 'Bearer sk_test_example')
   assert.equal(params.get('line_items[0][price_data][unit_amount]'), '1690')
   assert.equal(params.get('line_items[0][quantity]'), '2')
-  assert.equal(params.get('line_items[0][price_data][product_data][name]'), 'Santa Dog')
+  assert.equal(params.get('line_items[0][price_data][product_data][name]'), 'Santa Dog Cup')
   assert.equal(params.get('line_items[0][price_data][product_data][description]'), 'Personalisation: Ada')
   assert.equal(params.get('shipping_options[0][shipping_rate]'), 'shr_test_example')
   assert.equal(params.get('shipping_address_collection[allowed_countries][0]'), 'AT')
   assert.equal(params.get('metadata[storefront]'), 'catty-creations')
   const expectedProducts = [
-    ['Cat', '1690'],
-    ['Hello Winter', '1690'],
-    ['Christmas Santa', '1990'],
-    ['Cute Christmas Cat', '2190'],
-    ['Hello Winter', '1990'],
-    ['Christmas Cookie', '1990'],
-    ['Christmas Charm', '1990'],
-    ['Cute Christmas Dog', '2190'],
+    ['Cute Cat Cup', '1690'],
+    ['Hello Winter Cup', '1690'],
+    ['Christmas Santa Tumbler', '1990'],
+    ['Cute Christmas Cat Tumbler', '2190'],
+    ['Hello Winter Tumbler', '1990'],
+    ['Christmas Cookie Tumbler', '1990'],
+    ['Christmas Charm Tumbler', '1990'],
+    ['Cute Christmas Dog Tumbler', '2190'],
   ]
   expectedProducts.forEach(([name, amount], index) => {
     const lineItemIndex = index + 1

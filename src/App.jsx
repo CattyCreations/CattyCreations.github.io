@@ -16,11 +16,11 @@ const giftHamperPhoto = '/images/products/gift-hamper.jpeg'
 const mysteryBookBundlePhoto = '/images/products/mystery-book-pack.jpeg'
 const cuteChristmasDogPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.26.54 PM (1).jpeg'
 const cuteChristmasDogDesignPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.26.54 PM.jpeg'
-const santaDogMugPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM (2).jpeg'
-const catMugPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM (1).jpeg'
-const helloWinterMugPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM.jpeg'
+const santaDogCupPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM (2).jpeg'
+const catCupPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM (1).jpeg'
+const helloWinterCupPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM.jpeg'
 const tumblersCategoryPhoto = cuteChristmasDogPhoto
-const mugsCategoryPhoto = santaDogMugPhoto
+const cupsCategoryPhoto = santaDogCupPhoto
 const toteCategoryPhoto = '/images/products/tote-bag.jpeg'
 const christmasEditionTumblerPhoto = '/images/products/christmas-edition-tumbler.jpeg'
 const christmasEditionTumblerDesignPhoto = '/images/products/christmas-edition-tumbler-design.jpeg'
@@ -34,7 +34,7 @@ const christmasCharmTumblerPhoto = '/images/products/christmas-charm-tumbler.jpe
 const christmasCharmTumblerDesignPhoto = '/images/products/christmas-charm-tumbler-design.jpeg'
 
 const categories = [
-  { name: 'Mugs', count: '3 designs', image: mugsCategoryPhoto },
+  { name: 'Cups', count: '3 designs', image: cupsCategoryPhoto },
   { name: 'Tumblers', count: '6 designs', image: tumblersCategoryPhoto },
   { name: 'Tote Bags', count: '1 design', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '2 bundles', image: giftHamperPhoto },
@@ -56,34 +56,34 @@ const products = [
   },
   {
     id: 18,
-    name: 'Santa Dog',
+    name: 'Santa Dog Cup',
     price: '€16.90',
     tag: 'Christmas Edition',
-    category: 'Mugs',
-    image: santaDogMugPhoto,
-    description: 'A festive mug decorated with cheerful Christmas dogs.',
+    category: 'Cups',
+    image: santaDogCupPhoto,
+    description: 'A festive cup decorated with cheerful Christmas dogs.',
   },
   {
     id: 19,
-    name: 'Cat',
+    name: 'Cute Cat Cup',
     price: '€16.90',
     tag: 'Christmas Edition',
-    category: 'Mugs',
-    image: catMugPhoto,
-    description: 'A festive mug decorated with playful Christmas cats.',
+    category: 'Cups',
+    image: catCupPhoto,
+    description: 'A festive cup decorated with playful Christmas cats.',
   },
   {
     id: 20,
-    name: 'Hello Winter',
+    name: 'Hello Winter Cup',
     price: '€16.90',
     tag: 'Winter Edition',
-    category: 'Mugs',
-    image: helloWinterMugPhoto,
-    description: 'A cozy mug decorated with Hello Winter lettering and snowy details.',
+    category: 'Cups',
+    image: helloWinterCupPhoto,
+    description: 'A cozy cup decorated with Hello Winter lettering and snowy details.',
   },
   {
     id: 17,
-    name: 'Cute Christmas Dog',
+    name: 'Cute Christmas Dog Tumbler',
     price: '€21.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
@@ -96,7 +96,7 @@ const products = [
   },
   {
     id: 12,
-    name: 'Christmas Santa',
+    name: 'Christmas Santa Tumbler',
     price: '€19.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
@@ -109,7 +109,7 @@ const products = [
   },
   {
     id: 13,
-    name: 'Cute Christmas Cat',
+    name: 'Cute Christmas Cat Tumbler',
     price: '€21.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
@@ -122,7 +122,7 @@ const products = [
   },
   {
     id: 14,
-    name: 'Hello Winter',
+    name: 'Hello Winter Tumbler',
     price: '€19.90',
     tag: 'Winter Edition',
     category: 'Tumblers',
@@ -135,7 +135,7 @@ const products = [
   },
   {
     id: 15,
-    name: 'Christmas Cookie',
+    name: 'Christmas Cookie Tumbler',
     price: '€19.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
@@ -148,7 +148,7 @@ const products = [
   },
   {
     id: 16,
-    name: 'Christmas Charm',
+    name: 'Christmas Charm Tumbler',
     price: '€19.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
@@ -208,7 +208,7 @@ const sellerBenefits = [
 ]
 
 const tabs = ['Catalogue', 'Fulfillment Services']
-const productFilters = ['All', 'Mugs', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
+const productFilters = ['All', 'Cups', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
 const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
@@ -555,7 +555,7 @@ function App({ initialTab = 'Catalogue' }) {
             <p className="subtext">
               {activeTab === 'Fulfillment Services'
                 ? 'We handle manufacturing, packing, delivery, and EU packaging EPR representation—while you keep full control of your brand and products.'
-                : 'Personalised mugs, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.'}
+                : 'Personalised cups, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.'}
             </p>
             <div className="cta-row">
               <button

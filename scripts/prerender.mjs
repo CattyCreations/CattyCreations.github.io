@@ -5,7 +5,7 @@ const template = await readFile(new URL('../dist/index.html', import.meta.url), 
 const storefront = {
   path: '/',
   title: 'Catty Creations | Personalised Gifts and Curated Finds',
-  description: 'Shop personalised mugs, tumblers, tote bags, thoughtful gift hampers and curated book finds from Catty Creations.',
+  description: 'Shop personalised cups, tumblers, tote bags, thoughtful gift hampers and curated book finds from Catty Creations.',
   canonical: 'https://cattycreations.eu/',
 }
 const studio = {
