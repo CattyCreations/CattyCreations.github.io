@@ -1011,6 +1011,12 @@ button {
   font-size: 0.9rem;
 }
 
+.cart-item-prices del,
+.cart-item-total del {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
 .cart-item-total {
   align-self: start;
   justify-items: end;
@@ -1088,6 +1094,27 @@ button {
   color: var(--text);
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+.promo-code-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.promo-code-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.promo-code-row .secondary-button {
+  min-width: 88px;
+}
+
+.promo-code-success {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.88rem;
 }
 
 .checkout-form input,

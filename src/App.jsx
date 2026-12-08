@@ -222,7 +222,11 @@ const tabs = ['Catalogue', 'Fulfillment Services']
 const productFilters = ['All', 'Cups', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
 const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
+const promoCodeDiscountPercent = 10
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
+const getPromoDiscountedPriceValue = (price) => Math.round(
+  getPriceValue(price) * 100 * (1 - promoCodeDiscountPercent / 100)
+) / 100
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
 
 function App({ initialTab = 'Catalogue' }) {
@@ -231,6 +235,9 @@ function App({ initialTab = 'Catalogue' }) {
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
   const [isPromoPopupOpen, setIsPromoPopupOpen] = useState(initialTab === 'Catalogue')
+  const [promoCodeInput, setPromoCodeInput] = useState('')
+  const [appliedPromoCode, setAppliedPromoCode] = useState('')
+  const [promoCodeError, setPromoCodeError] = useState('')
   const [activePolicy, setActivePolicy] = useState(null)
   const [isLogoOpen, setIsLogoOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
@@ -249,7 +256,9 @@ function App({ initialTab = 'Catalogue' }) {
   const [showBestsellers, setShowBestsellers] = useState(false)
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
-  const cartTotal = cartItems.reduce((total, item) => total + getPriceValue(item.price) * item.quantity, 0)
+  const cartTotal = cartItems.reduce((total, item) => (
+    total + (appliedPromoCode ? getPromoDiscountedPriceValue(item.price) : getPriceValue(item.price)) * item.quantity
+  ), 0)
   const selectedProductImages = selectedProduct
     ? [{ src: selectedProduct.image, alt: selectedProduct.name }, ...(selectedProduct.gallery ?? [])]
     : []
@@ -273,8 +282,9 @@ function App({ initialTab = 'Catalogue' }) {
         const savedCart = window.sessionStorage.getItem(checkoutCartStorageKey)
         if (savedCart) {
           const parsedCart = JSON.parse(savedCart)
-          if (!Array.isArray(parsedCart)) throw new Error('Saved cart is invalid.')
-          setCartItems(parsedCart.map((item, index) => {
+          const savedItems = Array.isArray(parsedCart) ? parsedCart : parsedCart?.items
+          if (!Array.isArray(savedItems)) throw new Error('Saved cart is invalid.')
+          setCartItems(savedItems.map((item, index) => {
             const product = products.find((candidate) => candidate.id === item.productId)
             if (
               !product ||
@@ -295,6 +305,11 @@ function App({ initialTab = 'Catalogue' }) {
               options: item.options,
             }
           }))
+          const restoredPromoCode = !Array.isArray(parsedCart) && parsedCart.promoCode === 'CHRISTMAS'
+            ? 'CHRISTMAS'
+            : ''
+          setPromoCodeInput(restoredPromoCode)
+          setAppliedPromoCode(restoredPromoCode)
         }
         window.sessionStorage.removeItem(checkoutCartStorageKey)
         setCheckoutCanceled(true)
@@ -451,6 +466,20 @@ function App({ initialTab = 'Catalogue' }) {
     }))
   }
 
+  const applyPromoCode = () => {
+    const normalizedCode = promoCodeInput.trim().toUpperCase()
+    setCheckoutError('')
+    if (normalizedCode !== 'CHRISTMAS') {
+      setAppliedPromoCode('')
+      setPromoCodeError('This promo code is invalid.')
+      return
+    }
+
+    setPromoCodeInput(normalizedCode)
+    setAppliedPromoCode(normalizedCode)
+    setPromoCodeError('')
+  }
+
   const startCheckout = async () => {
     if (checkoutRequestStarted.current) return
     setCheckoutError('')
@@ -468,7 +497,7 @@ function App({ initialTab = 'Catalogue' }) {
 
     checkoutRequestStarted.current = true
     try {
-      window.sessionStorage.setItem(checkoutCartStorageKey, JSON.stringify(items))
+      window.sessionStorage.setItem(checkoutCartStorageKey, JSON.stringify({ items, promoCode: appliedPromoCode }))
     } catch {
       setCheckoutError('We could not save your cart for checkout. Please enable session storage and try again.')
       checkoutRequestStarted.current = false
@@ -480,7 +509,7 @@ function App({ initialTab = 'Catalogue' }) {
       const response = await fetch(`${checkoutApiUrl}/api/create-checkout-session`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, promoCode: appliedPromoCode }),
       })
       let result
       try {
@@ -1297,7 +1326,10 @@ function App({ initialTab = 'Catalogue' }) {
                       <div className="cart-item-info">
                         <h3>{item.name}</h3>
                         <div className="cart-item-prices">
-                          <strong>{item.price}</strong>
+                          {appliedPromoCode && <del>{item.price}</del>}
+                          <strong>
+                            {appliedPromoCode ? formatEuro(getPromoDiscountedPriceValue(item.price)) : item.price}
+                          </strong>
                         </div>
                         {item.options?.map((option) => (
                           <p className="cart-option" key={option}>{option}</p>
@@ -1318,7 +1350,15 @@ function App({ initialTab = 'Catalogue' }) {
                         </div>
                       </div>
                       <div className="cart-item-total">
-                        <strong>{formatEuro(getPriceValue(item.price) * item.quantity)}</strong>
+                        {appliedPromoCode && (
+                          <del>{formatEuro(getPriceValue(item.price) * item.quantity)}</del>
+                        )}
+                        <strong>
+                          {formatEuro(
+                            (appliedPromoCode ? getPromoDiscountedPriceValue(item.price) : getPriceValue(item.price)) *
+                            item.quantity
+                          )}
+                        </strong>
                       </div>
                     </article>
                   ))}
@@ -1330,11 +1370,48 @@ function App({ initialTab = 'Catalogue' }) {
                     startCheckout()
                   }}
                 >
+                  <div className="promo-code-entry">
+                    <label htmlFor="promo-code">Promo code</label>
+                    <div className="promo-code-row">
+                      <input
+                        id="promo-code"
+                        type="text"
+                        autoComplete="off"
+                        autoCapitalize="characters"
+                        maxLength={32}
+                        placeholder="Enter code"
+                        value={promoCodeInput}
+                        onChange={(event) => {
+                          setPromoCodeInput(event.target.value)
+                          setAppliedPromoCode('')
+                          setPromoCodeError('')
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter') {
+                            event.preventDefault()
+                            applyPromoCode()
+                          }
+                        }}
+                      />
+                      <button
+                        className="secondary-button"
+                        type="button"
+                        disabled={!promoCodeInput.trim()}
+                        onClick={applyPromoCode}
+                      >
+                        Apply
+                      </button>
+                    </div>
+                    {appliedPromoCode && (
+                      <p className="promo-code-success" role="status">{appliedPromoCode} applied: 10% off.</p>
+                    )}
+                    {promoCodeError && <p className="checkout-error" role="alert">{promoCodeError}</p>}
+                  </div>
                   <div className="cart-summary">
-                    <span>Subtotal</span>
+                    <span>{appliedPromoCode ? 'Subtotal (CHRISTMAS - 10%)' : 'Subtotal'}</span>
                     <strong>{formatEuro(cartTotal)}</strong>
                   </div>
-                  <p className="checkout-note">Enter code <strong>CHRISTMAS</strong> at checkout for 10% off. Shipping is added at secure checkout. Payment is processed by Stripe.</p>
+                  <p className="checkout-note">Shipping is added at secure checkout. Payment is processed by Stripe.</p>
                   {checkoutError && <p className="checkout-error" role="alert">{checkoutError}</p>}
                   {!checkoutApiUrl && (
                     <p className="checkout-note">Online checkout is not configured yet. Please contact us to place an order.</p>
@@ -1376,7 +1453,7 @@ function App({ initialTab = 'Catalogue' }) {
             </button>
             <p className="eyebrow accent">Christmas special</p>
             <h2 id="christmas-promo-title">10% off with code CHRISTMAS</h2>
-            <p>Enter code CHRISTMAS at checkout for 10% off.</p>
+            <p>Enter code CHRISTMAS in your cart for 10% off.</p>
             <button className="primary-button" type="button" onClick={() => setIsPromoPopupOpen(false)}>
               Shop now
             </button>
