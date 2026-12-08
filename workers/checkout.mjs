@@ -2,16 +2,16 @@ const products = new Map([
   [18, { name: 'Santa Dog Cup', amount: 1690, description: 'Material: Premium Porcelain' }],
   [19, { name: 'Cute Cat Cup', amount: 1690, description: 'Material: Premium Porcelain' }],
   [20, { name: 'Hello Winter Cup', amount: 1690, description: 'Material: Premium Porcelain' }],
-  [12, { name: 'Christmas Santa Tumbler', amount: 1592, description: 'Material: Glass' }],
+  [12, { name: 'Christmas Santa Tumbler', amount: 1990, description: 'Material: Glass' }],
   [13, { name: 'Cute Christmas Cat Tumbler', amount: 2190, description: 'Material: Glass' }],
   [14, { name: 'Hello Winter Tumbler', amount: 1990, description: 'Material: Glass' }],
-  [15, { name: 'Christmas Cookie Tumbler', amount: 1592, description: 'Material: Glass' }],
-  [16, { name: 'Christmas Charm Tumbler', amount: 1592, description: 'Material: Glass' }],
+  [15, { name: 'Christmas Cookie Tumbler', amount: 1990, description: 'Material: Glass' }],
+  [16, { name: 'Christmas Charm Tumbler', amount: 1990, description: 'Material: Glass' }],
   [17, { name: 'Cute Christmas Dog Tumbler', amount: 2190, description: 'Material: Glass' }],
-  [5, { name: 'Tote Bag', amount: 960 }],
-  [8, { name: 'Gift Hamper', amount: 3992 }],
-  [10, { name: 'Mystery Book Pack', amount: 1480 }],
-  [11, { name: 'Christmas Hamper', amount: 3992 }],
+  [5, { name: 'Tote Bag', amount: 1200 }],
+  [8, { name: 'Gift Hamper', amount: 4990 }],
+  [10, { name: 'Mystery Book Pack', amount: 1850 }],
+  [11, { name: 'Christmas Hamper', amount: 4990 }],
 ])
 
 const euCountries = [
@@ -139,6 +139,7 @@ async function createCheckoutSession(request, env, origin) {
   const items = validateItems(body?.items)
   const params = new URLSearchParams()
   params.set('mode', 'payment')
+  params.set('allow_promotion_codes', 'true')
   params.set('success_url', `${origin}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`)
   params.set('cancel_url', `${origin}/?checkout=cancel`)
   params.set('billing_address_collection', 'required')

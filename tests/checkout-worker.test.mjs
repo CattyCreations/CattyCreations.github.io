@@ -52,6 +52,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   assert.equal(result.url, 'https://checkout.stripe.com/c/pay/cs_test_session')
   assert.equal(stripeRequest.url, 'https://api.stripe.com/v1/checkout/sessions')
   assert.equal(stripeRequest.options.headers.Authorization, 'Bearer sk_test_example')
+  assert.equal(params.get('allow_promotion_codes'), 'true')
   assert.equal(params.get('line_items[0][price_data][unit_amount]'), '1690')
   assert.equal(params.get('line_items[0][quantity]'), '2')
   assert.equal(params.get('line_items[0][price_data][product_data][name]'), 'Santa Dog Cup')
@@ -65,16 +66,16 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   const expectedProducts = [
     ['Cute Cat Cup', '1690', 'Material: Premium Porcelain'],
     ['Hello Winter Cup', '1690', 'Material: Premium Porcelain'],
-    ['Christmas Santa Tumbler', '1592', 'Material: Glass'],
+    ['Christmas Santa Tumbler', '1990', 'Material: Glass'],
     ['Cute Christmas Cat Tumbler', '2190', 'Material: Glass'],
     ['Hello Winter Tumbler', '1990', 'Material: Glass'],
-    ['Christmas Cookie Tumbler', '1592', 'Material: Glass'],
-    ['Christmas Charm Tumbler', '1592', 'Material: Glass'],
+    ['Christmas Cookie Tumbler', '1990', 'Material: Glass'],
+    ['Christmas Charm Tumbler', '1990', 'Material: Glass'],
     ['Cute Christmas Dog Tumbler', '2190', 'Material: Glass'],
-    ['Tote Bag', '960', null],
-    ['Gift Hamper', '3992', null],
-    ['Mystery Book Pack', '1480', null],
-    ['Christmas Hamper', '3992', null],
+    ['Tote Bag', '1200', null],
+    ['Gift Hamper', '4990', null],
+    ['Mystery Book Pack', '1850', null],
+    ['Christmas Hamper', '4990', null],
   ]
   expectedProducts.forEach(([name, amount, description], index) => {
     const lineItemIndex = index + 1

@@ -455,7 +455,7 @@ button {
 
 .hamper-price {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: 1fr;
   align-items: baseline;
   column-gap: 12px;
   margin-top: 20px;
@@ -464,23 +464,9 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
-.hamper-price span {
-  color: var(--muted);
-  font-size: 0.86rem;
-}
-
 .hamper-price strong {
   font-family: 'Cormorant Garamond', serif;
   font-size: 2.2rem;
-}
-
-.hamper-price del,
-.product-prices del,
-.product-detail-prices del,
-.cart-item-prices del,
-.cart-item-total del {
-  color: var(--muted);
-  font-size: 0.78rem;
 }
 
 .hamper-price small {

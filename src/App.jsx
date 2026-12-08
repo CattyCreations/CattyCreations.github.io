@@ -222,17 +222,7 @@ const tabs = ['Catalogue', 'Fulfillment Services']
 const productFilters = ['All', 'Cups', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
 const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
-const christmasDiscountPercent = 20
-const christmasDiscountExcludedProductIds = new Set([13, 14, 17, 18, 19, 20])
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
-const hasChristmasDiscount = (productId) => !christmasDiscountExcludedProductIds.has(Number(productId))
-const getDiscountedPriceValue = (product) => {
-  const price = getPriceValue(product.price)
-  return hasChristmasDiscount(product.id)
-    ? Math.round(price * 100 * (1 - christmasDiscountPercent / 100)) / 100
-    : price
-}
-const getDiscountedPriceString = (product) => `€${getDiscountedPriceValue(product).toFixed(2)}`
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
 
 function App({ initialTab = 'Catalogue' }) {
@@ -297,8 +287,6 @@ function App({ initialTab = 'Catalogue' }) {
             }
             return {
               ...product,
-              regularPrice: product.price,
-              price: getDiscountedPriceString(product),
               productId: product.id,
               id: `restored-${index}`,
               quantity: item.quantity,
@@ -435,18 +423,13 @@ function App({ initialTab = 'Catalogue' }) {
     setCheckoutComplete(false)
     setCheckoutCanceled(false)
     setCheckoutError('')
-    const discountedProduct = {
-      ...product,
-      regularPrice: product.price,
-      price: getDiscountedPriceString(product),
-    }
-    setCartItems((currentItems) => addItemToCart(currentItems, discountedProduct, options, quantityToAdd))
+    setCartItems((currentItems) => addItemToCart(currentItems, product, options, quantityToAdd))
   }
 
   const shareChristmasHamper = async () => {
     const shareData = {
       title: 'Christmas Hamper',
-      text: `Christmas Hamper - ${formatEuro(getDiscountedPriceValue(christmasHamperProduct))}`,
+      text: `Christmas Hamper - ${formatEuro(getPriceValue(christmasHamperProduct.price))}`,
       url: window.location.href,
     }
 
@@ -732,10 +715,7 @@ function App({ initialTab = 'Catalogue' }) {
               </p>
 
               <div className="hamper-price">
-                <span>Regular price</span>
-                <del>{formatEuro(getPriceValue(christmasHamperProduct.price))}</del>
-                <span>Christmas price</span>
-                <strong>{formatEuro(getDiscountedPriceValue(christmasHamperProduct))}</strong>
+                <strong>{formatEuro(getPriceValue(christmasHamperProduct.price))}</strong>
                 <small>Taxes included. Shipping calculated at checkout.</small>
               </div>
 
@@ -828,8 +808,7 @@ function App({ initialTab = 'Catalogue' }) {
                       <h4>{product.name}</h4>
                     </div>
                     <span className="product-prices">
-                      {hasChristmasDiscount(product.id) && <del>{formatEuro(getPriceValue(product.price))}</del>}
-                      <strong>{formatEuro(getDiscountedPriceValue(product))}</strong>
+                      <strong>{product.price}</strong>
                     </span>
                   </div>
                 </button>
@@ -1191,10 +1170,7 @@ function App({ initialTab = 'Catalogue' }) {
 
               <div className="product-detail-footer">
                 <div className="product-detail-prices">
-                  {hasChristmasDiscount(selectedProduct.id) && (
-                    <del>{formatEuro(getPriceValue(selectedProduct.price) * selectedProductQuantity)}</del>
-                  )}
-                  <strong>{formatEuro(getDiscountedPriceValue(selectedProduct) * selectedProductQuantity)}</strong>
+                  <strong>{formatEuro(getPriceValue(selectedProduct.price) * selectedProductQuantity)}</strong>
                 </div>
                 <button
                   className="primary-button"
@@ -1318,9 +1294,6 @@ function App({ initialTab = 'Catalogue' }) {
                       <div className="cart-item-info">
                         <h3>{item.name}</h3>
                         <div className="cart-item-prices">
-                          {hasChristmasDiscount(item.productId ?? item.id) && (
-                            <del>{formatEuro(getPriceValue(item.regularPrice ?? item.price))}</del>
-                          )}
                           <strong>{item.price}</strong>
                         </div>
                         {item.options?.map((option) => (
@@ -1342,9 +1315,6 @@ function App({ initialTab = 'Catalogue' }) {
                         </div>
                       </div>
                       <div className="cart-item-total">
-                        {hasChristmasDiscount(item.productId ?? item.id) && (
-                          <del>{formatEuro(getPriceValue(item.regularPrice ?? item.price) * item.quantity)}</del>
-                        )}
                         <strong>{formatEuro(getPriceValue(item.price) * item.quantity)}</strong>
                       </div>
                     </article>
@@ -1358,10 +1328,10 @@ function App({ initialTab = 'Catalogue' }) {
                   }}
                 >
                   <div className="cart-summary">
-                    <span>Subtotal (discount applied to selected items)</span>
+                    <span>Subtotal</span>
                     <strong>{formatEuro(cartTotal)}</strong>
                   </div>
-                  <p className="checkout-note">Shipping is added at secure checkout. Payment is processed by Stripe.</p>
+                  <p className="checkout-note">Enter code <strong>CHRISTMAS</strong> at checkout for 10% off. Shipping is added at secure checkout. Payment is processed by Stripe.</p>
                   {checkoutError && <p className="checkout-error" role="alert">{checkoutError}</p>}
                   {!checkoutApiUrl && (
                     <p className="checkout-note">Online checkout is not configured yet. Please contact us to place an order.</p>
