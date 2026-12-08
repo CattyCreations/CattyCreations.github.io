@@ -63,7 +63,7 @@ const products = [
   {
     id: 17,
     name: 'Cute Christmas Dog',
-    price: '€21.90',
+    price: '€19.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: cuteChristmasDogPhoto,
@@ -76,7 +76,7 @@ const products = [
   {
     id: 12,
     name: 'Christmas Santa',
-    price: '€21.90',
+    price: '€19.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: christmasEditionTumblerPhoto,
@@ -115,7 +115,7 @@ const products = [
   {
     id: 15,
     name: 'Christmas Cookie',
-    price: '€21.90',
+    price: '€19.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: christmasCookieTumblerPhoto,
