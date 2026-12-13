@@ -14,7 +14,10 @@ const products = new Map([
   [11, { name: 'Christmas Hamper', amount: 4990, soldOut: true }],
 ])
 
-const promoCodeDiscountPercent = 10
+const promoCodeDiscountPercents = new Map([
+  ['CHRISTMAS', 10],
+  ['RVERNWAL', 99],
+])
 
 const euCountries = [
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR',
@@ -96,17 +99,20 @@ function validateItems(items) {
 }
 
 function validatePromoCode(code) {
-  if (code === undefined || code === null || code === '') return ''
+  if (code === undefined || code === null || code === '') return null
   if (typeof code !== 'string' || code.length > 32) {
     throw new CheckoutError(400, 'This promo code is invalid.')
   }
 
   const normalizedCode = code.trim().toUpperCase()
-  if (!normalizedCode) return ''
-  if (normalizedCode !== 'CHRISTMAS') {
+  if (!normalizedCode) return null
+  if (!promoCodeDiscountPercents.has(normalizedCode)) {
     throw new CheckoutError(400, 'This promo code is invalid.')
   }
-  return normalizedCode
+  return {
+    code: normalizedCode,
+    discountPercent: promoCodeDiscountPercents.get(normalizedCode),
+  }
 }
 
 async function stripeRequest(path, env, init = {}) {
@@ -171,15 +177,18 @@ async function createCheckoutSession(request, env, origin) {
   params.set('phone_number_collection[enabled]', 'true')
   params.set('shipping_options[0][shipping_rate]', env.STRIPE_SHIPPING_RATE_ID)
   if (promoCode) {
-    params.set('metadata[promo_code]', promoCode)
-    params.set('metadata[promo_discount_percent]', String(promoCodeDiscountPercent))
-    params.set('custom_text[submit][message]', 'CHRISTMAS applied: 10% off.')
+    params.set('metadata[promo_code]', promoCode.code)
+    params.set('metadata[promo_discount_percent]', String(promoCode.discountPercent))
+    params.set(
+      'custom_text[submit][message]',
+      `${promoCode.code} applied: ${promoCode.discountPercent}% off.`
+    )
   }
 
   items.forEach(({ product, quantity, options }, index) => {
     params.set(`line_items[${index}][price_data][currency]`, 'eur')
     const unitAmount = promoCode
-      ? Math.round(product.amount * (100 - promoCodeDiscountPercent) / 100)
+      ? Math.round(product.amount * (100 - promoCode.discountPercent) / 100)
       : product.amount
     params.set(`line_items[${index}][price_data][unit_amount]`, String(unitAmount))
     params.set(`line_items[${index}][price_data][product_data][name]`, product.name)

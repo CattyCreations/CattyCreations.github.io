@@ -149,6 +149,39 @@ test('CHRISTMAS promo code applies a 10% discount to server-side prices', async 
   assert.equal(params.get('custom_text[submit][message]'), 'CHRISTMAS applied: 10% off.')
 })
 
+test('RVERNWAL promo code applies a 99% discount to server-side prices', async () => {
+  let stripeRequest
+  globalThis.fetch = async (url, options) => {
+    stripeRequest = { url, options }
+    return Response.json({ url: 'https://checkout.stripe.com/c/pay/cs_test_session' })
+  }
+
+  const request = new Request('https://checkout-api.example/api/create-checkout-session', {
+    method: 'POST',
+    headers: {
+      Origin: env.ALLOWED_ORIGIN,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      promoCode: ' rvernwal ',
+      items: [
+        { productId: 18, quantity: 2, options: [] },
+        { productId: 5, quantity: 1, options: [] },
+      ],
+    }),
+  })
+  const response = await checkoutWorker.fetch(request, env)
+  const params = new URLSearchParams(stripeRequest.options.body)
+
+  assert.equal(response.status, 200)
+  assert.equal(params.get('line_items[0][price_data][unit_amount]'), '17')
+  assert.equal(params.get('line_items[0][quantity]'), '2')
+  assert.equal(params.get('line_items[1][price_data][unit_amount]'), '12')
+  assert.equal(params.get('metadata[promo_code]'), 'RVERNWAL')
+  assert.equal(params.get('metadata[promo_discount_percent]'), '99')
+  assert.equal(params.get('custom_text[submit][message]'), 'RVERNWAL applied: 99% off.')
+})
+
 test('checkout rejects unsupported promo codes before contacting Stripe', async () => {
   let stripeCalled = false
   globalThis.fetch = async () => {

@@ -235,11 +235,15 @@ const tabLabels = {
 }
 const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
-const promoCodeDiscountPercent = 10
+const promoCodeDiscountPercents = new Map([
+  ['CHRISTMAS', 10],
+  ['RVERNWAL', 99],
+])
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
-const getPromoDiscountedPriceValue = (price) => Math.round(
-  getPriceValue(price) * 100 * (1 - promoCodeDiscountPercent / 100)
-) / 100
+const getPromoDiscountedPriceValue = (price, promoCode) => {
+  const discountPercent = promoCodeDiscountPercents.get(promoCode)
+  return Math.round(getPriceValue(price) * 100 * (1 - discountPercent / 100)) / 100
+}
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
 
 function App({ initialTab = 'Catalogue' }) {
@@ -276,7 +280,11 @@ function App({ initialTab = 'Catalogue' }) {
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
   const cartTotal = cartItems.reduce((total, item) => (
-    total + (appliedPromoCode ? getPromoDiscountedPriceValue(item.price) : getPriceValue(item.price)) * item.quantity
+    total + (
+      appliedPromoCode
+        ? getPromoDiscountedPriceValue(item.price, appliedPromoCode)
+        : getPriceValue(item.price)
+    ) * item.quantity
   ), 0)
   const selectedProductImages = selectedProduct
     ? [{ src: selectedProduct.image, alt: selectedProduct.name }, ...(selectedProduct.gallery ?? [])]
@@ -351,8 +359,9 @@ function App({ initialTab = 'Catalogue' }) {
               options: item.options,
             }
           }).filter(Boolean))
-          const restoredPromoCode = !Array.isArray(parsedCart) && parsedCart.promoCode === 'CHRISTMAS'
-            ? 'CHRISTMAS'
+          const restoredPromoCode = !Array.isArray(parsedCart) &&
+            promoCodeDiscountPercents.has(parsedCart.promoCode)
+            ? parsedCart.promoCode
             : ''
           setPromoCodeInput(restoredPromoCode)
           setAppliedPromoCode(restoredPromoCode)
@@ -526,7 +535,7 @@ function App({ initialTab = 'Catalogue' }) {
   const applyPromoCode = () => {
     const normalizedCode = promoCodeInput.trim().toUpperCase()
     setCheckoutError('')
-    if (normalizedCode !== 'CHRISTMAS') {
+    if (!promoCodeDiscountPercents.has(normalizedCode)) {
       setAppliedPromoCode('')
       setPromoCodeError('This promo code is invalid.')
       return
@@ -1414,7 +1423,9 @@ function App({ initialTab = 'Catalogue' }) {
                         <div className="cart-item-prices">
                           {appliedPromoCode && <del>{item.price}</del>}
                           <strong>
-                            {appliedPromoCode ? formatEuro(getPromoDiscountedPriceValue(item.price)) : item.price}
+                            {appliedPromoCode
+                              ? formatEuro(getPromoDiscountedPriceValue(item.price, appliedPromoCode))
+                              : item.price}
                           </strong>
                         </div>
                         {item.options?.map((option) => (
@@ -1441,7 +1452,11 @@ function App({ initialTab = 'Catalogue' }) {
                         )}
                         <strong>
                           {formatEuro(
-                            (appliedPromoCode ? getPromoDiscountedPriceValue(item.price) : getPriceValue(item.price)) *
+                            (
+                              appliedPromoCode
+                                ? getPromoDiscountedPriceValue(item.price, appliedPromoCode)
+                                : getPriceValue(item.price)
+                            ) *
                             item.quantity
                           )}
                         </strong>
@@ -1489,7 +1504,9 @@ function App({ initialTab = 'Catalogue' }) {
                       </button>
                     </div>
                     {appliedPromoCode && (
-                      <p className="promo-code-success" role="status">{appliedPromoCode} applied: 10% off.</p>
+                      <p className="promo-code-success" role="status">
+                        {appliedPromoCode} applied: {promoCodeDiscountPercents.get(appliedPromoCode)}% off.
+                      </p>
                     )}
                     {promoCodeError && <p className="checkout-error" role="alert">{promoCodeError}</p>}
                   </div>
