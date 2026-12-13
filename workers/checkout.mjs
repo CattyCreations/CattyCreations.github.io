@@ -183,6 +183,12 @@ async function createCheckoutSession(request, env, origin) {
       'custom_text[submit][message]',
       `${promoCode.code} applied: ${promoCode.discountPercent}% off.`
     )
+    if (promoCode.code === 'RVERNWAL') {
+      params.set('shipping_options[1][shipping_rate_data][type]', 'fixed_amount')
+      params.set('shipping_options[1][shipping_rate_data][display_name]', 'Free shipping')
+      params.set('shipping_options[1][shipping_rate_data][fixed_amount][amount]', '0')
+      params.set('shipping_options[1][shipping_rate_data][fixed_amount][currency]', 'eur')
+    }
   }
 
   items.forEach(({ product, quantity, options }, index) => {

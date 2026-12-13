@@ -1506,6 +1506,7 @@ function App({ initialTab = 'Catalogue' }) {
                     {appliedPromoCode && (
                       <p className="promo-code-success" role="status">
                         {appliedPromoCode} applied: {promoCodeDiscountPercents.get(appliedPromoCode)}% off.
+                        {appliedPromoCode === 'RVERNWAL' && ' Free shipping is available.'}
                       </p>
                     )}
                     {promoCodeError && <p className="checkout-error" role="alert">{promoCodeError}</p>}

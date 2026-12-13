@@ -180,6 +180,11 @@ test('RVERNWAL promo code applies a 99% discount to server-side prices', async (
   assert.equal(params.get('metadata[promo_code]'), 'RVERNWAL')
   assert.equal(params.get('metadata[promo_discount_percent]'), '99')
   assert.equal(params.get('custom_text[submit][message]'), 'RVERNWAL applied: 99% off.')
+  assert.equal(params.get('shipping_options[0][shipping_rate]'), 'shr_test_example')
+  assert.equal(params.get('shipping_options[1][shipping_rate_data][type]'), 'fixed_amount')
+  assert.equal(params.get('shipping_options[1][shipping_rate_data][display_name]'), 'Free shipping')
+  assert.equal(params.get('shipping_options[1][shipping_rate_data][fixed_amount][amount]'), '0')
+  assert.equal(params.get('shipping_options[1][shipping_rate_data][fixed_amount][currency]'), 'eur')
 })
 
 test('checkout rejects unsupported promo codes before contacting Stripe', async () => {
