@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { addCartItem as addItemToCart } from './cart.mjs'
+import Snowfall from './Snowfall'
 
 const mugPhoto = 'https://i.etsystatic.com/9936032/r/il/a4f002/1663338967/il_570xN.1663338967_fhmr.jpg'
 const coffeeMugPhoto = 'https://live.staticflickr.com/65535/33766651878_638c5c9699_b.jpg'
@@ -541,7 +542,9 @@ function App({ initialTab = 'Catalogue' }) {
   }
 
   return (
-    <div className="page-shell">
+    <>
+      <Snowfall />
+      <div className="page-shell">
       <header className="topbar">
         <div className="brand-wrap">
           <button
@@ -1531,7 +1534,8 @@ function App({ initialTab = 'Catalogue' }) {
         </div>
       )}
 
-    </div>
+      </div>
+    </>
   )
 }
 
