@@ -52,6 +52,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   assert.equal(stripeRequest.options.headers.Authorization, 'Bearer sk_test_example')
   assert.equal(params.get('allow_promotion_codes'), null)
   assert.equal(params.get('custom_text[submit][message]'), null)
+  assert.equal(params.get('allowed_payment_method_types[0]'), 'card')
   assert.equal(params.get('line_items[0][price_data][unit_amount]'), '1690')
   assert.equal(params.get('line_items[0][quantity]'), '2')
   assert.equal(params.get('line_items[0][price_data][product_data][name]'), 'Santa Dog Cup')
