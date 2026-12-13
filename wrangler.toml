@@ -4,3 +4,4 @@ compatibility_date = "2026-12-05"
 
 [vars]
 ALLOWED_ORIGIN = "https://cattycreations.eu"
+STRIPE_SHIPPING_RATE_ID = "shr_1UmGIcCsGW4AwRun0FDOYeaH"
