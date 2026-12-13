@@ -167,12 +167,46 @@ test('checkout rejects unsupported promo codes before contacting Stripe', async 
       items: [{ productId: 18, quantity: 1, options: [] }],
     }),
   })
+
   const response = await checkoutWorker.fetch(request, env)
   const result = await response.json()
 
   assert.equal(response.status, 400)
   assert.equal(result.error, 'This promo code is invalid.')
   assert.equal(stripeCalled, false)
+})
+
+test('checkout supports every tote bag design with the same server-side price', async () => {
+  let stripeRequest
+  globalThis.fetch = async (url, options) => {
+    stripeRequest = { url, options }
+    return Response.json({ url: 'https://checkout.stripe.com/c/pay/cs_test_session' })
+  }
+
+  const request = new Request('https://checkout-api.example/api/create-checkout-session', {
+    method: 'POST',
+    headers: {
+      Origin: env.ALLOWED_ORIGIN,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      items: [21, 22, 23, 24].map((productId) => ({ productId, quantity: 1, options: [] })),
+    }),
+  })
+  const response = await checkoutWorker.fetch(request, env)
+  const params = new URLSearchParams(stripeRequest.options.body)
+
+  assert.equal(response.status, 200)
+  const expectedNames = [
+    'Santa Dog Tote Bag',
+    'Holly Cat Tote Bag',
+    'Hello Winter Tote Bag',
+    'Merry Christmas Tote Bag',
+  ]
+  expectedNames.forEach((name, index) => {
+    assert.equal(params.get(`line_items[${index}][price_data][unit_amount]`), '1200')
+    assert.equal(params.get(`line_items[${index}][price_data][product_data][name]`), name)
+  })
 })
 
 test('checkout rejects category names and invalid quantities before contacting Stripe', async () => {
