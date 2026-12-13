@@ -223,6 +223,16 @@ const sellerBenefits = [
 
 const tabs = ['Catalogue', 'Fulfillment Services']
 const productFilters = ['All', 'Cups', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
+const tabLabels = {
+  en: {
+    Catalogue: 'Catalogue',
+    'Fulfillment Services': 'Fulfillment Services',
+  },
+  de: {
+    Catalogue: 'Katalog',
+    'Fulfillment Services': 'Fulfillment-Dienstleistungen',
+  },
+}
 const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
 const promoCodeDiscountPercent = 10
@@ -234,6 +244,11 @@ const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency
 
 function App({ initialTab = 'Catalogue' }) {
   const [activeTab, setActiveTab] = useState(initialTab)
+  const [language, setLanguage] = useState(() => (
+    typeof window !== 'undefined' && window.localStorage.getItem('catty-language') === 'de'
+      ? 'de'
+      : 'en'
+  ))
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
@@ -265,6 +280,11 @@ function App({ initialTab = 'Catalogue' }) {
   const selectedProductImages = selectedProduct
     ? [{ src: selectedProduct.image, alt: selectedProduct.name }, ...(selectedProduct.gallery ?? [])]
     : []
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    window.localStorage.setItem('catty-language', language)
+  }, [language])
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -388,8 +408,14 @@ function App({ initialTab = 'Catalogue' }) {
 
   const markets = useMemo(
     () => ({
-      Catalogue: 'Personalised gifts, thoughtful bundles & good books.',
-      'Fulfillment Services': 'Your route into the EU market as a business based outside the EU.',
+      en: {
+        Catalogue: 'Personalised gifts, thoughtful bundles & good books.',
+        'Fulfillment Services': 'Your route into the EU market as a business based outside the EU.',
+      },
+      de: {
+        Catalogue: 'Personalisierte Geschenke, durchdachte Sets & gute Bücher.',
+        'Fulfillment Services': 'Ihr Weg in den EU-Markt als Unternehmen außerhalb der EU.',
+      },
     }),
     []
   )
@@ -568,10 +594,10 @@ function App({ initialTab = 'Catalogue' }) {
           {tabs.map((tab) => {
             const className = activeTab === tab ? 'nav-item active' : 'nav-item'
             if (tab === 'Fulfillment Services') {
-              return <a key={tab} className={className} href="/fulfillment-services/">{tab}</a>
+              return <a key={tab} className={className} href="/fulfillment-services/">{tabLabels[language][tab]}</a>
             }
             if (initialTab === 'Fulfillment Services') {
-              return <a key={tab} className={className} href="/">{tab}</a>
+              return <a key={tab} className={className} href="/">{tabLabels[language][tab]}</a>
             }
             return (
               <button
@@ -580,14 +606,27 @@ function App({ initialTab = 'Catalogue' }) {
                 onClick={() => setActiveTab(tab)}
                 type="button"
               >
-                {tab}
+                {tabLabels[language][tab]}
               </button>
             )
           })}
         </nav>
 
         <div className="nav-actions">
-          <button className="link-button" type="button">Search</button>
+          <label className="language-switch">
+            <span className="visually-hidden">Language</span>
+            <select
+              value={language}
+              onChange={(event) => setLanguage(event.target.value)}
+              aria-label="Language"
+            >
+              <option value="en">EN</option>
+              <option value="de">DE</option>
+            </select>
+          </label>
+          <button className="link-button" type="button">
+            {language === 'de' ? 'Suchen' : 'Search'}
+          </button>
           <button
             className="primary-button"
             type="button"
@@ -598,7 +637,7 @@ function App({ initialTab = 'Catalogue' }) {
               setIsCartOpen(true)
             }}
           >
-            Cart ({cartCount})
+            {language === 'de' ? 'Warenkorb' : 'Cart'} ({cartCount})
           </button>
         </div>
       </header>
@@ -606,11 +645,15 @@ function App({ initialTab = 'Catalogue' }) {
       <main>
         <section className={activeTab === 'Fulfillment Services' ? 'hero seller-hero' : 'hero'}>
           <div className="hero-copy">
-            <h2>{markets[activeTab]}</h2>
+            <h2>{markets[language][activeTab]}</h2>
             <p className="subtext">
               {activeTab === 'Fulfillment Services'
-                ? 'We handle manufacturing, packing, delivery, and EU packaging EPR representation—while you keep full control of your brand and products.'
-                : 'Personalised cups, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.'}
+                ? language === 'de'
+                  ? 'Wir übernehmen Herstellung, Verpackung, Lieferung und EU-Verpackungs-EPR-Repräsentation – Sie behalten die volle Kontrolle über Ihre Marke und Produkte.'
+                  : 'We handle manufacturing, packing, delivery, and EU packaging EPR representation—while you keep full control of your brand and products.'
+                : language === 'de'
+                  ? 'Personalisierte Tassen, individuelle Stofftaschen, sorgfältig zusammengestellte Geschenksets und literarische Schätze – hochwertig, persönlich und perfekt zum Verschenken.'
+                  : 'Personalised cups, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.'}
             </p>
             <div className="cta-row">
               <button
@@ -618,7 +661,9 @@ function App({ initialTab = 'Catalogue' }) {
                 type="button"
                 onClick={activeTab === 'Fulfillment Services' ? scrollToFulfillmentDetails : scrollToCatalog}
               >
-                {activeTab === 'Fulfillment Services' ? 'See service details' : 'Shop the collection'}
+                {activeTab === 'Fulfillment Services'
+                  ? language === 'de' ? 'Dienstleistungen ansehen' : 'See service details'
+                  : language === 'de' ? 'Kollektion entdecken' : 'Shop the collection'}
               </button>
             </div>
 
@@ -865,65 +910,6 @@ function App({ initialTab = 'Catalogue' }) {
               </article>
             ))}
           </div>}
-        </section>}
-
-        {activeTab === 'Catalogue' && <section className="berlin-local-section" aria-labelledby="berlin-local-title">
-          <div className="berlin-local-intro">
-            <p className="eyebrow accent">Berlin personalized gifts</p>
-            <h3 id="berlin-local-title">Personalized mugs Berlin / Personalisierte Tassen Berlin</h3>
-            <p>
-              Shop personalized mugs, photo mug printing and gift ideas for Berlin customers, with bilingual support from
-              Catty Creations.
-            </p>
-          </div>
-
-          <div className="berlin-language-grid">
-            <article lang="en">
-              <h4>Personalized mugs Berlin</h4>
-              <p>
-                Looking for <strong>personalized mugs Berlin</strong>, photo mug printing or thoughtful{' '}
-                <strong>gift ideas Berlin</strong>? Explore our cups, tumblers and curated gift hampers.
-              </p>
-              <h5>Local Berlin delivery and pickup</h5>
-              <p>
-                Ask about fast local delivery, pickup or courier options for eligible Berlin orders. Availability and
-                timing are confirmed before dispatch.
-              </p>
-            </article>
-
-            <article lang="de">
-              <h4>Personalisierte Tassen Berlin</h4>
-              <p>
-                Suchen Sie <strong>Personalisierte Tassen Berlin</strong>, eine <strong>Fototasse bedrucken Berlin</strong>
-                {' '}oder <strong>Geschenkideen Berlin</strong>? Entdecken Sie unsere Tassen, Trinkbecher und Geschenksets.
-              </p>
-              <h5>Lieferung und Abholung in Berlin</h5>
-              <p>
-                Fragen Sie nach schneller lokaler Lieferung, Abholung oder Kurieroptionen für berechtigte
-                Berliner Bestellungen. Verfügbarkeit und Lieferzeit werden vor dem Versand bestätigt.
-              </p>
-            </article>
-          </div>
-
-          <div className="berlin-faq">
-            <h4>Berlin delivery FAQ / FAQ zur Lieferung</h4>
-            <div className="berlin-faq-grid">
-              <article>
-                <h5>Do you offer local delivery in Berlin?</h5>
-                <p>
-                  We confirm local delivery, pickup and courier availability for each eligible Berlin order before
-                  dispatch.
-                </p>
-              </article>
-              <article lang="de">
-                <h5>Bieten Sie lokale Lieferung in Berlin?</h5>
-                <p>
-                  Für jede berechtigte Berliner Bestellung bestätigen wir Lieferung, Abholung und Kurieroptionen vor
-                  dem Versand.
-                </p>
-              </article>
-            </div>
-          </div>
         </section>}
 
         {activeTab === 'Catalogue' && <section className="feature-band">
