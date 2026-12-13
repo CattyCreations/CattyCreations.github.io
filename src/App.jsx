@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { addCartItem as addItemToCart } from './cart.mjs'
 import Snowfall from './Snowfall'
 
@@ -264,6 +264,7 @@ function App({ initialTab = 'Catalogue' }) {
   const [isCheckoutLoading, setIsCheckoutLoading] = useState(false)
   const [isCheckingPayment, setIsCheckingPayment] = useState(false)
   const checkoutRequestStarted = useRef(false)
+  const languageScrollPosition = useRef(null)
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [personalisationName, setPersonalisationName] = useState('')
   const [personalisationPhoto, setPersonalisationPhoto] = useState(null)
@@ -284,6 +285,27 @@ function App({ initialTab = 'Catalogue' }) {
   useEffect(() => {
     document.documentElement.lang = language
     window.localStorage.setItem('catty-language', language)
+  }, [language])
+
+  useLayoutEffect(() => {
+    if (languageScrollPosition.current === null) return undefined
+
+    const { x, y } = languageScrollPosition.current
+    const root = document.documentElement
+    const previousScrollBehavior = root.style.scrollBehavior
+    root.style.scrollBehavior = 'auto'
+    window.scrollTo(x, y)
+
+    const frame = window.requestAnimationFrame(() => {
+      window.scrollTo(x, y)
+      root.style.scrollBehavior = previousScrollBehavior
+    })
+
+    languageScrollPosition.current = null
+    return () => {
+      window.cancelAnimationFrame(frame)
+      root.style.scrollBehavior = previousScrollBehavior
+    }
   }, [language])
 
   useEffect(() => {
@@ -428,6 +450,11 @@ function App({ initialTab = 'Catalogue' }) {
 
   const scrollToCatalog = () => {
     document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const changeLanguage = (event) => {
+    languageScrollPosition.current = { x: window.scrollX, y: window.scrollY }
+    setLanguage(event.target.value)
   }
 
   const scrollToSection = (sectionId) => {
@@ -617,7 +644,7 @@ function App({ initialTab = 'Catalogue' }) {
             <span className="visually-hidden">Language</span>
             <select
               value={language}
-              onChange={(event) => setLanguage(event.target.value)}
+              onChange={changeLanguage}
               aria-label="Language"
             >
               <option value="en">EN</option>
