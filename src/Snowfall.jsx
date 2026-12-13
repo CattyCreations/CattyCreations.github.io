@@ -48,6 +48,7 @@ export default function Snowfall() {
           }}
         />
       ))}
+      <span className="christmas-tree">🎄</span>
     </div>
   )
 }
