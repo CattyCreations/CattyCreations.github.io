@@ -23,6 +23,10 @@ const helloWinterCupPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.
 const tumblersCategoryPhoto = cuteChristmasDogPhoto
 const cupsCategoryPhoto = santaDogCupPhoto
 const toteCategoryPhoto = '/images/products/tote-bag.jpeg'
+const toteBagSantaDogPhoto = '/images/products/tote-bag-santa-dog.jpeg'
+const toteBagHollyCatPhoto = '/images/products/tote-bag-holly-cat.jpeg'
+const toteBagHelloWinterPhoto = '/images/products/tote-bag-hello-winter.jpeg'
+const toteBagMerryChristmasPhoto = '/images/products/tote-bag-merry-christmas.jpeg'
 const christmasEditionTumblerPhoto = '/images/products/christmas-edition-tumbler.jpeg'
 const christmasEditionTumblerDesignPhoto = '/images/products/christmas-edition-tumbler-design.jpeg'
 const cuteChristmasCatTumblerPhoto = '/images/products/cute-christmas-cat-tumbler.jpeg'
@@ -37,7 +41,7 @@ const christmasCharmTumblerDesignPhoto = '/images/products/christmas-charm-tumbl
 const categories = [
   { name: 'Cups', count: '3 designs', image: cupsCategoryPhoto },
   { name: 'Tumblers', count: '6 designs', image: tumblersCategoryPhoto },
-  { name: 'Tote Bags', count: '1 design', image: toteCategoryPhoto },
+  { name: 'Tote Bags', count: '5 designs', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '2 bundles', image: giftHamperPhoto },
   { name: 'Mystery Books', count: '1 title', image: mysteryBookBundlePhoto },
 ]
@@ -176,6 +180,12 @@ const products = [
     price: '€12.00',
     category: 'Tote Bags',
     image: toteCategoryPhoto,
+    gallery: [
+      { src: toteBagSantaDogPhoto, alt: 'Santa dog tote bag' },
+      { src: toteBagHollyCatPhoto, alt: 'Holly cat tote bag' },
+      { src: toteBagHelloWinterPhoto, alt: 'Hello Winter tote bag' },
+      { src: toteBagMerryChristmasPhoto, alt: 'Merry Christmas tote bag' },
+    ],
     description: 'A practical tote bag for carrying everyday essentials.',
     bestseller: true,
   },
