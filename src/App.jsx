@@ -50,6 +50,7 @@ const products = [
     category: 'Gift Hampers',
     image: giftHamperPhoto,
     description: 'A festive reading hamper with a Secret Book, accessories, a tote and a candle.',
+    soldOut: true,
     asksGenre: true,
     asksLanguage: true,
     bestseller: true,
@@ -61,7 +62,7 @@ const products = [
     tag: 'Christmas Edition',
     category: 'Cups',
     image: santaDogCupPhoto,
-    description: 'A festive cup decorated with cheerful Christmas dogs.',
+    description: 'A festive personalized cup with cheerful Christmas dogs, a gift idea for Berlin shoppers.',
     material: 'Premium Porcelain',
   },
   {
@@ -71,7 +72,7 @@ const products = [
     tag: 'Christmas Edition',
     category: 'Cups',
     image: catCupPhoto,
-    description: 'A festive cup decorated with playful Christmas cats.',
+    description: 'A festive personalized mug with playful Christmas cats, a gift idea for Berlin shoppers.',
     material: 'Premium Porcelain',
   },
   {
@@ -81,7 +82,7 @@ const products = [
     tag: 'Winter Edition',
     category: 'Cups',
     image: helloWinterCupPhoto,
-    description: 'A cozy cup decorated with Hello Winter lettering and snowy details.',
+    description: 'A cozy personalized mug with Hello Winter lettering and snowy details, a gift idea for Berlin shoppers.',
     material: 'Premium Porcelain',
   },
   {
@@ -185,6 +186,7 @@ const products = [
     category: 'Gift Hampers',
     image: newChristmasHamperPhoto,
     description: 'A festive Secret Book gift set with reading accessories, a glass tumbler and straw, straw cleaner, coaster, tote bag and candle.',
+    soldOut: true,
     asksGenre: true,
     asksLanguage: true,
   },
@@ -297,6 +299,7 @@ function App({ initialTab = 'Catalogue' }) {
             ) {
               throw new Error('Saved cart is invalid.')
             }
+            if (product.soldOut) return null
             return {
               ...product,
               productId: product.id,
@@ -304,7 +307,7 @@ function App({ initialTab = 'Catalogue' }) {
               quantity: item.quantity,
               options: item.options,
             }
-          }))
+          }).filter(Boolean))
           const restoredPromoCode = !Array.isArray(parsedCart) && parsedCart.promoCode === 'CHRISTMAS'
             ? 'CHRISTMAS'
             : ''
@@ -765,9 +768,10 @@ function App({ initialTab = 'Catalogue' }) {
               <button
                 className="primary-button hamper-add"
                 type="button"
+                disabled
                 onClick={() => openProductDetails(christmasHamperProduct)}
               >
-                Customize and add to cart
+                Sold out
               </button>
 
               <button className="hamper-share" type="button" onClick={shareChristmasHamper}>
@@ -829,11 +833,12 @@ function App({ initialTab = 'Catalogue' }) {
 
           {filteredProducts.length > 0 && <div className="product-grid">
             {filteredProducts.map((product) => (
-              <article key={product.id} className="product-item">
+              <article key={product.id} id={`product-${product.id}`} className="product-item">
                 <button className="product-open" type="button" onClick={() => openProductDetails(product)}>
                   <div className="product-image-wrap">
                     <img src={product.image} alt={product.name} />
                     {product.tag && <span className="product-tag">{product.tag}</span>}
+                    {product.soldOut && <span className="product-tag sold-out">Sold out</span>}
                   </div>
                   <div className="product-meta">
                     <div>
@@ -845,13 +850,77 @@ function App({ initialTab = 'Catalogue' }) {
                   </div>
                 </button>
                 <div className="product-actions">
-                  <button className="add-to-cart" type="button" onClick={() => openProductDetails(product)}>
-                    Add to cart
+                  <button
+                    className="add-to-cart"
+                    type="button"
+                    disabled={product.soldOut}
+                    onClick={() => openProductDetails(product)}
+                  >
+                    {product.soldOut ? 'Sold out' : 'Add to cart'}
                   </button>
                 </div>
               </article>
             ))}
           </div>}
+        </section>}
+
+        {activeTab === 'Catalogue' && <section className="berlin-local-section" aria-labelledby="berlin-local-title">
+          <div className="berlin-local-intro">
+            <p className="eyebrow accent">Berlin personalized gifts</p>
+            <h3 id="berlin-local-title">Personalized mugs Berlin / Personalisierte Tassen Berlin</h3>
+            <p>
+              Shop personalized mugs, photo mug printing and gift ideas for Berlin customers, with bilingual support from
+              Catty Creations.
+            </p>
+          </div>
+
+          <div className="berlin-language-grid">
+            <article lang="en">
+              <h4>Personalized mugs Berlin</h4>
+              <p>
+                Looking for <strong>personalized mugs Berlin</strong>, photo mug printing or thoughtful{' '}
+                <strong>gift ideas Berlin</strong>? Explore our cups, tumblers and curated gift hampers.
+              </p>
+              <h5>Local Berlin delivery and pickup</h5>
+              <p>
+                Ask about fast local delivery, pickup or courier options for eligible Berlin orders. Availability and
+                timing are confirmed before dispatch.
+              </p>
+            </article>
+
+            <article lang="de">
+              <h4>Personalisierte Tassen Berlin</h4>
+              <p>
+                Suchen Sie <strong>Personalisierte Tassen Berlin</strong>, eine <strong>Fototasse bedrucken Berlin</strong>
+                {' '}oder <strong>Geschenkideen Berlin</strong>? Entdecken Sie unsere Tassen, Trinkbecher und Geschenksets.
+              </p>
+              <h5>Lieferung und Abholung in Berlin</h5>
+              <p>
+                Fragen Sie nach schneller lokaler Lieferung, Abholung oder Kurieroptionen für berechtigte
+                Berliner Bestellungen. Verfügbarkeit und Lieferzeit werden vor dem Versand bestätigt.
+              </p>
+            </article>
+          </div>
+
+          <div className="berlin-faq">
+            <h4>Berlin delivery FAQ / FAQ zur Lieferung</h4>
+            <div className="berlin-faq-grid">
+              <article>
+                <h5>Do you offer local delivery in Berlin?</h5>
+                <p>
+                  We confirm local delivery, pickup and courier availability for each eligible Berlin order before
+                  dispatch.
+                </p>
+              </article>
+              <article lang="de">
+                <h5>Bieten Sie lokale Lieferung in Berlin?</h5>
+                <p>
+                  Für jede berechtigte Berliner Bestellung bestätigen wir Lieferung, Abholung und Kurieroptionen vor
+                  dem Versand.
+                </p>
+              </article>
+            </div>
+          </div>
         </section>}
 
         {activeTab === 'Catalogue' && <section className="feature-band">
@@ -1208,6 +1277,7 @@ function App({ initialTab = 'Catalogue' }) {
                   className="primary-button"
                   type="button"
                   disabled={
+                    selectedProduct.soldOut ||
                     (selectedProduct.personalisation === 'name' && !personalisationName.trim()) ||
                     (selectedProduct.personalisation === 'photo' && !personalisationPhoto) ||
                     (selectedProduct.asksGenre && !mysteryGenre) ||
@@ -1229,7 +1299,7 @@ function App({ initialTab = 'Catalogue' }) {
                     closeProductDetails()
                   }}
                 >
-                  Add to cart
+                  {selectedProduct.soldOut ? 'Sold out' : 'Add to cart'}
                 </button>
               </div>
             </div>

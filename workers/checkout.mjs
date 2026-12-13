@@ -9,9 +9,9 @@ const products = new Map([
   [16, { name: 'Christmas Charm Tumbler', amount: 1990, description: 'Material: Glass' }],
   [17, { name: 'Cute Christmas Dog Tumbler', amount: 2190, description: 'Material: Glass' }],
   [5, { name: 'Tote Bag', amount: 1200 }],
-  [8, { name: 'Gift Hamper', amount: 4990 }],
+  [8, { name: 'Gift Hamper', amount: 4990, soldOut: true }],
   [10, { name: 'Mystery Book Pack', amount: 1850 }],
-  [11, { name: 'Christmas Hamper', amount: 4990 }],
+  [11, { name: 'Christmas Hamper', amount: 4990, soldOut: true }],
 ])
 
 const promoCodeDiscountPercent = 10
@@ -86,6 +86,9 @@ function validateItems(items) {
       ))
     ) {
       throw new CheckoutError(400, 'Your cart contains an invalid item. Please review it and try again.')
+    }
+    if (product.soldOut) {
+      throw new CheckoutError(400, 'This item is sold out.')
     }
 
     return { product, quantity: item.quantity, options: item.options }

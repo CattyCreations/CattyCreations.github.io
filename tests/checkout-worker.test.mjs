@@ -38,9 +38,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
         { productId: 16, quantity: 1, options: [] },
         { productId: 17, quantity: 1, options: [] },
         { productId: 5, quantity: 1, options: [] },
-        { productId: 8, quantity: 1, options: [] },
         { productId: 10, quantity: 1, options: [] },
-        { productId: 11, quantity: 1, options: [] },
       ],
     }),
   })
@@ -74,9 +72,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
     ['Christmas Charm Tumbler', '1990', 'Material: Glass'],
     ['Cute Christmas Dog Tumbler', '2190', 'Material: Glass'],
     ['Tote Bag', '1200', null],
-    ['Gift Hamper', '4990', null],
     ['Mystery Book Pack', '1850', null],
-    ['Christmas Hamper', '4990', null],
   ]
   expectedProducts.forEach(([name, amount, description], index) => {
     const lineItemIndex = index + 1
@@ -88,6 +84,35 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
       assert.equal(params.get(`line_items[${lineItemIndex}][price_data][product_data][description]`), null)
     }
   })
+
+})
+
+test('checkout rejects sold-out hampers before contacting Stripe', async () => {
+  let stripeCalled = false
+  globalThis.fetch = async () => {
+    stripeCalled = true
+    return Response.json({})
+  }
+
+  for (const productId of [8, 11]) {
+    const request = new Request('https://checkout-api.example/api/create-checkout-session', {
+      method: 'POST',
+      headers: {
+        Origin: env.ALLOWED_ORIGIN,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        items: [{ productId, quantity: 1, options: [] }],
+      }),
+    })
+    const response = await checkoutWorker.fetch(request, env)
+    const result = await response.json()
+
+    assert.equal(response.status, 400)
+    assert.equal(result.error, 'This item is sold out.')
+  }
+
+  assert.equal(stripeCalled, false)
 })
 
 test('CHRISTMAS promo code applies a 10% discount to server-side prices', async () => {
