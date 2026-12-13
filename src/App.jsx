@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { addCartItem as addItemToCart } from './cart.mjs'
-import Snowfall from './Snowfall'
+import FallingStars from './FallingStars'
 
 const mugPhoto = 'https://i.etsystatic.com/9936032/r/il/a4f002/1663338967/il_570xN.1663338967_fhmr.jpg'
 const coffeeMugPhoto = 'https://live.staticflickr.com/65535/33766651878_638c5c9699_b.jpg'
@@ -237,7 +237,6 @@ const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, ''
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
 const promoCodeDiscountPercents = new Map([
   ['CHRISTMAS', 10],
-  ['RVERNWAL', 99],
 ])
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
 const getPromoDiscountedPriceValue = (price, promoCode) => {
@@ -605,7 +604,7 @@ function App({ initialTab = 'Catalogue' }) {
 
   return (
     <>
-      <Snowfall />
+      <FallingStars />
       <div className="page-shell">
       <header className="topbar">
         <div className="brand-wrap">
@@ -1506,7 +1505,6 @@ function App({ initialTab = 'Catalogue' }) {
                     {appliedPromoCode && (
                       <p className="promo-code-success" role="status">
                         {appliedPromoCode} applied: {promoCodeDiscountPercents.get(appliedPromoCode)}% off.
-                        {appliedPromoCode === 'RVERNWAL' && ' Free shipping is available.'}
                       </p>
                     )}
                     {promoCodeError && <p className="checkout-error" role="alert">{promoCodeError}</p>}

@@ -1,4 +1,4 @@
-const snowflakes = [
+const stars = [
   [3, -2, 14, 5, 18, 0.45],
   [8, -11, 18, 8, 35, 0.65],
   [13, -7, 12, 4, 25, 0.35],
@@ -31,22 +31,24 @@ const snowflakes = [
   [95, -26, 17, 6, 46, 0.55],
 ]
 
-export default function Snowfall() {
+export default function FallingStars() {
   return (
-    <div className="snowfall" aria-hidden="true">
-      {snowflakes.map(([left, delay, duration, size, drift, opacity], index) => (
+    <div className="falling-stars" aria-hidden="true">
+      {stars.map(([left, delay, duration, size, drift, opacity], index) => (
         <span
           key={index}
-          className="snowflake"
+          className="falling-star"
           style={{
-            '--snow-left': `${left}%`,
-            '--snow-delay': `${delay}s`,
-            '--snow-duration': `${duration}s`,
-            '--snow-size': `${size}px`,
-            '--snow-drift': `${drift}px`,
-            '--snow-opacity': opacity,
+            '--star-left': `${left}%`,
+            '--star-delay': `${delay}s`,
+            '--star-duration': `${duration}s`,
+            '--star-size': `${size}px`,
+            '--star-drift': `${drift}px`,
+            '--star-opacity': Math.min(1, opacity + 0.35),
           }}
-        />
+        >
+          ★
+        </span>
       ))}
       <span className="christmas-tree">🎄</span>
     </div>

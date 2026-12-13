@@ -45,7 +45,7 @@ button {
   min-height: 100vh;
 }
 
-.snowfall {
+.falling-stars {
   position: fixed;
   inset: 0;
   z-index: 40;
@@ -53,16 +53,15 @@ button {
   pointer-events: none;
 }
 
-.snowflake {
+.falling-star {
   position: absolute;
   top: -10vh;
-  left: var(--snow-left);
-  width: var(--snow-size);
-  height: var(--snow-size);
-  border-radius: 50%;
-  background: rgba(210, 230, 242, var(--snow-opacity));
-  box-shadow: 0 0 8px rgba(111, 147, 168, 0.45);
-  animation: snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+  left: var(--star-left);
+  color: rgba(255, 221, 120, var(--star-opacity));
+  font-size: calc(var(--star-size) * 1.8);
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(255, 199, 66, 0.8);
+  animation: star-fall var(--star-duration) linear var(--star-delay) infinite;
   will-change: transform;
 }
 
@@ -87,18 +86,18 @@ button {
   }
 }
 
-@keyframes snow-fall {
+@keyframes star-fall {
   0% {
     transform: translate3d(0, -10vh, 0) rotate(0deg);
   }
 
   100% {
-    transform: translate3d(var(--snow-drift), 120vh, 0) rotate(360deg);
+    transform: translate3d(var(--star-drift), 120vh, 0) rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snowfall {
+  .falling-stars {
     display: none;
   }
 }

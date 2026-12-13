@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import Snowfall from './Snowfall'
+import FallingStars from './FallingStars'
 import './studio.css'
 
 const stickerGroups = [
@@ -516,7 +516,7 @@ function Studio() {
 
   return (
     <>
-      <Snowfall />
+      <FallingStars />
       <main className="studio-page">
       <header className="studio-topbar">
         <a className="studio-brand" href="/" aria-label="Catty Creations home">

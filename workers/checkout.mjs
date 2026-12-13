@@ -16,7 +16,6 @@ const products = new Map([
 
 const promoCodeDiscountPercents = new Map([
   ['CHRISTMAS', 10],
-  ['RVERNWAL', 99],
 ])
 
 const euCountries = [
@@ -175,14 +174,7 @@ async function createCheckoutSession(request, env, origin) {
     params.set(`shipping_address_collection[allowed_countries][${index + 1}]`, country)
   })
   params.set('phone_number_collection[enabled]', 'true')
-  if (promoCode?.code === 'RVERNWAL') {
-    params.set('shipping_options[0][shipping_rate_data][type]', 'fixed_amount')
-    params.set('shipping_options[0][shipping_rate_data][display_name]', 'Free shipping')
-    params.set('shipping_options[0][shipping_rate_data][fixed_amount][amount]', '0')
-    params.set('shipping_options[0][shipping_rate_data][fixed_amount][currency]', 'eur')
-  } else {
-    params.set('shipping_options[0][shipping_rate]', env.STRIPE_SHIPPING_RATE_ID)
-  }
+  params.set('shipping_options[0][shipping_rate]', env.STRIPE_SHIPPING_RATE_ID)
   if (promoCode) {
     params.set('metadata[promo_code]', promoCode.code)
     params.set('metadata[promo_discount_percent]', String(promoCode.discountPercent))
@@ -197,9 +189,7 @@ async function createCheckoutSession(request, env, origin) {
     const discountedUnitAmount = promoCode
       ? Math.round(product.amount * (100 - promoCode.discountPercent) / 100)
       : product.amount
-    const unitAmount = promoCode?.code === 'RVERNWAL'
-      ? Math.max(50, discountedUnitAmount)
-      : discountedUnitAmount
+    const unitAmount = discountedUnitAmount
     params.set(`line_items[${index}][price_data][unit_amount]`, String(unitAmount))
     params.set(`line_items[${index}][price_data][product_data][name]`, product.name)
     const description = [product.description, ...options].filter(Boolean).join('\n')
