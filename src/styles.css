@@ -1763,6 +1763,24 @@ button {
     padding: 18px 16px;
   }
 
+  .topbar.compact {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 18px;
+  }
+
+  .topbar.compact .brand-title,
+  .topbar.compact .main-nav,
+  .topbar.compact .language-switch,
+  .topbar.compact .link-button {
+    display: none;
+  }
+
+  .topbar.compact .nav-actions {
+    width: auto;
+  }
+
   .seller-product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

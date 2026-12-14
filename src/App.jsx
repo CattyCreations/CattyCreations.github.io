@@ -482,6 +482,7 @@ function App({ initialTab = 'Catalogue' }) {
   const [selectedProductQuantity, setSelectedProductQuantity] = useState(1)
   const [selectedProductImageIndex, setSelectedProductImageIndex] = useState(0)
   const [showBestsellers, setShowBestsellers] = useState(false)
+  const [isTopbarCompact, setIsTopbarCompact] = useState(false)
 
   const t = (key) => pageCopy[language][key]
   const translateProductName = (product) => productLabels[product.id]?.[language] ?? product.name
@@ -503,6 +504,21 @@ function App({ initialTab = 'Catalogue' }) {
     document.documentElement.lang = language
     window.localStorage.setItem('catty-language', language)
   }, [language])
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia('(max-width: 640px)')
+    const updateTopbar = () => {
+      setIsTopbarCompact(mobileQuery.matches && window.scrollY > 24)
+    }
+
+    updateTopbar()
+    window.addEventListener('scroll', updateTopbar, { passive: true })
+    mobileQuery.addEventListener('change', updateTopbar)
+    return () => {
+      window.removeEventListener('scroll', updateTopbar)
+      mobileQuery.removeEventListener('change', updateTopbar)
+    }
+  }, [])
 
   useLayoutEffect(() => {
     if (languageScrollPosition.current === null) return undefined
@@ -816,7 +832,7 @@ function App({ initialTab = 'Catalogue' }) {
     <>
       <FallingStars />
       <div className="page-shell">
-      <header className="topbar">
+      <header className={isTopbarCompact ? 'topbar compact' : 'topbar'}>
         <div className="brand-wrap">
           <button
             className="brand-logo-button"
