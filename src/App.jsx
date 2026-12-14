@@ -889,8 +889,9 @@ function App({ initialTab = 'Catalogue' }) {
             {t('search')}
           </button>
           <button
-            className="primary-button"
+            className="primary-button cart-button"
             type="button"
+            aria-label={`${t('cart')} (${cartCount})`}
             aria-expanded={isCartOpen}
             aria-controls="cart-dialog"
             onClick={() => {
@@ -898,7 +899,11 @@ function App({ initialTab = 'Catalogue' }) {
               setIsCartOpen(true)
             }}
           >
-            {t('cart')} ({cartCount})
+            <svg className="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20 8H6.2M9 20h.01M18 20h.01" />
+            </svg>
+            <span className="cart-label">{t('cart')} </span>
+            <span className="cart-count">({cartCount})</span>
           </button>
         </div>
       </header>

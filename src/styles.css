@@ -279,6 +279,23 @@ button {
   box-shadow: 0 12px 28px rgba(141, 94, 77, 0.2);
 }
 
+.cart-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cart-icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .large {
   padding: 15px 24px;
 }
@@ -1764,10 +1781,13 @@ button {
   }
 
   .topbar.compact {
+    width: fit-content;
+    margin-left: auto;
     flex-wrap: nowrap;
-    justify-content: space-between;
-    padding: 10px 12px;
-    border-radius: 18px;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 7px 8px;
+    border-radius: 16px;
   }
 
   .topbar.compact .brand-title,
@@ -1779,6 +1799,27 @@ button {
 
   .topbar.compact .nav-actions {
     width: auto;
+  }
+
+  .topbar.compact .brand-logo-wrap {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .topbar.compact .cart-button {
+    min-width: 42px;
+    min-height: 42px;
+    justify-content: center;
+    padding: 7px 9px;
+  }
+
+  .topbar.compact .cart-label {
+    display: none;
+  }
+
+  .topbar.compact .cart-icon {
+    display: block;
   }
 
   .seller-product-grid {
