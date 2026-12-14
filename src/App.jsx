@@ -249,14 +249,6 @@ const reasons = [
   'Curated book selections',
 ]
 
-const sellerBenefits = [
-  'EU market-entry support for small businesses based outside the EU',
-  'Manufacturing, packing, and delivery coordinated for your products',
-  'Legal representation for EU packaging EPR requirements',
-  'Keep full control of your brand, designs, and product choices',
-  'Pre-shipment checks for print quality and order accuracy',
-]
-
 const tabs = ['Catalogue', 'Fulfillment Services']
 const productFilters = ['All', 'Cups', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
 const tabLabels = {
@@ -268,6 +260,184 @@ const tabLabels = {
     Catalogue: 'Katalog',
     'Fulfillment Services': 'Fulfillment-Dienstleistungen',
   },
+}
+const pageCopy = {
+  en: {
+    search: 'Search',
+    cart: 'Cart',
+    heroCatalogue: 'Personalised cups, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.',
+    heroFulfillment: 'We handle manufacturing, packing, delivery, and EU packaging EPR representation—while you keep full control of your brand and products.',
+    heroCatalogueCta: 'Shop the collection',
+    heroFulfillmentCta: 'See service details',
+    sellerTitle: 'Bring your non-EU business to EU customers',
+    sellerText: 'We help businesses based outside the EU sell to customers across the EU. We coordinate manufacturing, packing, and delivery, and act as your legal representative for EU packaging EPR requirements. You keep control of your brand and the products sold to your customers.',
+    sellerSupport: 'Fulfillment, clearly',
+    sellerWho: 'Who it’s for',
+    sellerWhoText: 'Businesses based outside the EU that want to reach EU customers while selling under their own brand.',
+    sellerIncluded: 'What’s included',
+    sellerMinimum: 'Minimums & turnaround',
+    sellerNoMinimum: 'No minimum order.',
+    sellerTurnaround: 'Typical turnaround is 3–4 days. We’ll confirm the schedule and delivery timing for your project.',
+    sellerAskProject: 'Ask about your project',
+    sellerInquiryNote: 'Tell us about your products, brand, target EU countries, and ideal launch date.',
+    sellerProducts: 'Products We Cover',
+    sellerExclusions: 'Products Not Included in Fulfillment Services',
+    cosmetic: 'Cosmetic items',
+    consumables: 'Consumable goods',
+    christmasEyebrow: 'Limited holiday edition',
+    christmasTitle: 'Christmas Hamper',
+    christmasIntro: 'The most special hamper of the year! A festive Christmas edition, perfect for giving to someone you love or enjoying yourself.',
+    taxes: 'Taxes included. Shipping calculated at checkout.',
+    whatsIncluded: "What's included",
+    soldOut: 'Sold out',
+    share: 'Share',
+    byCategory: 'By Category',
+    bestsellers: 'Bestsellers',
+    featureEyebrow: 'Why customers choose us',
+    featureTitle: 'Beautiful design meets thoughtful fulfilment',
+    contactUs: 'Contact Us',
+    privacyPolicy: 'Privacy Policy',
+    refundPolicy: 'Refund Policy',
+    imprint: 'Imprint',
+    addToCart: 'Add to cart',
+    productTagChristmas: 'Christmas Edition',
+    productTagWinter: 'Winter Edition',
+    productTagLimited: 'Limited Edition',
+    productTagBestSeller: 'Best seller',
+  },
+  de: {
+    search: 'Suchen',
+    cart: 'Warenkorb',
+    heroCatalogue: 'Personalisierte Tassen, individuelle Stofftaschen, sorgfältig zusammengestellte Geschenksets und literarische Schätze – hochwertig, persönlich und perfekt zum Verschenken.',
+    heroFulfillment: 'Wir übernehmen Herstellung, Verpackung, Lieferung und EU-Verpackungs-EPR-Repräsentation – Sie behalten die volle Kontrolle über Ihre Marke und Produkte.',
+    heroCatalogueCta: 'Kollektion entdecken',
+    heroFulfillmentCta: 'Dienstleistungen ansehen',
+    sellerTitle: 'Bringen Sie Ihr Unternehmen außerhalb der EU zu EU-Kundinnen und Kunden',
+    sellerText: 'Wir helfen Unternehmen außerhalb der EU dabei, Kunden in der EU zu erreichen. Wir koordinieren Herstellung, Verpackung und Lieferung und vertreten Ihr Unternehmen bei den Anforderungen der EU-Verpackungs-EPR. Sie behalten die Kontrolle über Ihre Marke und die Produkte, die Sie Ihren Kunden anbieten.',
+    sellerSupport: 'Fulfillment – klar erklärt',
+    sellerWho: 'Für wen',
+    sellerWhoText: 'Unternehmen außerhalb der EU, die EU-Kundinnen und Kunden erreichen möchten und unter ihrer eigenen Marke verkaufen.',
+    sellerIncluded: 'Was enthalten ist',
+    sellerMinimum: 'Mindestmengen & Durchlaufzeit',
+    sellerNoMinimum: 'Keine Mindestbestellmenge.',
+    sellerTurnaround: 'Die typische Durchlaufzeit beträgt 3–4 Tage. Wir bestätigen den Zeitplan und die Lieferzeit für Ihr Projekt.',
+    sellerAskProject: 'Fragen Sie nach Ihrem Projekt',
+    sellerInquiryNote: 'Erzählen Sie uns von Ihren Produkten, Ihrer Marke, den gewünschten EU-Ländern und Ihrem Wunschtermin für den Marktstart.',
+    sellerProducts: 'Produkte, die wir abdecken',
+    sellerExclusions: 'Produkte, die nicht im Fulfillment-Service enthalten sind',
+    cosmetic: 'Kosmetikartikel',
+    consumables: 'Verbrauchsgüter',
+    christmasEyebrow: 'Limitierte Weihnachtsedition',
+    christmasTitle: 'Weihnachtsgeschenkset',
+    christmasIntro: 'Das besondere Geschenkset des Jahres! Eine festliche Weihnachtsedition – perfekt für einen lieben Menschen oder für sich selbst.',
+    taxes: 'Inklusive Steuern. Versandkosten werden an der Kasse berechnet.',
+    whatsIncluded: 'Was enthalten ist',
+    soldOut: 'Ausverkauft',
+    share: 'Teilen',
+    byCategory: 'Nach Kategorie',
+    bestsellers: 'Bestseller',
+    featureEyebrow: 'Warum Kundinnen und Kunden uns wählen',
+    featureTitle: 'Wundervolles Design trifft durchdachte Umsetzung',
+    contactUs: 'Kontakt',
+    privacyPolicy: 'Datenschutzerklärung',
+    refundPolicy: 'Rückgabe & Erstattung',
+    imprint: 'Impressum',
+    addToCart: 'In den Warenkorb',
+    productTagChristmas: 'Weihnachtsedition',
+    productTagWinter: 'Winteredition',
+    productTagLimited: 'Limitierte Edition',
+    productTagBestSeller: 'Bestseller',
+  },
+}
+
+const categoryLabels = {
+  en: {
+    Cups: 'Cups',
+    Tumblers: 'Tumblers',
+    'Tote Bags': 'Tote Bags',
+    'Gift Hampers': 'Gift Hampers',
+    'Mystery Books': 'Mystery Books',
+  },
+  de: {
+    Cups: 'Tassen',
+    Tumblers: 'Trinkbecher',
+    'Tote Bags': 'Stofftaschen',
+    'Gift Hampers': 'Geschenksets',
+    'Mystery Books': 'Überraschungsbücher',
+  },
+}
+
+const categoryCounts = {
+  en: {
+    Cups: '3 designs',
+    Tumblers: '6 designs',
+    'Tote Bags': '5 designs',
+    'Gift Hampers': '2 bundles',
+    'Mystery Books': '1 title',
+  },
+  de: {
+    Cups: '3 Designs',
+    Tumblers: '6 Designs',
+    'Tote Bags': '5 Designs',
+    'Gift Hampers': '2 Sets',
+    'Mystery Books': '1 Titel',
+  },
+}
+
+const filterLabels = {
+  en: {
+    All: 'All',
+    Cups: 'Cups',
+    Tumblers: 'Tumblers',
+    'Tote Bags': 'Tote Bags',
+    'Gift Hampers': 'Gift Hampers',
+    'Mystery Books': 'Mystery Books',
+  },
+  de: {
+    All: 'Alle',
+    Cups: 'Tassen',
+    Tumblers: 'Trinkbecher',
+    'Tote Bags': 'Stofftaschen',
+    'Gift Hampers': 'Geschenksets',
+    'Mystery Books': 'Überraschungsbücher',
+  },
+}
+
+const productLabels = {
+  8: { en: 'Gift Hamper', de: 'Geschenkset' },
+  18: { en: 'Santa Dog Cup', de: 'Weihnachts-Hund-Tasse' },
+  19: { en: 'Cute Cat Cup', de: 'Niedliche Katzen-Tasse' },
+  20: { en: 'Hello Winter Cup', de: 'Hallo-Winter-Tasse' },
+  17: { en: 'Cute Christmas Dog Tumbler', de: 'Niedlicher Weihnachts-Hund-Trinkbecher' },
+  12: { en: 'Christmas Santa Tumbler', de: 'Weihnachtsmann-Trinkbecher' },
+  13: { en: 'Cute Christmas Cat Tumbler', de: 'Niedlicher Weihnachtskatzen-Trinkbecher' },
+  14: { en: 'Hello Winter Tumbler', de: 'Hallo-Winter-Trinkbecher' },
+  15: { en: 'Christmas Cookie Tumbler', de: 'Weihnachtsplätzchen-Trinkbecher' },
+  16: { en: 'Christmas Charm Tumbler', de: 'Weihnachtszauber-Trinkbecher' },
+  5: { en: 'Wonderful Tote Bag', de: 'Wunderschöne Stofftasche' },
+  21: { en: 'Santa Dog Tote Bag', de: 'Weihnachts-Hund-Stofftasche' },
+  22: { en: 'Holly Cat Tote Bag', de: 'Stechpalmen-Katzen-Stofftasche' },
+  23: { en: 'Hello Winter Tote Bag', de: 'Hallo-Winter-Stofftasche' },
+  24: { en: 'Merry Christmas Tote Bag', de: 'Frohe-Weihnachten-Stofftasche' },
+  11: { en: 'Christmas Hamper', de: 'Weihnachtsgeschenkset' },
+  10: { en: 'Mystery Book Pack', de: 'Überraschungsbuch-Paket' },
+}
+
+const sellerBenefitCopy = {
+  en: [
+    'EU market-entry support for small businesses based outside the EU',
+    'Manufacturing, packing, and delivery coordinated for your products',
+    'Legal representation for EU packaging EPR requirements',
+    'Keep full control of your brand, designs, and product choices',
+    'Pre-shipment checks for print quality and order accuracy',
+  ],
+  de: [
+    'Unterstützung beim Markteintritt in die EU für kleine Unternehmen außerhalb der EU',
+    'Koordinierung von Herstellung, Verpackung und Lieferung Ihrer Produkte',
+    'Rechtliche Vertretung für Anforderungen der EU-Verpackungs-EPR',
+    'Volle Kontrolle über Marke, Designs und Produktauswahl',
+    'Kontrollen vor dem Versand für Druckqualität und Bestellgenauigkeit',
+  ],
 }
 const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
@@ -312,6 +482,10 @@ function App({ initialTab = 'Catalogue' }) {
   const [selectedProductQuantity, setSelectedProductQuantity] = useState(1)
   const [selectedProductImageIndex, setSelectedProductImageIndex] = useState(0)
   const [showBestsellers, setShowBestsellers] = useState(false)
+
+  const t = (key) => pageCopy[language][key]
+  const translateProductName = (product) => productLabels[product.id]?.[language] ?? product.name
+  const translateCategory = (category) => categoryLabels[language][category] ?? category
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
   const cartTotal = cartItems.reduce((total, item) => (
@@ -696,7 +870,7 @@ function App({ initialTab = 'Catalogue' }) {
             </select>
           </label>
           <button className="link-button" type="button">
-            {language === 'de' ? 'Suchen' : 'Search'}
+            {t('search')}
           </button>
           <button
             className="primary-button"
@@ -708,7 +882,7 @@ function App({ initialTab = 'Catalogue' }) {
               setIsCartOpen(true)
             }}
           >
-            {language === 'de' ? 'Warenkorb' : 'Cart'} ({cartCount})
+            {t('cart')} ({cartCount})
           </button>
         </div>
       </header>
@@ -719,12 +893,8 @@ function App({ initialTab = 'Catalogue' }) {
             <h2>{markets[language][activeTab]}</h2>
             <p className="subtext">
               {activeTab === 'Fulfillment Services'
-                ? language === 'de'
-                  ? 'Wir übernehmen Herstellung, Verpackung, Lieferung und EU-Verpackungs-EPR-Repräsentation – Sie behalten die volle Kontrolle über Ihre Marke und Produkte.'
-                  : 'We handle manufacturing, packing, delivery, and EU packaging EPR representation—while you keep full control of your brand and products.'
-                : language === 'de'
-                  ? 'Personalisierte Tassen, individuelle Stofftaschen, sorgfältig zusammengestellte Geschenksets und literarische Schätze – hochwertig, persönlich und perfekt zum Verschenken.'
-                  : 'Personalised cups, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.'}
+                ? t('heroFulfillment')
+                : t('heroCatalogue')}
             </p>
             <div className="cta-row">
               <button
@@ -733,8 +903,8 @@ function App({ initialTab = 'Catalogue' }) {
                 onClick={activeTab === 'Fulfillment Services' ? scrollToFulfillmentDetails : scrollToCatalog}
               >
                 {activeTab === 'Fulfillment Services'
-                  ? language === 'de' ? 'Dienstleistungen ansehen' : 'See service details'
-                  : language === 'de' ? 'Kollektion entdecken' : 'Shop the collection'}
+                  ? t('heroFulfillmentCta')
+                  : t('heroCatalogueCta')}
               </button>
             </div>
 
@@ -775,12 +945,10 @@ function App({ initialTab = 'Catalogue' }) {
         {activeTab === 'Fulfillment Services' && (
           <section className="seller-panel" id="seller-panel">
             <div className="seller-copy">
-              <h3>Bring your non-EU business to EU customers</h3>
-              <p>
-                We help businesses based outside the EU sell to customers across the EU. We coordinate manufacturing, packing, and delivery, and act as your legal representative for EU packaging EPR requirements. You keep control of your brand and the products sold to your customers.
-              </p>
+              <h3>{t('sellerTitle')}</h3>
+              <p>{t('sellerText')}</p>
               <ul className="seller-benefits">
-                {sellerBenefits.map((benefit) => (
+                {sellerBenefitCopy[language].map((benefit) => (
                   <li key={benefit}>{benefit}</li>
                 ))}
               </ul>
@@ -790,33 +958,33 @@ function App({ initialTab = 'Catalogue' }) {
 
         {activeTab === 'Fulfillment Services' && (
           <section className="seller-support" id="fulfillment-details">
-            <h3>Fulfillment, clearly</h3>
+            <h3>{t('sellerSupport')}</h3>
             <div className="seller-cards">
               <article className="seller-card">
-                <h4>Who it’s for</h4>
-                <p>Businesses based outside the EU that want to reach EU customers while selling under their own brand.</p>
+                <h4>{t('sellerWho')}</h4>
+                <p>{t('sellerWhoText')}</p>
               </article>
               <article className="seller-card">
-                <h4>What’s included</h4>
+                <h4>{t('sellerIncluded')}</h4>
                 <ul className="seller-service-list">
-                  <li>Manufacturing to your product requirements</li>
-                  <li>Packing and delivery to your EU customers</li>
-                  <li>Legal representation for EU packaging EPR requirements</li>
-                  <li>Your brand and product choices stay under your control</li>
-                  <li>Pre-shipment quality checks</li>
+                  <li>{language === 'de' ? 'Herstellung nach Ihren Produktanforderungen' : 'Manufacturing to your product requirements'}</li>
+                  <li>{language === 'de' ? 'Verpackung und Lieferung an Ihre EU-Kundinnen und Kunden' : 'Packing and delivery to your EU customers'}</li>
+                  <li>{language === 'de' ? 'Rechtliche Vertretung für Anforderungen der EU-Verpackungs-EPR' : 'Legal representation for EU packaging EPR requirements'}</li>
+                  <li>{language === 'de' ? 'Ihre Marke und Produktauswahl bleiben unter Ihrer Kontrolle' : 'Your brand and product choices stay under your control'}</li>
+                  <li>{language === 'de' ? 'Qualitätskontrollen vor dem Versand' : 'Pre-shipment quality checks'}</li>
                 </ul>
               </article>
               <article className="seller-card">
-                <h4>Minimums &amp; turnaround</h4>
-                <p><strong>No minimum order.</strong></p>
-                <p>Typical turnaround is <strong>3–4 days</strong>. We’ll confirm the schedule and delivery timing for your project.</p>
+                <h4>{t('sellerMinimum')}</h4>
+                <p><strong>{t('sellerNoMinimum')}</strong></p>
+                <p>{t('sellerTurnaround')}</p>
                 <a
                   className="seller-inquiry-link"
                   href="mailto:contact@cattycreations.eu?subject=Fulfillment%20Services%20Inquiry"
                 >
-                  Ask about your project <span aria-hidden="true">↗</span>
+                  {t('sellerAskProject')} <span aria-hidden="true">↗</span>
                 </a>
-                <p className="seller-inquiry-note">Tell us about your products, brand, target EU countries, and ideal launch date.</p>
+                <p className="seller-inquiry-note">{t('sellerInquiryNote')}</p>
               </article>
             </div>
           </section>
@@ -824,12 +992,12 @@ function App({ initialTab = 'Catalogue' }) {
 
         {activeTab === 'Fulfillment Services' && (
           <section className="seller-products">
-            <h3>Products We Cover</h3>
+            <h3>{t('sellerProducts')}</h3>
             <div className="seller-product-grid">
               {categories.map((item) => (
                 <div key={item.name} className="seller-product-item">
                   <img src={item.image} alt="" />
-                  <span>{item.name}</span>
+                  <span>{translateCategory(item.name)}</span>
                 </div>
               ))}
             </div>
@@ -838,15 +1006,15 @@ function App({ initialTab = 'Catalogue' }) {
 
         {activeTab === 'Fulfillment Services' && (
           <section className="seller-exclusions">
-            <h3>Products Not Included in Fulfillment Services</h3>
+            <h3>{t('sellerExclusions')}</h3>
             <div className="seller-product-grid">
               <div className="seller-product-item">
                 <span className="seller-product-icon" aria-hidden="true">💄</span>
-                <span>Cosmetic items</span>
+                <span>{t('cosmetic')}</span>
               </div>
               <div className="seller-product-item">
                 <span className="seller-product-icon" aria-hidden="true">🥫</span>
-                <span>Consumable goods</span>
+                <span>{t('consumables')}</span>
               </div>
             </div>
           </section>
@@ -857,30 +1025,28 @@ function App({ initialTab = 'Catalogue' }) {
             <div className="hamper-gallery">
               <div className="hamper-main-image">
                 <img src={newChristmasHamperPhoto} alt="Christmas hamper" />
-                <span className="hamper-badge">Christmas Hamper</span>
+                <span className="hamper-badge">{t('christmasTitle')}</span>
               </div>
             </div>
 
             <div className="hamper-details">
-              <p className="eyebrow accent">🎄 Limited holiday edition</p>
-              <h3>Christmas Hamper</h3>
-              <p className="hamper-intro">
-                The most special hamper of the year! A festive Christmas edition, perfect for giving to someone you love or enjoying yourself.
-              </p>
+              <p className="eyebrow accent">🎄 {t('christmasEyebrow')}</p>
+              <h3>{t('christmasTitle')}</h3>
+              <p className="hamper-intro">{t('christmasIntro')}</p>
 
               <div className="hamper-price">
                 <strong>{formatEuro(getPriceValue(christmasHamperProduct.price))}</strong>
-                <small>Taxes included. Shipping calculated at checkout.</small>
+                <small>{t('taxes')}</small>
               </div>
 
               <div className="hamper-includes">
-                <h4>What's included</h4>
+                <h4>{t('whatsIncluded')}</h4>
                 <ul>
-                  <li>Secret Book with reading accessories</li>
-                  <li>Glass tumbler with glass straw</li>
-                  <li>Straw cleaner and coaster</li>
-                  <li>Tote bag</li>
-                  <li>Candle</li>
+                  <li>{language === 'de' ? 'Überraschungsbuch mit Lesezubehör' : 'Secret Book with reading accessories'}</li>
+                  <li>{language === 'de' ? 'Glastrinkbecher mit Glasstrohhalm' : 'Glass tumbler with glass straw'}</li>
+                  <li>{language === 'de' ? 'Strohhalmreiniger und Untersetzer' : 'Straw cleaner and coaster'}</li>
+                  <li>{language === 'de' ? 'Stofftasche' : 'Tote bag'}</li>
+                  <li>{language === 'de' ? 'Kerze' : 'Candle'}</li>
                 </ul>
               </div>
 
@@ -890,18 +1056,18 @@ function App({ initialTab = 'Catalogue' }) {
                 disabled
                 onClick={() => openProductDetails(christmasHamperProduct)}
               >
-                Sold out
+                {t('soldOut')}
               </button>
 
               <button className="hamper-share" type="button" onClick={shareChristmasHamper}>
-                <span>↗</span> Share
+                <span>↗</span> {t('share')}
               </button>
             </div>
           </section>
 
           <div className="section-header" id="catalog-products">
             <div>
-              <h3>{showBestsellers ? 'Bestsellers' : selectedCategory === 'All' ? 'By Category' : selectedCategory}</h3>
+              <h3>{showBestsellers ? t('bestsellers') : selectedCategory === 'All' ? t('byCategory') : translateCategory(selectedCategory)}</h3>
             </div>
             <button
               className="secondary-button"
@@ -913,7 +1079,7 @@ function App({ initialTab = 'Catalogue' }) {
                 scrollToCatalog()
               }}
             >
-              Bestsellers
+              {t('bestsellers')}
             </button>
           </div>
 
@@ -928,7 +1094,7 @@ function App({ initialTab = 'Catalogue' }) {
                   setSelectedCategory(filter)
                 }}
               >
-                {filter}
+                {filterLabels[language][filter]}
               </button>
             ))}
           </div>
@@ -943,8 +1109,8 @@ function App({ initialTab = 'Catalogue' }) {
               >
                 <img src={item.image} alt={item.name} />
                 <div className="category-copy">
-                  <h3>{item.name}</h3>
-                  <p>{item.count}</p>
+                  <h3>{translateCategory(item.name)}</h3>
+                  <p>{categoryCounts[language][item.name]}</p>
                 </div>
               </button>
             ))}
@@ -956,12 +1122,18 @@ function App({ initialTab = 'Catalogue' }) {
                 <button className="product-open" type="button" onClick={() => openProductDetails(product)}>
                   <div className="product-image-wrap">
                     <img src={product.image} alt={product.name} />
-                    {product.tag && <span className="product-tag">{product.tag}</span>}
-                    {product.soldOut && <span className="product-tag sold-out">Sold out</span>}
+                    {product.tag && <span className="product-tag">{product.tag === 'Christmas Edition'
+                      ? t('productTagChristmas')
+                      : product.tag === 'Winter Edition'
+                        ? t('productTagWinter')
+                        : product.tag === 'Limited Edition'
+                          ? t('productTagLimited')
+                          : t('productTagBestSeller')}</span>}
+                    {product.soldOut && <span className="product-tag sold-out">{t('soldOut')}</span>}
                   </div>
                   <div className="product-meta">
                     <div>
-                      <h4>{product.name}</h4>
+                      <h4>{translateProductName(product)}</h4>
                     </div>
                     <span className="product-prices">
                       <strong>{product.price}</strong>
@@ -975,7 +1147,7 @@ function App({ initialTab = 'Catalogue' }) {
                     disabled={product.soldOut}
                     onClick={() => openProductDetails(product)}
                   >
-                    {product.soldOut ? 'Sold out' : 'Add to cart'}
+                    {product.soldOut ? t('soldOut') : t('addToCart')}
                   </button>
                 </div>
               </article>
@@ -985,21 +1157,28 @@ function App({ initialTab = 'Catalogue' }) {
 
         {activeTab === 'Catalogue' && <section className="feature-band">
           <div className="feature-copy">
-            <p className="eyebrow accent">Why customers choose us</p>
-            <h3>Beautiful design meets thoughtful fulfilment</h3>
+            <p className="eyebrow accent">{t('featureEyebrow')}</p>
+            <h3>{t('featureTitle')}</h3>
           </div>
           <div className="feature-list">
-            {reasons.map((reason) => (
+            {reasons.map((reason, index) => (
               <div key={reason} className="feature-item">
                 <span className="checkmark">✓</span>
-                <p>{reason}</p>
+                <p>{language === 'de'
+                  ? [
+                      'Premium-Personalisierung für bedeutungsvolle Geschenke',
+                      'Kleine Produktionschargen mit europäischen Qualitätsstandards',
+                      'Durchdachte Verpackung für Geschenkanlässe das ganze Jahr',
+                      'Sorgfältig ausgewählte Bücher',
+                    ][index]
+                  : reason}</p>
               </div>
             ))}
           </div>
         </section>}
 
         <section className="contact-section" id="contact-us">
-          <h3>Contact Us</h3>
+          <h3>{t('contactUs')}</h3>
           <div className="contact-links">
             <a className="contact-email" href="mailto:contact@cattycreations.eu">
               contact@cattycreations.eu
@@ -1174,11 +1353,11 @@ function App({ initialTab = 'Catalogue' }) {
           <p>© {new Date().getFullYear()} Catty Creations</p>
         </div>
         <div className="footer-links">
-          <button type="button" onClick={() => setActivePolicy('privacy')}>Privacy Policy</button>
-          <button type="button" onClick={() => setActivePolicy('refund')}>Refund Policy</button>
-          <button type="button" onClick={() => setActivePolicy('imprint')}>Imprint</button>
+          <button type="button" onClick={() => setActivePolicy('privacy')}>{t('privacyPolicy')}</button>
+          <button type="button" onClick={() => setActivePolicy('refund')}>{t('refundPolicy')}</button>
+          <button type="button" onClick={() => setActivePolicy('imprint')}>{t('imprint')}</button>
           <a href="mailto:contact@cattycreations.eu" aria-label="Email contact@cattycreations.eu">
-            Contact Us: contact@cattycreations.eu
+            {t('contactUs')}: contact@cattycreations.eu
           </a>
         </div>
       </footer>
