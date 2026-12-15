@@ -350,6 +350,201 @@ const pageCopy = {
   },
 }
 
+const policyCopy = {
+  en: {
+    privacy: {
+      eyebrow: 'Your information',
+      title: 'Privacy Policy',
+      date: 'Last updated: December 8, 2026',
+      sections: [
+        {
+          title: 'Orders and emails',
+          paragraphs: [
+            "Stripe handles checkout. You enter your contact, delivery and payment details on Stripe's hosted checkout. We do not store your card details. Stripe shares the order and delivery information we need to fulfil your purchase, and handles that information under its own privacy policy.",
+            'If you email us, we receive your email address and whatever information you include. We use it to reply and help with your request.',
+          ],
+        },
+        {
+          title: 'The website and its providers',
+          paragraphs: [
+            "GitHub Pages hosts this website. Fonts load from Google Fonts, and some images come from other image hosts. When your browser requests that content, those providers may receive technical information such as your IP address. Their own privacy notices apply to that information.",
+            'We do not use customer accounts, analytics, or advertising tools.',
+          ],
+        },
+        {
+          title: 'Cookies and browser storage',
+          paragraphs: [
+            'We do not set analytics or advertising cookies. When you start checkout, we temporarily save your cart items and selected options in your browser session storage so we can restore your cart when you return from Stripe. Stripe may use cookies or similar technologies on its checkout page. You can manage cookies in your browser settings.',
+          ],
+        },
+        {
+          title: 'How we use and keep information',
+          paragraphs: [
+            'We use order information to fulfil your purchase and meet our legal obligations. We keep email correspondence for as long as we need it to respond and handle any follow-up. Please do not email us payment card details; email is not a secure way to send them.',
+          ],
+        },
+        {
+          title: 'Your choices and rights',
+          paragraphs: [
+            'Depending on the data protection laws that apply to you, you may be able to ask for a copy of your information, have it corrected or deleted, or object to or limit how it is used. Email us to make a request. You can also contact your local data protection authority.',
+          ],
+        },
+        {
+          title: 'Changes',
+          paragraphs: [
+            'If our website or the way we handle information changes, we will update this page.',
+          ],
+        },
+        {
+          title: 'Contact us',
+          paragraphs: ['Questions or a privacy request? Email us at'],
+          email: 'contact@cattycreations.eu',
+        },
+      ],
+    },
+    refund: {
+      eyebrow: 'Returns & refunds',
+      title: 'Refund Policy',
+      date: 'Last updated: December 8, 2026',
+      intro: 'Need to cancel an order, return an item, or report a problem? Email us at',
+      email: 'contact@cattycreations.eu',
+      introEnd: 'and include your order number. Nothing on this page takes away your rights under consumer law.',
+      sections: [
+        {
+          title: 'Cancellations',
+          paragraphs: [
+            'If you want to stop an order, email us as soon as possible. We may not be able to stop it once it is being prepared or has been dispatched. Your legal cancellation rights still apply.',
+          ],
+        },
+        {
+          title: 'Changed your mind?',
+          paragraphs: [
+            'For many online purchases in the EU, you can cancel within 14 days of receiving your goods. Some exceptions apply, including items made to your specifications or clearly personalised. Email us before sending an item back so we can give you return instructions.',
+          ],
+        },
+        {
+          title: 'Something wrong with your order?',
+          paragraphs: [
+            'If an item arrives faulty, damaged, or incorrect, email us your order number and tell us what happened. We will work with you to provide the remedy required by law.',
+          ],
+        },
+        {
+          title: 'Refunds',
+          paragraphs: [
+            'If a refund is due, we will send it to your original payment method. Your bank or payment provider controls how long it takes to appear. Return costs and delivery charges are handled as required by law.',
+          ],
+        },
+      ],
+    },
+    imprint: {
+      eyebrow: 'Business information',
+      title: 'Imprint',
+      businessName: 'Catty Creations',
+      details: [
+        { label: 'Location', value: 'Berlin, Germany' },
+        { label: 'Email', value: 'contact@cattycreations.eu', href: 'mailto:contact@cattycreations.eu' },
+        { label: 'Tax ID', value: 'Application submitted' },
+      ],
+    },
+  },
+  de: {
+    privacy: {
+      eyebrow: 'Ihre Informationen',
+      title: 'Datenschutzerklärung',
+      date: 'Zuletzt aktualisiert: 8. Dezember 2026',
+      sections: [
+        {
+          title: 'Bestellungen und E-Mails',
+          paragraphs: [
+            'Stripe verarbeitet den Checkout. Ihre Kontaktdaten, Lieferdaten und Zahlungsdaten geben Sie im gehosteten Checkout von Stripe ein. Wir speichern Ihre Kartendaten nicht. Stripe gibt uns die Bestell- und Lieferinformationen, die wir zur Ausführung Ihres Kaufs benötigen, und verarbeitet diese Informationen gemäß seiner eigenen Datenschutzerklärung.',
+            'Wenn Sie uns eine E-Mail senden, erhalten wir Ihre E-Mail-Adresse und alle Informationen, die Sie darin angeben. Wir verwenden diese Daten, um zu antworten und Ihre Anfrage zu bearbeiten.',
+          ],
+        },
+        {
+          title: 'Website und Dienstleister',
+          paragraphs: [
+            'GitHub Pages hostet diese Website. Schriftarten werden von Google Fonts geladen und einige Bilder stammen von anderen Bildhosts. Wenn Ihr Browser diese Inhalte anfordert, können diese Anbieter technische Informationen wie Ihre IP-Adresse erhalten. Für diese Informationen gelten deren eigene Datenschutzbestimmungen.',
+            'Wir verwenden keine Kundenkonten, Analysewerkzeuge oder Werbetools.',
+          ],
+        },
+        {
+          title: 'Cookies und Browserspeicher',
+          paragraphs: [
+            'Wir setzen keine Analyse- oder Werbecookies. Wenn Sie den Checkout starten, speichern wir Ihre Warenkorbartikel und ausgewählten Optionen vorübergehend im Session Storage Ihres Browsers, damit wir Ihren Warenkorb wiederherstellen können, wenn Sie von Stripe zurückkehren. Stripe kann Cookies oder ähnliche Technologien auf seiner Checkout-Seite verwenden. Sie können Cookies in Ihren Browsereinstellungen verwalten.',
+          ],
+        },
+        {
+          title: 'Verwendung und Aufbewahrung von Informationen',
+          paragraphs: [
+            'Wir verwenden Bestellinformationen, um Ihren Kauf auszuführen und unsere gesetzlichen Verpflichtungen zu erfüllen. Wir bewahren E-Mail-Korrespondenz so lange auf, wie wir sie zur Beantwortung und Bearbeitung weiterer Anliegen benötigen. Bitte senden Sie uns keine Zahlungsdaten per E-Mail; E-Mail ist keine sichere Methode dafür.',
+          ],
+        },
+        {
+          title: 'Ihre Wahlmöglichkeiten und Rechte',
+          paragraphs: [
+            'Je nach den für Sie geltenden Datenschutzvorschriften können Sie eine Kopie Ihrer Informationen verlangen, deren Berichtigung oder Löschung anfordern oder der Verwendung widersprechen bzw. deren Nutzung einschränken lassen. Schreiben Sie uns dafür eine E-Mail. Sie können sich auch an Ihre örtliche Datenschutzbehörde wenden.',
+          ],
+        },
+        {
+          title: 'Änderungen',
+          paragraphs: [
+            'Wenn sich unsere Website oder die Art und Weise, wie wir Informationen verarbeiten, ändert, aktualisieren wir diese Seite.',
+          ],
+        },
+        {
+          title: 'Kontakt',
+          paragraphs: ['Fragen oder eine Datenschutzanfrage? Schreiben Sie uns an'],
+          email: 'contact@cattycreations.eu',
+        },
+      ],
+    },
+    refund: {
+      eyebrow: 'Rückgabe & Erstattung',
+      title: 'Widerrufs- und Erstattungsrichtlinie',
+      date: 'Zuletzt aktualisiert: 8. Dezember 2026',
+      intro: 'Möchten Sie eine Bestellung stornieren, einen Artikel zurückgeben oder ein Problem melden? Schreiben Sie uns an',
+      email: 'contact@cattycreations.eu',
+      introEnd: 'und geben Sie Ihre Bestellnummer an. Diese Seite schränkt Ihre Rechte nach dem Verbraucherrecht nicht ein.',
+      sections: [
+        {
+          title: 'Stornierungen',
+          paragraphs: [
+            'Wenn Sie eine Bestellung stoppen möchten, schreiben Sie uns so früh wie möglich. Sobald die Bestellung vorbereitet oder versandt wurde, ist ein Stopp möglicherweise nicht mehr möglich. Ihre gesetzlichen Widerrufsrechte bleiben unberührt.',
+          ],
+        },
+        {
+          title: 'Sie haben Ihre Meinung geändert?',
+          paragraphs: [
+            'Bei vielen Onlinekäufen in der EU können Sie innerhalb von 14 Tagen nach Erhalt der Ware widerrufen. Einige Ausnahmen gelten, insbesondere für Artikel nach Ihren Vorgaben oder deutlich personalisierte Produkte. Schreiben Sie uns vor einer Rücksendung, damit wir Ihnen die Rückgabeanweisungen mitteilen können.',
+          ],
+        },
+        {
+          title: 'Etwas stimmt mit Ihrer Bestellung nicht?',
+          paragraphs: [
+            'Wenn ein Artikel fehlerhaft, beschädigt oder falsch ist, schreiben Sie uns mit Ihrer Bestellnummer und schildern Sie den Vorfall. Wir arbeiten mit Ihnen an der gesetzlich vorgeschriebenen Abhilfemaßnahme.',
+          ],
+        },
+        {
+          title: 'Erstattungen',
+          paragraphs: [
+            'Wenn eine Erstattung fällig ist, senden wir sie an Ihre ursprüngliche Zahlungsmethode. Ihre Bank oder Ihr Zahlungsanbieter bestimmt, wie lange es dauert, bis sie sichtbar wird. Rücksendekosten und Lieferkosten werden gemäß den gesetzlichen Vorgaben behandelt.',
+          ],
+        },
+      ],
+    },
+    imprint: {
+      eyebrow: 'Unternehmensinformationen',
+      title: 'Impressum',
+      businessName: 'Catty Creations',
+      details: [
+        { label: 'Ort', value: 'Berlin, Deutschland' },
+        { label: 'E-Mail', value: 'contact@cattycreations.eu', href: 'mailto:contact@cattycreations.eu' },
+        { label: 'Steuer-ID', value: 'Beantragt' },
+      ],
+    },
+  },
+}
+
 const categoryLabels = {
   en: {
     Cups: 'Cups',
@@ -485,6 +680,7 @@ function App({ initialTab = 'Catalogue' }) {
   const [isTopbarCompact, setIsTopbarCompact] = useState(false)
 
   const t = (key) => pageCopy[language][key]
+  const activePolicyCopy = activePolicy ? policyCopy[language][activePolicy] : null
   const translateProductName = (product) => productLabels[product.id]?.[language] ?? product.name
   const translateCategory = (category) => categoryLabels[language][category] ?? category
 
@@ -1243,124 +1439,54 @@ function App({ initialTab = 'Catalogue' }) {
               </button>
               <header className="policy-header">
                 <p className="eyebrow accent">
-                  {activePolicy === 'privacy'
-                    ? 'Your information'
-                    : activePolicy === 'refund'
-                      ? 'Returns & refunds'
-                      : 'Business information'}
+                  {activePolicyCopy.eyebrow}
                 </p>
                 <h2 id={`${activePolicy}-policy-title`}>
-                  {activePolicy === 'privacy'
-                    ? 'Privacy Policy'
-                    : activePolicy === 'refund'
-                      ? 'Refund Policy'
-                      : 'Imprint'}
+                  {activePolicyCopy.title}
                 </h2>
-                {activePolicy !== 'imprint' && <p className="policy-date">Last updated: December 8, 2026</p>}
+                {activePolicy !== 'imprint' && <p className="policy-date">{activePolicyCopy.date}</p>}
               </header>
 
               {activePolicy === 'privacy' ? (
                 <>
-                  <p>
-                    We receive personal information when you place an order or contact us. Here is what happens to it.
-                  </p>
-
-                  <h3>Orders and emails</h3>
-                  <p>
-                    Stripe handles checkout. You enter your contact, delivery and payment details on Stripe's hosted checkout. We do not
-                    store your card details. Stripe shares the order and delivery information we need to fulfil your purchase, and handles
-                    that information under its own privacy policy.
-                  </p>
-                  <p>
-                    If you email us, we receive your email address and whatever information you include. We use it to reply and help with
-                    your request.
-                  </p>
-
-                  <h3>The website and its providers</h3>
-                  <p>
-                    GitHub Pages hosts this website. Fonts load from Google Fonts, and some images come from other image hosts. When your
-                    browser requests that content, those providers may receive technical information such as your IP address. Their own
-                    privacy notices apply to that information.
-                  </p>
-                  <p>
-                    We do not use customer accounts, analytics, or advertising tools.
-                  </p>
-
-                  <h3>Cookies and browser storage</h3>
-                  <p>
-                    We do not set analytics or advertising cookies. When you start checkout, we temporarily save your cart items and
-                    selected options in your browser session storage so we can restore your cart when you return from Stripe. Stripe may
-                    use cookies or similar technologies on its checkout page. You can manage cookies in your browser settings.
-                  </p>
-
-                  <h3>How we use and keep information</h3>
-                  <p>
-                    We use order information to fulfil your purchase and meet our legal obligations. We keep email correspondence for as
-                    long as we need it to respond and handle any follow-up. Please do not email us payment card details; email is not a
-                    secure way to send them.
-                  </p>
-
-                  <h3>Your choices and rights</h3>
-                  <p>
-                    Depending on the data protection laws that apply to you, you may be able to ask for a copy of your information, have it
-                    corrected or deleted, or object to or limit how it is used. Email us to make a request. You can also contact your local
-                    data protection authority.
-                  </p>
-
-                  <h3>Changes</h3>
-                  <p>
-                    If our website or the way we handle information changes, we will update this page.
-                  </p>
-
-                  <h3>Contact us</h3>
-                  <p>
-                    Questions or a privacy request? Email us at{' '}
-                    <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a>.
-                  </p>
+                  {activePolicyCopy.sections.map((section) => (
+                    <div key={section.title}>
+                      <h3>{section.title}</h3>
+                      {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                      {section.email && (
+                        <p>
+                          <a href={`mailto:${section.email}`}>{section.email}</a>.
+                        </p>
+                      )}
+                    </div>
+                  ))}
                 </>
               ) : activePolicy === 'refund' ? (
                 <>
                   <p>
-                    Need to cancel an order, return an item, or report a problem? Email us at{' '}
-                    <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a> and include your order number. Nothing on
-                    this page takes away your rights under consumer law.
+                    {activePolicyCopy.intro}{' '}
+                    <a href={`mailto:${activePolicyCopy.email}`}>{activePolicyCopy.email}</a>{' '}
+                    {activePolicyCopy.introEnd}
                   </p>
 
-                  <h3>Cancellations</h3>
-                  <p>
-                    If you want to stop an order, email us as soon as possible. We may not be able to stop it once it is being prepared or
-                    has been dispatched. Your legal cancellation rights still apply.
-                  </p>
-
-                  <h3>Changed your mind?</h3>
-                  <p>
-                    For many online purchases in the EU, you can cancel within 14 days of receiving your goods. Some exceptions apply,
-                    including items made to your specifications or clearly personalised. Email us before sending an item back so we can
-                    give you return instructions.
-                  </p>
-
-                  <h3>Something wrong with your order?</h3>
-                  <p>
-                    If an item arrives faulty, damaged, or incorrect, email us your order number and tell us what happened. We will work
-                    with you to provide the remedy required by law.
-                  </p>
-
-                  <h3>Refunds</h3>
-                  <p>
-                    If a refund is due, we will send it to your original payment method. Your bank or payment provider controls how long it
-                    takes to appear. Return costs and delivery charges are handled as required by law.
-                  </p>
+                  {activePolicyCopy.sections.map((section) => (
+                    <div key={section.title}>
+                      <h3>{section.title}</h3>
+                      {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                    </div>
+                  ))}
                 </>
               ) : (
                 <>
-                  <h3>Catty Creations</h3>
-                  <p>Location: Berlin, Germany</p>
-                  <p>
-                    Email: <a href="mailto:contact@cattycreations.eu">contact@cattycreations.eu</a>
-                  </p>
-                  <p>
-                    VAT status: Small-business scheme (Kleinunternehmerregelung); no VAT is charged. VAT ID application pending.
-                  </p>
+                  <h3>{activePolicyCopy.businessName}</h3>
+                  {activePolicyCopy.details.map((detail) => (
+                    <p key={detail.label}>
+                      {detail.label}: {' '}
+                      {detail.href
+                        ? <a href={detail.href}>{detail.value}</a>
+                        : detail.value}
+                    </p>
+                  ))}
                 </>
               )}
             </section>
