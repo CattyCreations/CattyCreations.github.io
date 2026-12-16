@@ -11,7 +11,6 @@ const teaHamperPhoto = 'https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRl
 const bookCoffeePhoto = 'https://live.staticflickr.com/8543/29183443693_b793d66aa8_b.jpg'
 const bookTeaPhoto = 'https://live.staticflickr.com/1727/41528789245_0b1030f12a_b.jpg'
 const logoPhoto = '/images/brand/catty-creations-logo.jpeg'
-const christmasHamperPhoto = '/images/products/christmas-hamper.jpeg'
 const newChristmasHamperPhoto = '/images/products/christmas-hamper-new.jpeg'
 const giftHamperPhoto = '/images/products/gift-hamper.jpeg'
 const mysteryBookBundlePhoto = '/images/products/mystery-book-pack.jpeg'
@@ -240,7 +239,7 @@ const products = [
   },
 ]
 
-const christmasHamperProduct = products.find((product) => product.id === 11)
+const christmasFeaturedProduct = products.find((product) => product.id === 16)
 
 const reasons = [
   'Premium personalisation for meaningful gifting',
@@ -284,13 +283,10 @@ const pageCopy = {
     sellerExclusions: 'Products Not Included in Fulfillment Services',
     cosmetic: 'Cosmetic items',
     consumables: 'Consumable goods',
-    christmasEyebrow: 'Limited holiday edition',
-    christmasTitle: 'Christmas Hamper',
-    christmasIntro: 'The most special hamper of the year! A festive Christmas edition, perfect for giving to someone you love or enjoying yourself.',
     taxes: 'Taxes included. Shipping calculated at checkout.',
-    whatsIncluded: "What's included",
     soldOut: 'Sold out',
     share: 'Share',
+    viewProduct: 'View product',
     byCategory: 'By Category',
     bestsellers: 'Bestsellers',
     featureEyebrow: 'Why customers choose us',
@@ -327,13 +323,10 @@ const pageCopy = {
     sellerExclusions: 'Produkte, die nicht im Fulfillment-Service enthalten sind',
     cosmetic: 'Kosmetikartikel',
     consumables: 'Verbrauchsgüter',
-    christmasEyebrow: 'Limitierte Weihnachtsedition',
-    christmasTitle: 'Weihnachtsgeschenkset',
-    christmasIntro: 'Das besondere Geschenkset des Jahres! Eine festliche Weihnachtsedition – perfekt für einen lieben Menschen oder für sich selbst.',
     taxes: 'Inklusive Steuern. Versandkosten werden an der Kasse berechnet.',
-    whatsIncluded: 'Was enthalten ist',
     soldOut: 'Ausverkauft',
     share: 'Teilen',
+    viewProduct: 'Produkt ansehen',
     byCategory: 'Nach Kategorie',
     bestsellers: 'Bestseller',
     featureEyebrow: 'Warum Kundinnen und Kunden uns wählen',
@@ -905,6 +898,7 @@ function App({ initialTab = 'Catalogue' }) {
   }
 
   const openProductDetails = (product) => {
+    window.history.pushState({}, '', `${window.location.pathname}${window.location.search}#product-${product.id}`)
     setPersonalisationName('')
     setPersonalisationPhoto(null)
     setMysteryGenre('')
@@ -915,6 +909,9 @@ function App({ initialTab = 'Catalogue' }) {
   }
 
   const closeProductDetails = () => {
+    if (/^#product-\d+$/.test(window.location.hash)) {
+      window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`)
+    }
     setSelectedProduct(null)
     setPersonalisationName('')
     setPersonalisationPhoto(null)
@@ -924,6 +921,34 @@ function App({ initialTab = 'Catalogue' }) {
     setSelectedProductImageIndex(0)
   }
 
+  useEffect(() => {
+    const syncProductFromLocation = () => {
+      const match = window.location.hash.match(/^#product-(\d+)$/)
+      const product = match ? products.find((item) => item.id === Number(match[1])) : null
+      setSelectedProduct(product ?? null)
+      if (!product) return
+
+      setIsPromoPopupOpen(false)
+      setActiveTab('Catalogue')
+      setSelectedCategory(product.category)
+      setShowBestsellers(false)
+      setPersonalisationName('')
+      setPersonalisationPhoto(null)
+      setMysteryGenre('')
+      setSelectedProductLanguage('')
+      setSelectedProductQuantity(1)
+      setSelectedProductImageIndex(0)
+    }
+
+    syncProductFromLocation()
+    window.addEventListener('hashchange', syncProductFromLocation)
+    window.addEventListener('popstate', syncProductFromLocation)
+    return () => {
+      window.removeEventListener('hashchange', syncProductFromLocation)
+      window.removeEventListener('popstate', syncProductFromLocation)
+    }
+  }, [])
+
   const addToCart = (product, options = [], quantityToAdd = 1) => {
     setCheckoutComplete(false)
     setCheckoutCanceled(false)
@@ -931,17 +956,21 @@ function App({ initialTab = 'Catalogue' }) {
     setCartItems((currentItems) => addItemToCart(currentItems, product, options, quantityToAdd))
   }
 
-  const shareChristmasHamper = async () => {
+  const shareProduct = async (product) => {
+    const shareUrl = new URL('/', window.location.origin)
+    shareUrl.hash = `product-${product.id}`
     const shareData = {
-      title: 'Christmas Hamper',
-      text: `Christmas Hamper - ${formatEuro(getPriceValue(christmasHamperProduct.price))}`,
-      url: window.location.href,
+      title: translateProductName(product),
+      text: `${translateProductName(product)} - ${formatEuro(getPriceValue(product.price))}`,
+      url: shareUrl.href,
     }
 
     if (navigator.share) {
       await navigator.share(shareData)
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(window.location.href)
+    } else if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(shareUrl.href)
+    } else {
+      window.prompt('Copy this product link', shareUrl.href)
     }
   }
 
@@ -1238,45 +1267,33 @@ function App({ initialTab = 'Catalogue' }) {
         )}
 
         {activeTab === 'Catalogue' && <section id="catalog" className="catalog-section">
-          <section className="christmas-hamper" id="christmas-hamper">
-            <div className="hamper-gallery">
-              <div className="hamper-main-image">
-                <img src={newChristmasHamperPhoto} alt="Christmas hamper" />
-                <span className="hamper-badge">{t('christmasTitle')}</span>
+          <section className="featured-product" id="featured-product">
+            <div className="featured-product-gallery">
+              <div className="featured-product-main-image">
+                <img src={christmasFeaturedProduct.image} alt={christmasFeaturedProduct.name} />
+                <span className="featured-product-badge">{translateProductName(christmasFeaturedProduct)}</span>
               </div>
             </div>
 
-            <div className="hamper-details">
-              <p className="eyebrow accent">🎄 {t('christmasEyebrow')}</p>
-              <h3>{t('christmasTitle')}</h3>
-              <p className="hamper-intro">{t('christmasIntro')}</p>
+            <div className="featured-product-details">
+              <p className="eyebrow accent">🎄 {t('productTagChristmas')}</p>
+              <h3>{translateProductName(christmasFeaturedProduct)}</h3>
+              <p className="featured-product-intro">{christmasFeaturedProduct.description}</p>
 
-              <div className="hamper-price">
-                <strong>{formatEuro(getPriceValue(christmasHamperProduct.price))}</strong>
+              <div className="featured-product-price">
+                <strong>{formatEuro(getPriceValue(christmasFeaturedProduct.price))}</strong>
                 <small>{t('taxes')}</small>
               </div>
 
-              <div className="hamper-includes">
-                <h4>{t('whatsIncluded')}</h4>
-                <ul>
-                  <li>{language === 'de' ? 'Überraschungsbuch mit Lesezubehör' : 'Secret Book with reading accessories'}</li>
-                  <li>{language === 'de' ? 'Glastrinkbecher mit Glasstrohhalm' : 'Glass tumbler with glass straw'}</li>
-                  <li>{language === 'de' ? 'Strohhalmreiniger und Untersetzer' : 'Straw cleaner and coaster'}</li>
-                  <li>{language === 'de' ? 'Stofftasche' : 'Tote bag'}</li>
-                  <li>{language === 'de' ? 'Kerze' : 'Candle'}</li>
-                </ul>
-              </div>
-
               <button
-                className="primary-button hamper-add"
+                className="primary-button featured-product-view"
                 type="button"
-                disabled
-                onClick={() => openProductDetails(christmasHamperProduct)}
+                onClick={() => openProductDetails(christmasFeaturedProduct)}
               >
-                {t('soldOut')}
+                {t('viewProduct')}
               </button>
 
-              <button className="hamper-share" type="button" onClick={shareChristmasHamper}>
+              <button className="product-share-button" type="button" onClick={() => shareProduct(christmasFeaturedProduct)}>
                 <span>↗</span> {t('share')}
               </button>
             </div>
@@ -1654,6 +1671,14 @@ function App({ initialTab = 'Catalogue' }) {
                   </button>
                 </div>
               </div>
+
+              <button
+                className="product-share-button"
+                type="button"
+                onClick={() => shareProduct(selectedProduct)}
+              >
+                <span>↗</span> {t('share')}
+              </button>
 
               <div className="product-detail-footer">
                 <div className="product-detail-prices">
