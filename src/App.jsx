@@ -95,7 +95,7 @@ const products = [
   {
     id: 25,
     name: 'Personalised Couple Mug',
-    price: '€16.90',
+    price: '€21.90',
     category: 'Cups',
     image: personalisedCoupleMugPhoto,
     description: 'A custom couple mug personalised with your photo and a name.',
@@ -190,7 +190,7 @@ const products = [
   {
     id: 27,
     name: 'Personalised Couple Tumbler',
-    price: '€21.90',
+    price: '€24.90',
     category: 'Tumblers',
     image: personalisedCoupleTumblerPhoto,
     description: 'A custom couple tumbler personalised with your photo and a name.',

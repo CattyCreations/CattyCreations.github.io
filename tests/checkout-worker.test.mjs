@@ -172,13 +172,13 @@ test('personalisation photos are stored privately and linked to the paid order',
       method: 'POST',
       headers: { Origin: env.ALLOWED_ORIGIN, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        items: [{
-          productId: 25,
+        items: [25, 27].map((productId) => ({
+          productId,
           quantity: 1,
           options: ['Name: Alex', `Photo: ${uploadedPhoto.filename}`],
           photoKey: uploadedPhoto.photoKey,
           photoToken: uploadedPhoto.photoToken,
-        }],
+        })),
       }),
     }
   ), workerEnv)
@@ -188,6 +188,8 @@ test('personalisation photos are stored privately and linked to the paid order',
   )
 
   assert.equal(checkoutResponse.status, 200)
+  assert.equal(checkoutParams.get('line_items[0][price_data][unit_amount]'), '2190')
+  assert.equal(checkoutParams.get('line_items[1][price_data][unit_amount]'), '2490')
   assert.equal(orderPhotoUrl.pathname, '/api/personalisation-photo')
   assert.equal(orderPhotoUrl.searchParams.get('key'), uploadedPhoto.photoKey)
   assert.equal(orderPhotoUrl.searchParams.get('token'), uploadedPhoto.photoToken)

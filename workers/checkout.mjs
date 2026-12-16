@@ -4,7 +4,7 @@ const products = new Map([
   [20, { name: 'Hello Winter Cup', amount: 1690, description: 'Material: Premium Porcelain' }],
   [25, {
     name: 'Personalised Couple Mug',
-    amount: 1690,
+    amount: 2190,
     description: 'Material: Premium Porcelain',
     requiresPhoto: true,
   }],
@@ -16,7 +16,7 @@ const products = new Map([
   [17, { name: 'Cute Christmas Dog Tumbler', amount: 2190, description: 'Material: Glass' }],
   [27, {
     name: 'Personalised Couple Tumbler',
-    amount: 2190,
+    amount: 2490,
     description: 'Material: Glass',
     requiresPhoto: true,
   }],

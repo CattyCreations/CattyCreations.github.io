@@ -23,7 +23,7 @@ test('different customizations remain separate and quantities stay within checko
 })
 
 test('different uploaded photos remain separate cart items even with the same name', () => {
-  const product = { id: 25, name: 'Personalised Couple Mug', price: '€16.90' }
+  const product = { id: 25, name: 'Personalised Couple Mug', price: '€21.90' }
   const options = ['Name: Alex', 'Photo: portrait.png']
   const firstPhoto = {
     photoKey: 'personalisation/11111111111111111111111111111111.png',
