@@ -272,8 +272,10 @@ const products = [
   },
 ]
 
-const christmasFeaturedProduct = products.find((product) => product.id === 17)
-const personalisedFeaturedProducts = products.filter((product) => product.featured)
+const mainFeaturedProduct = products.find((product) => product.id === 25)
+const personalisedFeaturedProducts = products.filter(
+  (product) => product.featured && product.id !== mainFeaturedProduct.id
+)
 
 const reasons = [
   'Premium personalisation for meaningful gifting',
@@ -1384,18 +1386,20 @@ function App({ initialTab = 'Catalogue' }) {
           <section className="featured-product" id="featured-product">
             <div className="featured-product-gallery">
               <div className="featured-product-main-image">
-                <img src={christmasFeaturedProduct.image} alt={translateProductName(christmasFeaturedProduct)} />
-                <span className="featured-product-badge">{translateProductName(christmasFeaturedProduct)}</span>
+                <img src={mainFeaturedProduct.image} alt={translateProductName(mainFeaturedProduct)} />
+                <span className="featured-product-badge">{translateProductName(mainFeaturedProduct)}</span>
               </div>
             </div>
 
             <div className="featured-product-details">
-              <p className="eyebrow accent">🎄 {t('productTagChristmas')}</p>
-              <h3>{translateProductName(christmasFeaturedProduct)}</h3>
-              <p className="featured-product-intro">{christmasFeaturedProduct.description}</p>
+              <p className="eyebrow accent">
+                {language === 'de' ? '✨ Mit Foto und Namen personalisieren' : '✨ Personalise with your photo and name'}
+              </p>
+              <h3>{translateProductName(mainFeaturedProduct)}</h3>
+              <p className="featured-product-intro">{mainFeaturedProduct.description}</p>
 
               <div className="featured-product-price">
-                <strong>{formatEuro(getPriceValue(christmasFeaturedProduct.price))}</strong>
+                <strong>{formatEuro(getPriceValue(mainFeaturedProduct.price))}</strong>
                 <small>{t('taxes')}</small>
               </div>
 
@@ -1403,14 +1407,13 @@ function App({ initialTab = 'Catalogue' }) {
                 className="primary-button featured-product-view"
                 type="button"
                 onClick={() => {
-                  addToCart(christmasFeaturedProduct)
-                  setIsCartOpen(true)
+                  openProductDetails(mainFeaturedProduct)
                 }}
               >
-                {t('addToCart')}
+                {language === 'de' ? 'Jetzt personalisieren' : 'Personalise now'}
               </button>
 
-              <button className="product-share-button" type="button" onClick={() => shareProduct(christmasFeaturedProduct)}>
+              <button className="product-share-button" type="button" onClick={() => shareProduct(mainFeaturedProduct)}>
                 <span>↗</span> {t('share')}
               </button>
             </div>
