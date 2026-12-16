@@ -382,7 +382,7 @@ const policyCopy = {
     privacy: {
       eyebrow: 'Your information',
       title: 'Privacy Policy',
-      date: 'Last updated: December 8, 2026',
+      date: 'Last updated: December 16, 2026',
       sections: [
         {
           title: 'Orders and emails',
@@ -394,7 +394,7 @@ const policyCopy = {
         {
           title: 'The website and its providers',
           paragraphs: [
-            "GitHub Pages hosts this website. Fonts load from Google Fonts, and some images come from other image hosts. When your browser requests that content, those providers may receive technical information such as your IP address. Their own privacy notices apply to that information.",
+            "GitHub Pages hosts this website, and Cloudflare hosts checkout and private storage for personalisation photos. Fonts load from Google Fonts, and some images come from other image hosts. When your browser requests that content, those providers may receive technical information such as your IP address. Their own privacy notices apply to that information.",
             'We do not use customer accounts, analytics, or advertising tools.',
           ],
         },
@@ -407,7 +407,7 @@ const policyCopy = {
         {
           title: 'How we use and keep information',
           paragraphs: [
-            'We use order information to fulfil your purchase and meet our legal obligations. We keep email correspondence for as long as we need it to respond and handle any follow-up. Please do not email us payment card details; email is not a secure way to send them.',
+            'We use order information and uploaded personalisation photos to fulfil your purchase and meet our legal obligations. Photos are stored in a private Cloudflare R2 bucket, linked to the order in Stripe, and automatically deleted 30 days after upload. We keep email correspondence for as long as we need it to respond and handle any follow-up. Please do not email us payment card details; email is not a secure way to send them.',
           ],
         },
         {
@@ -478,7 +478,7 @@ const policyCopy = {
     privacy: {
       eyebrow: 'Ihre Informationen',
       title: 'Datenschutzerklärung',
-      date: 'Zuletzt aktualisiert: 8. Dezember 2026',
+      date: 'Zuletzt aktualisiert: 16. Dezember 2026',
       sections: [
         {
           title: 'Bestellungen und E-Mails',
@@ -490,7 +490,7 @@ const policyCopy = {
         {
           title: 'Website und Dienstleister',
           paragraphs: [
-            'GitHub Pages hostet diese Website. Schriftarten werden von Google Fonts geladen und einige Bilder stammen von anderen Bildhosts. Wenn Ihr Browser diese Inhalte anfordert, können diese Anbieter technische Informationen wie Ihre IP-Adresse erhalten. Für diese Informationen gelten deren eigene Datenschutzbestimmungen.',
+            'GitHub Pages hostet diese Website; Cloudflare hostet den Checkout und den privaten Speicher für Personalisierungsfotos. Schriftarten werden von Google Fonts geladen und einige Bilder stammen von anderen Bildhosts. Wenn Ihr Browser diese Inhalte anfordert, können diese Anbieter technische Informationen wie Ihre IP-Adresse erhalten. Für diese Informationen gelten deren eigene Datenschutzbestimmungen.',
             'Wir verwenden keine Kundenkonten, Analysewerkzeuge oder Werbetools.',
           ],
         },
@@ -503,7 +503,7 @@ const policyCopy = {
         {
           title: 'Verwendung und Aufbewahrung von Informationen',
           paragraphs: [
-            'Wir verwenden Bestellinformationen, um Ihren Kauf auszuführen und unsere gesetzlichen Verpflichtungen zu erfüllen. Wir bewahren E-Mail-Korrespondenz so lange auf, wie wir sie zur Beantwortung und Bearbeitung weiterer Anliegen benötigen. Bitte senden Sie uns keine Zahlungsdaten per E-Mail; E-Mail ist keine sichere Methode dafür.',
+            'Wir verwenden Bestellinformationen und hochgeladene Personalisierungsfotos, um Ihren Kauf auszuführen und unsere gesetzlichen Verpflichtungen zu erfüllen. Fotos werden in einem privaten Cloudflare-R2-Speicher gespeichert, mit der Bestellung in Stripe verknüpft und 30 Tage nach dem Hochladen automatisch gelöscht. Wir bewahren E-Mail-Korrespondenz so lange auf, wie wir sie zur Beantwortung und Bearbeitung weiterer Anliegen benötigen. Bitte senden Sie uns keine Zahlungsdaten per E-Mail; E-Mail ist keine sichere Methode dafür.',
           ],
         },
         {
@@ -705,12 +705,15 @@ function App({ initialTab = 'Catalogue' }) {
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [personalisationName, setPersonalisationName] = useState('')
   const [personalisationPhoto, setPersonalisationPhoto] = useState(null)
+  const [isUploadingPersonalisationPhoto, setIsUploadingPersonalisationPhoto] = useState(false)
+  const [personalisationPhotoError, setPersonalisationPhotoError] = useState('')
   const [mysteryGenre, setMysteryGenre] = useState('')
   const [selectedProductLanguage, setSelectedProductLanguage] = useState('')
   const [selectedProductQuantity, setSelectedProductQuantity] = useState(1)
   const [selectedProductImageIndex, setSelectedProductImageIndex] = useState(0)
   const [showBestsellers, setShowBestsellers] = useState(false)
   const [isTopbarCompact, setIsTopbarCompact] = useState(false)
+  const photoUploadRequest = useRef(0)
 
   const t = (key) => pageCopy[language][key]
   const activePolicyCopy = activePolicy ? policyCopy[language][activePolicy] : null
@@ -792,6 +795,7 @@ function App({ initialTab = 'Catalogue' }) {
           if (!Array.isArray(savedItems)) throw new Error('Saved cart is invalid.')
           setCartItems(savedItems.map((item, index) => {
             const product = products.find((candidate) => candidate.id === item.productId)
+            const needsPhoto = product && hasPersonalisation(product, 'photo')
             if (
               !product ||
               !Number.isInteger(item.quantity) ||
@@ -799,7 +803,14 @@ function App({ initialTab = 'Catalogue' }) {
               item.quantity > 99 ||
               !Array.isArray(item.options) ||
               item.options.length > 5 ||
-              item.options.some((option) => typeof option !== 'string' || option.length > 100)
+              item.options.some((option) => typeof option !== 'string' || option.length > 100) ||
+              (needsPhoto && (
+                typeof item.photoKey !== 'string' ||
+                typeof item.photoToken !== 'string' ||
+                !/^personalisation\/[a-f0-9]{32}\.(?:jpg|png|webp)$/.test(item.photoKey) ||
+                !/^[a-f0-9]{64}$/.test(item.photoToken)
+              )) ||
+              (!needsPhoto && (item.photoKey !== undefined || item.photoToken !== undefined))
             ) {
               throw new Error('Saved cart is invalid.')
             }
@@ -810,6 +821,9 @@ function App({ initialTab = 'Catalogue' }) {
               id: `restored-${index}`,
               quantity: item.quantity,
               options: item.options,
+              ...(needsPhoto
+                ? { photoUpload: { photoKey: item.photoKey, photoToken: item.photoToken } }
+                : {}),
             }
           }).filter(Boolean))
           const restoredPromoCode = !Array.isArray(parsedCart) &&
@@ -938,8 +952,11 @@ function App({ initialTab = 'Catalogue' }) {
 
   const openProductDetails = (product) => {
     window.history.pushState({}, '', `${window.location.pathname}${window.location.search}#product-${product.id}`)
+    photoUploadRequest.current += 1
     setPersonalisationName('')
     setPersonalisationPhoto(null)
+    setIsUploadingPersonalisationPhoto(false)
+    setPersonalisationPhotoError('')
     setMysteryGenre('')
     setSelectedProductLanguage('')
     setSelectedProductQuantity(1)
@@ -951,9 +968,12 @@ function App({ initialTab = 'Catalogue' }) {
     if (/^#product-\d+$/.test(window.location.hash)) {
       window.history.replaceState({}, '', `${window.location.pathname}${window.location.search}`)
     }
+    photoUploadRequest.current += 1
     setSelectedProduct(null)
     setPersonalisationName('')
     setPersonalisationPhoto(null)
+    setIsUploadingPersonalisationPhoto(false)
+    setPersonalisationPhotoError('')
     setMysteryGenre('')
     setSelectedProductLanguage('')
     setSelectedProductQuantity(1)
@@ -964,6 +984,7 @@ function App({ initialTab = 'Catalogue' }) {
     const syncProductFromLocation = () => {
       const match = window.location.hash.match(/^#product-(\d+)$/)
       const product = match ? products.find((item) => item.id === Number(match[1])) : null
+      photoUploadRequest.current += 1
       setSelectedProduct(product ?? null)
       if (!product) return
 
@@ -973,6 +994,8 @@ function App({ initialTab = 'Catalogue' }) {
       setShowBestsellers(false)
       setPersonalisationName('')
       setPersonalisationPhoto(null)
+      setIsUploadingPersonalisationPhoto(false)
+      setPersonalisationPhotoError('')
       setMysteryGenre('')
       setSelectedProductLanguage('')
       setSelectedProductQuantity(1)
@@ -988,11 +1011,60 @@ function App({ initialTab = 'Catalogue' }) {
     }
   }, [])
 
-  const addToCart = (product, options = [], quantityToAdd = 1) => {
+  const uploadPersonalisationPhoto = async (file) => {
+    photoUploadRequest.current += 1
+    const requestId = photoUploadRequest.current
+    setPersonalisationPhoto(null)
+    setPersonalisationPhotoError('')
+    if (!file) return
+    if (!checkoutApiUrl) {
+      setPersonalisationPhotoError('Photo uploads are not configured. Please contact us.')
+      return
+    }
+
+    setIsUploadingPersonalisationPhoto(true)
+    try {
+      const formData = new FormData()
+      formData.append('photo', file, file.name)
+      const response = await fetch(`${checkoutApiUrl}/api/personalisation-photos`, {
+        method: 'POST',
+        body: formData,
+      })
+      let result
+      try {
+        result = await response.json()
+      } catch {
+        throw new Error('Photo upload service returned an invalid response. Please try again.')
+      }
+      if (!response.ok) throw new Error(result?.error || 'We could not upload your photo. Please try again.')
+      if (
+        typeof result?.photoKey !== 'string' ||
+        typeof result?.photoToken !== 'string' ||
+        typeof result?.filename !== 'string'
+      ) {
+        throw new Error('Photo upload service returned an invalid response. Please try again.')
+      }
+      if (requestId === photoUploadRequest.current) {
+        setPersonalisationPhoto({
+          name: result.filename,
+          photoKey: result.photoKey,
+          photoToken: result.photoToken,
+        })
+      }
+    } catch (error) {
+      if (requestId === photoUploadRequest.current) {
+        setPersonalisationPhotoError(error instanceof Error ? error.message : 'We could not upload your photo. Please try again.')
+      }
+    } finally {
+      if (requestId === photoUploadRequest.current) setIsUploadingPersonalisationPhoto(false)
+    }
+  }
+
+  const addToCart = (product, options = [], quantityToAdd = 1, photoUpload = null) => {
     setCheckoutComplete(false)
     setCheckoutCanceled(false)
     setCheckoutError('')
-    setCartItems((currentItems) => addItemToCart(currentItems, product, options, quantityToAdd))
+    setCartItems((currentItems) => addItemToCart(currentItems, product, options, quantityToAdd, photoUpload))
   }
 
   const shareProduct = async (product) => {
@@ -1048,6 +1120,9 @@ function App({ initialTab = 'Catalogue' }) {
       productId: item.productId ?? item.id,
       quantity: item.quantity,
       options: item.options ?? [],
+      ...(item.photoUpload
+        ? { photoKey: item.photoUpload.photoKey, photoToken: item.photoUpload.photoToken }
+        : {}),
     }))
 
     checkoutRequestStarted.current = true
@@ -1670,6 +1745,7 @@ function App({ initialTab = 'Catalogue' }) {
                     value={personalisationName}
                     onChange={(event) => setPersonalisationName(event.target.value)}
                     placeholder="Enter the name"
+                    maxLength={80}
                     required
                   />
                 </label>
@@ -1681,14 +1757,32 @@ function App({ initialTab = 'Catalogue' }) {
                     Photo to print
                     <input
                       type="file"
-                      accept="image/*"
-                      onChange={(event) => setPersonalisationPhoto(event.target.files?.[0] || null)}
+                      accept="image/jpeg,image/png,image/webp"
+                      disabled={isUploadingPersonalisationPhoto}
+                      onChange={(event) => {
+                        const file = event.target.files?.[0] || null
+                        event.target.value = ''
+                        void uploadPersonalisationPhoto(file)
+                      }}
                       required
                     />
                   </label>
                   <p className="product-option-note">
-                    Your photo is not attached to checkout. Email it with your order number to contact@cattycreations.eu.
+                    {language === 'de'
+                      ? 'Das Foto wird privat gespeichert, mit Ihrer Bestellung verknüpft und nach 30 Tagen gelöscht.'
+                      : 'Your photo is stored privately, linked to your order, and deleted after 30 days.'}
                   </p>
+                  {isUploadingPersonalisationPhoto && (
+                    <p className="product-option-note" role="status">
+                      {language === 'de' ? 'Foto wird hochgeladen...' : 'Uploading photo...'}
+                    </p>
+                  )}
+                  {personalisationPhoto && (
+                    <p className="product-option-note" role="status">
+                      {language === 'de' ? 'Foto hochgeladen:' : 'Photo uploaded:'} {personalisationPhoto.name}
+                    </p>
+                  )}
+                  {personalisationPhotoError && <p className="product-option-error" role="alert">{personalisationPhotoError}</p>}
                 </>
               )}
 
@@ -1762,13 +1856,14 @@ function App({ initialTab = 'Catalogue' }) {
                   disabled={
                     selectedProduct.soldOut ||
                     (hasPersonalisation(selectedProduct, 'name') && !personalisationName.trim()) ||
-                    (hasPersonalisation(selectedProduct, 'photo') && !personalisationPhoto) ||
+                    (hasPersonalisation(selectedProduct, 'photo') && !personalisationPhoto?.photoKey) ||
+                    isUploadingPersonalisationPhoto ||
                     (selectedProduct.asksGenre && !mysteryGenre) ||
                     (selectedProduct.asksLanguage && !selectedProductLanguage)
                   }
                   onClick={() => {
                     if (hasPersonalisation(selectedProduct, 'name') && !personalisationName.trim()) return
-                    if (hasPersonalisation(selectedProduct, 'photo') && !personalisationPhoto) return
+                    if (hasPersonalisation(selectedProduct, 'photo') && !personalisationPhoto?.photoKey) return
                     if (selectedProduct.asksGenre && !mysteryGenre) return
                     if (selectedProduct.asksLanguage && !selectedProductLanguage) return
 
@@ -1778,7 +1873,10 @@ function App({ initialTab = 'Catalogue' }) {
                     if (selectedProduct.asksGenre) options.push(`Genre: ${mysteryGenre}`)
                     if (selectedProduct.asksLanguage) options.push(`Language: ${selectedProductLanguage}`)
 
-                    addToCart(selectedProduct, options, selectedProductQuantity)
+                    const photoUpload = hasPersonalisation(selectedProduct, 'photo')
+                      ? { photoKey: personalisationPhoto.photoKey, photoToken: personalisationPhoto.photoToken }
+                      : null
+                    addToCart(selectedProduct, options, selectedProductQuantity, photoUpload)
                     closeProductDetails()
                   }}
                 >

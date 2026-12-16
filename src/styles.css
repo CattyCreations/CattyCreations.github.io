@@ -966,6 +966,13 @@ button {
   line-height: 1.5;
 }
 
+.product-option-error {
+  margin: 8px 0 0;
+  color: #a32020;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 .product-option-field input,
 .product-option-field select {
   width: 100%;

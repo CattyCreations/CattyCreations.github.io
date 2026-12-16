@@ -5,3 +5,10 @@ compatibility_date = "2026-12-05"
 [vars]
 ALLOWED_ORIGIN = "https://cattycreations.eu"
 STRIPE_SHIPPING_RATE_ID = "shr_1UmGIcCsGW4AwRun0FDOYeaH"
+
+[[r2_buckets]]
+binding = "PERSONALISATION_PHOTOS"
+bucket_name = "catty-creations-order-photos"
+
+[triggers]
+crons = ["0 3 * * *"]

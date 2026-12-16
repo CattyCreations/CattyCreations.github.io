@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { File } from 'node:buffer'
 import { afterEach, test } from 'node:test'
 import checkoutWorker from '../workers/checkout.mjs'
 
@@ -12,6 +13,43 @@ const env = {
 afterEach(() => {
   globalThis.fetch = originalFetch
 })
+
+function createPhotoBucket() {
+  const objects = new Map()
+  return {
+    objects,
+    async put(key, value, options) {
+      objects.set(key, {
+        body: await new Response(value).arrayBuffer(),
+        uploaded: new Date(),
+        httpMetadata: options.httpMetadata,
+        customMetadata: options.customMetadata,
+      })
+    },
+    async head(key) {
+      const object = objects.get(key)
+      return object ? { key, uploaded: object.uploaded, customMetadata: object.customMetadata } : null
+    },
+    async get(key) {
+      const object = objects.get(key)
+      return object
+        ? {
+            ...object,
+            body: new Blob([object.body]).stream(),
+          }
+        : null
+    },
+    async list() {
+      return {
+        objects: [...objects].map(([key, object]) => ({ key, uploaded: object.uploaded })),
+        truncated: false,
+      }
+    },
+    async delete(keys) {
+      for (const key of Array.isArray(keys) ? keys : [keys]) objects.delete(key)
+    },
+  }
+}
 
 test('checkout uses server-side prices and returns Stripe hosted checkout URL', async () => {
   let stripeRequest
@@ -39,9 +77,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
         { productId: 17, quantity: 1, options: [] },
         { productId: 5, quantity: 1, options: [] },
         { productId: 10, quantity: 1, options: [] },
-        { productId: 25, quantity: 1, options: ['Name: Alex', 'Photo: couple-photo.jpeg'] },
         { productId: 26, quantity: 1, options: [] },
-        { productId: 27, quantity: 1, options: ['Name: Alex', 'Photo: couple-photo.jpeg'] },
       ],
     }),
   })
@@ -77,9 +113,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
     ['Cute Christmas Dog Tumbler', '2190', 'Material: Glass'],
     ['Tote Bag', '1200', null],
     ['Mystery Book Pack', '1850', null],
-    ['Personalised Couple Mug', '1690', 'Material: Premium Porcelain\nName: Alex\nPhoto: couple-photo.jpeg'],
     ['Personalised Couple Tote Bag', '1200', null],
-    ['Personalised Couple Tumbler', '2190', 'Material: Glass\nName: Alex\nPhoto: couple-photo.jpeg'],
   ]
   expectedProducts.forEach(([name, amount, description], index) => {
     const lineItemIndex = index + 1
@@ -92,6 +126,134 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
     }
   })
 
+})
+
+test('personalisation photos are stored privately and linked to the paid order', async () => {
+  const photoBucket = createPhotoBucket()
+  const workerEnv = { ...env, PERSONALISATION_PHOTOS: photoBucket }
+  const imageBytes = new Uint8Array([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+    0x00, 0x00, 0x00, 0x00,
+  ])
+  const form = new FormData()
+  form.append('photo', new File([imageBytes], 'my photo.png', { type: 'image/png' }))
+  const uploadResponse = await checkoutWorker.fetch(new Request(
+    'https://checkout-api.example/api/personalisation-photos',
+    { method: 'POST', headers: { Origin: env.ALLOWED_ORIGIN }, body: form }
+  ), workerEnv)
+  const uploadedPhoto = await uploadResponse.json()
+
+  assert.equal(uploadResponse.status, 201)
+  assert.match(uploadedPhoto.photoKey, /^personalisation\/[a-f0-9]{32}\.png$/)
+  assert.match(uploadedPhoto.photoToken, /^[a-f0-9]{64}$/)
+  assert.equal(uploadedPhoto.filename, 'my_photo.png')
+  assert.equal(photoBucket.objects.get(uploadedPhoto.photoKey).httpMetadata.contentType, 'image/png')
+  assert.notEqual(photoBucket.objects.get(uploadedPhoto.photoKey).customMetadata.tokenHash, uploadedPhoto.photoToken)
+
+  const privatePhotoUrl = new URL('https://checkout-api.example/api/personalisation-photo')
+  privatePhotoUrl.searchParams.set('key', uploadedPhoto.photoKey)
+  privatePhotoUrl.searchParams.set('token', '0'.repeat(64))
+  assert.equal((await checkoutWorker.fetch(new Request(privatePhotoUrl), workerEnv)).status, 404)
+
+  privatePhotoUrl.searchParams.set('token', uploadedPhoto.photoToken)
+  const downloadResponse = await checkoutWorker.fetch(new Request(privatePhotoUrl), workerEnv)
+  assert.equal(downloadResponse.status, 200)
+  assert.equal(downloadResponse.headers.get('Cache-Control'), 'private, no-store')
+  assert.deepEqual(new Uint8Array(await downloadResponse.arrayBuffer()), imageBytes)
+
+  let stripeRequest
+  globalThis.fetch = async (url, options) => {
+    stripeRequest = { url, options }
+    return Response.json({ url: 'https://checkout.stripe.com/c/pay/cs_test_session' })
+  }
+  const checkoutResponse = await checkoutWorker.fetch(new Request(
+    'https://checkout-api.example/api/create-checkout-session',
+    {
+      method: 'POST',
+      headers: { Origin: env.ALLOWED_ORIGIN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        items: [{
+          productId: 25,
+          quantity: 1,
+          options: ['Name: Alex', `Photo: ${uploadedPhoto.filename}`],
+          photoKey: uploadedPhoto.photoKey,
+          photoToken: uploadedPhoto.photoToken,
+        }],
+      }),
+    }
+  ), workerEnv)
+  const checkoutParams = new URLSearchParams(stripeRequest.options.body)
+  const orderPhotoUrl = new URL(
+    checkoutParams.get('line_items[0][price_data][product_data][metadata][personalisation_photo_url]')
+  )
+
+  assert.equal(checkoutResponse.status, 200)
+  assert.equal(orderPhotoUrl.pathname, '/api/personalisation-photo')
+  assert.equal(orderPhotoUrl.searchParams.get('key'), uploadedPhoto.photoKey)
+  assert.equal(orderPhotoUrl.searchParams.get('token'), uploadedPhoto.photoToken)
+})
+
+test('personalisation photo upload rejects files without a supported image signature', async () => {
+  const photoBucket = createPhotoBucket()
+  const form = new FormData()
+  form.append('photo', new File([new Uint8Array([0, 1, 2])], 'photo.png', { type: 'image/png' }))
+  const response = await checkoutWorker.fetch(new Request(
+    'https://checkout-api.example/api/personalisation-photos',
+    { method: 'POST', headers: { Origin: env.ALLOWED_ORIGIN }, body: form }
+  ), { ...env, PERSONALISATION_PHOTOS: photoBucket })
+  const result = await response.json()
+
+  assert.equal(response.status, 415)
+  assert.equal(result.error, 'Use a JPEG, PNG, or WebP image.')
+  assert.equal(photoBucket.objects.size, 0)
+})
+
+test('scheduled cleanup deletes uploaded photos after their retention period', async () => {
+  const photoBucket = createPhotoBucket()
+  await photoBucket.put('personalisation/11111111111111111111111111111111.png', new Blob(['old']).stream(), {
+    httpMetadata: { contentType: 'image/png' },
+    customMetadata: {},
+  })
+  await photoBucket.put('personalisation/22222222222222222222222222222222.png', new Blob(['new']).stream(), {
+    httpMetadata: { contentType: 'image/png' },
+    customMetadata: {},
+  })
+  photoBucket.objects.get('personalisation/11111111111111111111111111111111.png').uploaded =
+    new Date(Date.now() - 31 * 24 * 60 * 60 * 1000)
+
+  let cleanup
+  await checkoutWorker.scheduled(
+    {},
+    { PERSONALISATION_PHOTOS: photoBucket },
+    { waitUntil: (promise) => { cleanup = promise } }
+  )
+  await cleanup
+
+  assert.equal(photoBucket.objects.has('personalisation/11111111111111111111111111111111.png'), false)
+  assert.equal(photoBucket.objects.has('personalisation/22222222222222222222222222222222.png'), true)
+})
+
+test('checkout rejects personalised products without a valid uploaded photo', async () => {
+  let stripeCalled = false
+  globalThis.fetch = async () => {
+    stripeCalled = true
+    return Response.json({})
+  }
+
+  const request = new Request('https://checkout-api.example/api/create-checkout-session', {
+    method: 'POST',
+    headers: { Origin: env.ALLOWED_ORIGIN, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      items: [{ productId: 27, quantity: 1, options: ['Name: Alex', 'Photo: image.png'] }],
+    }),
+  })
+  const response = await checkoutWorker.fetch(request, {
+    ...env,
+    PERSONALISATION_PHOTOS: createPhotoBucket(),
+  })
+
+  assert.equal(response.status, 400)
+  assert.equal(stripeCalled, false)
 })
 
 test('checkout rejects sold-out hampers before contacting Stripe', async () => {

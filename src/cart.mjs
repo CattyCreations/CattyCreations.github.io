@@ -1,8 +1,9 @@
-export function addCartItem(currentItems, product, options = [], quantityToAdd = 1) {
+export function addCartItem(currentItems, product, options = [], quantityToAdd = 1, photoUpload = null) {
   const optionKey = JSON.stringify(options)
   const existingItem = currentItems.find((item) =>
     (item.productId ?? item.id) === product.id &&
-    JSON.stringify(item.options ?? []) === optionKey
+    JSON.stringify(item.options ?? []) === optionKey &&
+    (item.photoUpload?.photoKey ?? null) === (photoUpload?.photoKey ?? null)
   )
 
   if (existingItem) {
@@ -15,9 +16,14 @@ export function addCartItem(currentItems, product, options = [], quantityToAdd =
 
   return [...currentItems, {
     ...product,
-    id: options.length > 0 ? `${product.id}-${encodeURIComponent(optionKey)}` : product.id,
+    id: photoUpload
+      ? `${product.id}-${encodeURIComponent(JSON.stringify([options, photoUpload.photoKey]))}`
+      : options.length > 0
+        ? `${product.id}-${encodeURIComponent(optionKey)}`
+        : product.id,
     productId: product.id,
     quantity: Math.min(99, quantityToAdd),
     options,
+    ...(photoUpload ? { photoUpload } : {}),
   }]
 }

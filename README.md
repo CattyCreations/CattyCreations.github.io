@@ -31,10 +31,13 @@ To set up and test checkout:
 
 1. Create a Stripe account and use **test mode**. In the Stripe dashboard, add
    a fixed EUR shipping rate and copy its test-mode ID.
-2. Deploy the Worker with Wrangler:
+2. Create a Cloudflare API token with Account Workers Scripts:Edit and R2
+   Storage:Edit permissions. Set it as the Codespace secret
+   `CLOUDFLARE_API_TOKEN`; do not commit the token.
+3. Deploy the Worker with Wrangler:
 
    ```sh
-   npx wrangler login
+   npx wrangler r2 bucket create catty-creations-order-photos
    npx wrangler deploy
    npx wrangler secret put STRIPE_SECRET_KEY
    ```
@@ -43,19 +46,24 @@ To set up and test checkout:
    Cloudflare Worker settings, add `STRIPE_SHIPPING_RATE_ID` as a variable with
    the test shipping rate ID. `ALLOWED_ORIGIN` is set in `wrangler.toml` and
    should match the storefront's exact origin.
-3. Add a GitHub Actions repository variable named `VITE_CHECKOUT_API_URL` with
+4. Add a GitHub Actions repository variable named `VITE_CHECKOUT_API_URL` with
    the deployed Worker URL (for example,
    `https://catty-creations-checkout.<your-account>.workers.dev`), then run the
    **Deploy to GitHub Pages** workflow. Without this variable, checkout stays
    disabled and the site displays a contact message.
-4. Test a complete checkout using Stripe's test card details. Use a test-mode
+5. Test a complete checkout using Stripe's test card details. Use a test-mode
    shipping rate and test secret key; never put a Stripe secret in the website
    or GitHub Actions variables.
 
-The Worker only accepts product IDs and quantities; it determines prices on
-the server and restricts shipping to EU countries. Keep its product list in
-sync with the storefront when product prices change. `npm test` runs the
-focused checkout Worker tests.
+The Worker validates product IDs and quantities, determines prices on the
+server, and verifies photo uploads against private storage. Keep its product
+list in sync with the storefront when product prices change.
+`npm test` runs the focused checkout Worker tests.
+
+Personalisation photos are uploaded to the private
+`catty-creations-order-photos` R2 bucket. A private, expiring download link is
+attached to the corresponding Stripe line item. Photos are automatically
+deleted 30 days after upload; the Worker runs a daily cleanup task.
 
 Stripe test mode does not charge transaction fees. Cloudflare Workers has a
 free plan with usage limits. Live Stripe payments incur transaction fees at

@@ -21,3 +21,25 @@ test('different customizations remain separate and quantities stay within checko
   assert.equal(separateCustomization.length, 2)
   assert.deepEqual(separateCustomization[1].options, ['Genre: Mystery'])
 })
+
+test('different uploaded photos remain separate cart items even with the same name', () => {
+  const product = { id: 25, name: 'Personalised Couple Mug', price: '€16.90' }
+  const options = ['Name: Alex', 'Photo: portrait.png']
+  const firstPhoto = {
+    photoKey: 'personalisation/11111111111111111111111111111111.png',
+    photoToken: 'a'.repeat(64),
+  }
+  const secondPhoto = {
+    photoKey: 'personalisation/22222222222222222222222222222222.png',
+    photoToken: 'b'.repeat(64),
+  }
+
+  const firstAdd = addCartItem([], product, options, 1, firstPhoto)
+  const samePhotoAddedAgain = addCartItem(firstAdd, product, options, 1, firstPhoto)
+  const differentPhotoAdded = addCartItem(samePhotoAddedAgain, product, options, 1, secondPhoto)
+
+  assert.equal(differentPhotoAdded.length, 2)
+  assert.equal(differentPhotoAdded[0].quantity, 2)
+  assert.equal(differentPhotoAdded[1].quantity, 1)
+  assert.equal(differentPhotoAdded[1].photoUpload.photoKey, secondPhoto.photoKey)
+})
