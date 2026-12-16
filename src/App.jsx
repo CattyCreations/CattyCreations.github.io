@@ -1311,9 +1311,12 @@ function App({ initialTab = 'Catalogue' }) {
               <button
                 className="primary-button featured-product-view"
                 type="button"
-                onClick={() => openProductDetails(christmasFeaturedProduct)}
+                onClick={() => {
+                  addToCart(christmasFeaturedProduct)
+                  setIsCartOpen(true)
+                }}
               >
-                {t('viewProduct')}
+                {t('addToCart')}
               </button>
 
               <button className="product-share-button" type="button" onClick={() => shareProduct(christmasFeaturedProduct)}>
