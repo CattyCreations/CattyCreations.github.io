@@ -1277,10 +1277,10 @@ function App({ initialTab = 'Catalogue' }) {
               <button
                 className="product-card large-card hero-product-button"
                 type="button"
-                aria-label="Browse Christmas hamper"
-                onClick={() => browseCategory('Gift Hampers')}
+                aria-label={language === 'de' ? 'Personalisierten Paarbecher gestalten' : 'Personalise the couple mug'}
+                onClick={() => openProductDetails(mainFeaturedProduct)}
               >
-                <img src={newChristmasHamperPhoto} alt="" />
+                <img src={personalisedCoupleMugPhoto} alt="" />
               </button>
               <div className="mini-stack">
                 <button
