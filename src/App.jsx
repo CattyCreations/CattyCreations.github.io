@@ -19,6 +19,9 @@ const cuteChristmasDogDesignPhoto = '/images/products/WhatsApp Image 2026-12-07 
 const santaDogCupPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM (2).jpeg'
 const catCupPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM (1).jpeg'
 const helloWinterCupPhoto = '/images/products/WhatsApp Image 2026-12-07 at 8.35.55 PM.jpeg'
+const personalisedCoupleMugPhoto = '/images/products/personalised-couple-mug.jpeg'
+const personalisedCoupleToteBagPhoto = '/images/products/personalised-couple-tote-bag.jpeg'
+const personalisedCoupleTumblerPhoto = '/images/products/personalised-couple-tumbler.jpeg'
 const tumblersCategoryPhoto = cuteChristmasDogPhoto
 const cupsCategoryPhoto = santaDogCupPhoto
 const toteCategoryPhoto = '/images/products/tote-bag.jpeg'
@@ -38,9 +41,9 @@ const christmasCharmTumblerPhoto = '/images/products/christmas-charm-tumbler.jpe
 const christmasCharmTumblerDesignPhoto = '/images/products/christmas-charm-tumbler-design.jpeg'
 
 const categories = [
-  { name: 'Cups', count: '3 designs', image: cupsCategoryPhoto },
-  { name: 'Tumblers', count: '6 designs', image: tumblersCategoryPhoto },
-  { name: 'Tote Bags', count: '5 designs', image: toteCategoryPhoto },
+  { name: 'Cups', count: '4 designs', image: cupsCategoryPhoto },
+  { name: 'Tumblers', count: '7 designs', image: tumblersCategoryPhoto },
+  { name: 'Tote Bags', count: '6 designs', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '2 bundles', image: giftHamperPhoto },
   { name: 'Mystery Books', count: '1 title', image: mysteryBookBundlePhoto },
 ]
@@ -88,6 +91,17 @@ const products = [
     image: helloWinterCupPhoto,
     description: 'A cozy personalized mug with Hello Winter lettering and snowy details, a gift idea for Berlin shoppers.',
     material: 'Premium Porcelain',
+  },
+  {
+    id: 25,
+    name: 'Personalised Couple Mug',
+    price: '€16.90',
+    category: 'Cups',
+    image: personalisedCoupleMugPhoto,
+    description: 'A custom couple mug personalised with your photo and a name.',
+    material: 'Premium Porcelain',
+    personalisation: ['name', 'photo'],
+    featured: true,
   },
   {
     id: 17,
@@ -174,6 +188,17 @@ const products = [
     material: 'Glass',
   },
   {
+    id: 27,
+    name: 'Personalised Couple Tumbler',
+    price: '€21.90',
+    category: 'Tumblers',
+    image: personalisedCoupleTumblerPhoto,
+    description: 'A custom couple tumbler personalised with your photo and a name.',
+    material: 'Glass',
+    personalisation: ['name', 'photo'],
+    featured: true,
+  },
+  {
     id: 5,
     name: 'Wonderful Tote Bag',
     price: '€12.00',
@@ -215,6 +240,14 @@ const products = [
     description: 'A practical tote bag with a Merry Christmas design.',
   },
   {
+    id: 26,
+    name: 'Personalised Couple Tote Bag',
+    price: '€12.00',
+    category: 'Tote Bags',
+    image: personalisedCoupleToteBagPhoto,
+    description: 'A reusable tote bag with a personalised couple design.',
+  },
+  {
     id: 11,
     name: 'Christmas Hamper',
     price: '€49.90',
@@ -240,6 +273,7 @@ const products = [
 ]
 
 const christmasFeaturedProduct = products.find((product) => product.id === 17)
+const personalisedFeaturedProducts = products.filter((product) => product.featured)
 
 const reasons = [
   'Premium personalisation for meaningful gifting',
@@ -557,16 +591,16 @@ const categoryLabels = {
 
 const categoryCounts = {
   en: {
-    Cups: '3 designs',
-    Tumblers: '6 designs',
-    'Tote Bags': '5 designs',
+    Cups: '4 designs',
+    Tumblers: '7 designs',
+    'Tote Bags': '6 designs',
     'Gift Hampers': '2 bundles',
     'Mystery Books': '1 title',
   },
   de: {
-    Cups: '3 Designs',
-    Tumblers: '6 Designs',
-    'Tote Bags': '5 Designs',
+    Cups: '4 Designs',
+    Tumblers: '7 Designs',
+    'Tote Bags': '6 Designs',
     'Gift Hampers': '2 Sets',
     'Mystery Books': '1 Titel',
   },
@@ -596,17 +630,20 @@ const productLabels = {
   18: { en: 'Santa Dog Cup', de: 'Weihnachts-Hund-Tasse' },
   19: { en: 'Cute Cat Cup', de: 'Niedliche Katzen-Tasse' },
   20: { en: 'Hello Winter Cup', de: 'Hallo-Winter-Tasse' },
+  25: { en: 'Personalised Couple Mug', de: 'Personalisierte Paar-Tasse' },
   17: { en: 'Cute Christmas Dog Tumbler', de: 'Niedlicher Weihnachts-Hund-Trinkbecher' },
   12: { en: 'Christmas Santa Tumbler', de: 'Weihnachtsmann-Trinkbecher' },
   13: { en: 'Cute Christmas Cat Tumbler', de: 'Niedlicher Weihnachtskatzen-Trinkbecher' },
   14: { en: 'Hello Winter Tumbler', de: 'Hallo-Winter-Trinkbecher' },
   15: { en: 'Christmas Cookie Tumbler', de: 'Weihnachtsplätzchen-Trinkbecher' },
   16: { en: 'Christmas Charm Tumbler', de: 'Weihnachtszauber-Trinkbecher' },
+  27: { en: 'Personalised Couple Tumbler', de: 'Personalisierter Paar-Trinkbecher' },
   5: { en: 'Wonderful Tote Bag', de: 'Wunderschöne Stofftasche' },
   21: { en: 'Santa Dog Tote Bag', de: 'Weihnachts-Hund-Stofftasche' },
   22: { en: 'Holly Cat Tote Bag', de: 'Stechpalmen-Katzen-Stofftasche' },
   23: { en: 'Hello Winter Tote Bag', de: 'Hallo-Winter-Stofftasche' },
   24: { en: 'Merry Christmas Tote Bag', de: 'Frohe-Weihnachten-Stofftasche' },
+  26: { en: 'Personalised Couple Tote Bag', de: 'Personalisierte Paar-Stofftasche' },
   11: { en: 'Christmas Hamper', de: 'Weihnachtsgeschenkset' },
   10: { en: 'Mystery Book Pack', de: 'Überraschungsbuch-Paket' },
 }
@@ -638,6 +675,9 @@ const getPromoDiscountedPriceValue = (price, promoCode) => {
   return Math.round(getPriceValue(price) * 100 * (1 - discountPercent / 100)) / 100
 }
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
+const hasPersonalisation = (product, field) => Array.isArray(product.personalisation)
+  ? product.personalisation.includes(field)
+  : product.personalisation === field
 
 function App({ initialTab = 'Catalogue' }) {
   const [activeTab, setActiveTab] = useState(initialTab)
@@ -1301,6 +1341,31 @@ function App({ initialTab = 'Catalogue' }) {
             </div>
           </section>
 
+          <section className="personalised-featured" aria-labelledby="personalised-featured-title">
+            <h3 id="personalised-featured-title">
+              {language === 'de' ? 'Personalisierte Favoriten' : 'Personalised favourites'}
+            </h3>
+            <div className="personalised-feature-grid">
+              {personalisedFeaturedProducts.map((product) => (
+                <article key={product.id} className="personalised-feature-card">
+                  <button
+                    className="personalised-feature-open"
+                    type="button"
+                    onClick={() => openProductDetails(product)}
+                    aria-label={`${language === 'de' ? 'Optionen öffnen für' : 'Choose options for'} ${translateProductName(product)}`}
+                  >
+                    <img src={product.image} alt={translateProductName(product)} />
+                    <span className="personalised-feature-copy">
+                      <strong>{translateProductName(product)}</strong>
+                      <span>{language === 'de' ? 'Mit Foto und Namen personalisieren' : 'Personalise with a photo and name'}</span>
+                      <span className="personalised-feature-price">{product.price}</span>
+                    </span>
+                  </button>
+                </article>
+              ))}
+            </div>
+          </section>
+
           <div className="section-header" id="catalog-products">
             <div>
               <h3>{showBestsellers ? t('bestsellers') : selectedCategory === 'All' ? t('byCategory') : translateCategory(selectedCategory)}</h3>
@@ -1597,7 +1662,7 @@ function App({ initialTab = 'Catalogue' }) {
                 </p>
               )}
 
-              {selectedProduct.personalisation === 'name' && (
+              {hasPersonalisation(selectedProduct, 'name') && (
                 <label className="product-option-field">
                   Name to print
                   <input
@@ -1610,16 +1675,21 @@ function App({ initialTab = 'Catalogue' }) {
                 </label>
               )}
 
-              {selectedProduct.personalisation === 'photo' && (
-                <label className="product-option-field">
-                  Photo to print
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(event) => setPersonalisationPhoto(event.target.files?.[0] || null)}
-                    required
-                  />
-                </label>
+              {hasPersonalisation(selectedProduct, 'photo') && (
+                <>
+                  <label className="product-option-field">
+                    Photo to print
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(event) => setPersonalisationPhoto(event.target.files?.[0] || null)}
+                      required
+                    />
+                  </label>
+                  <p className="product-option-note">
+                    Your photo is not attached to checkout. Email it with your order number to contact@cattycreations.eu.
+                  </p>
+                </>
               )}
 
               {selectedProduct.asksGenre && (
@@ -1691,20 +1761,20 @@ function App({ initialTab = 'Catalogue' }) {
                   type="button"
                   disabled={
                     selectedProduct.soldOut ||
-                    (selectedProduct.personalisation === 'name' && !personalisationName.trim()) ||
-                    (selectedProduct.personalisation === 'photo' && !personalisationPhoto) ||
+                    (hasPersonalisation(selectedProduct, 'name') && !personalisationName.trim()) ||
+                    (hasPersonalisation(selectedProduct, 'photo') && !personalisationPhoto) ||
                     (selectedProduct.asksGenre && !mysteryGenre) ||
                     (selectedProduct.asksLanguage && !selectedProductLanguage)
                   }
                   onClick={() => {
-                    if (selectedProduct.personalisation === 'name' && !personalisationName.trim()) return
-                    if (selectedProduct.personalisation === 'photo' && !personalisationPhoto) return
+                    if (hasPersonalisation(selectedProduct, 'name') && !personalisationName.trim()) return
+                    if (hasPersonalisation(selectedProduct, 'photo') && !personalisationPhoto) return
                     if (selectedProduct.asksGenre && !mysteryGenre) return
                     if (selectedProduct.asksLanguage && !selectedProductLanguage) return
 
                     const options = []
-                    if (selectedProduct.personalisation === 'name') options.push(`Name: ${personalisationName.trim()}`)
-                    if (selectedProduct.personalisation === 'photo') options.push(`Photo: ${personalisationPhoto.name}`)
+                    if (hasPersonalisation(selectedProduct, 'name')) options.push(`Name: ${personalisationName.trim()}`)
+                    if (hasPersonalisation(selectedProduct, 'photo')) options.push(`Photo: ${personalisationPhoto.name}`)
                     if (selectedProduct.asksGenre) options.push(`Genre: ${mysteryGenre}`)
                     if (selectedProduct.asksLanguage) options.push(`Language: ${selectedProductLanguage}`)
 

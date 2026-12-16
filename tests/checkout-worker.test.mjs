@@ -39,6 +39,9 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
         { productId: 17, quantity: 1, options: [] },
         { productId: 5, quantity: 1, options: [] },
         { productId: 10, quantity: 1, options: [] },
+        { productId: 25, quantity: 1, options: ['Name: Alex', 'Photo: couple-photo.jpeg'] },
+        { productId: 26, quantity: 1, options: [] },
+        { productId: 27, quantity: 1, options: ['Name: Alex', 'Photo: couple-photo.jpeg'] },
       ],
     }),
   })
@@ -74,6 +77,9 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
     ['Cute Christmas Dog Tumbler', '2190', 'Material: Glass'],
     ['Tote Bag', '1200', null],
     ['Mystery Book Pack', '1850', null],
+    ['Personalised Couple Mug', '1690', 'Material: Premium Porcelain\nName: Alex\nPhoto: couple-photo.jpeg'],
+    ['Personalised Couple Tote Bag', '1200', null],
+    ['Personalised Couple Tumbler', '2190', 'Material: Glass\nName: Alex\nPhoto: couple-photo.jpeg'],
   ]
   expectedProducts.forEach(([name, amount, description], index) => {
     const lineItemIndex = index + 1
