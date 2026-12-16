@@ -559,65 +559,6 @@ button {
   line-height: 1.65;
 }
 
-.featured-product-choice {
-  margin-top: 22px;
-}
-
-.featured-product-choice-label {
-  margin: 0 0 10px;
-  color: var(--text);
-  font-weight: 700;
-}
-
-.featured-product-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.featured-product-option {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 10px;
-  padding: 9px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.6);
-  color: var(--text);
-  text-align: left;
-  font-size: 0.84rem;
-  font-weight: 700;
-  line-height: 1.2;
-  cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-}
-
-.featured-product-option:hover,
-.featured-product-option.selected {
-  border-color: var(--primary);
-  background: #fffaf6;
-  box-shadow: 0 5px 16px rgba(111, 48, 42, 0.1);
-}
-
-.featured-product-option:focus-visible {
-  outline: 3px solid var(--primary);
-  outline-offset: 3px;
-}
-
-.featured-product-option img {
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-  border-radius: 11px;
-  object-fit: cover;
-}
-
-.featured-product-option span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
 .featured-product-price {
   display: grid;
   grid-template-columns: 1fr;

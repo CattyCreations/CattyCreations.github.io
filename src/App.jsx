@@ -239,7 +239,7 @@ const products = [
   },
 ]
 
-const christmasFeaturedProducts = products.filter((product) => product.id === 17 || product.id === 13)
+const christmasFeaturedProduct = products.find((product) => product.id === 17)
 
 const reasons = [
   'Premium personalisation for meaningful gifting',
@@ -287,7 +287,6 @@ const pageCopy = {
     soldOut: 'Sold out',
     share: 'Share',
     viewProduct: 'View product',
-    chooseYourTumbler: 'Choose your Christmas tumbler',
     byCategory: 'By Category',
     bestsellers: 'Bestsellers',
     featureEyebrow: 'Why customers choose us',
@@ -328,7 +327,6 @@ const pageCopy = {
     soldOut: 'Ausverkauft',
     share: 'Teilen',
     viewProduct: 'Produkt ansehen',
-    chooseYourTumbler: 'Wähle deinen Weihnachtstrinkbecher',
     byCategory: 'Nach Kategorie',
     bestsellers: 'Bestseller',
     featureEyebrow: 'Warum Kundinnen und Kunden uns wählen',
@@ -664,7 +662,6 @@ function App({ initialTab = 'Catalogue' }) {
   const [isCheckingPayment, setIsCheckingPayment] = useState(false)
   const checkoutRequestStarted = useRef(false)
   const languageScrollPosition = useRef(null)
-  const [featuredProductId, setFeaturedProductId] = useState(christmasFeaturedProducts[0].id)
   const [selectedProduct, setSelectedProduct] = useState(null)
   const [personalisationName, setPersonalisationName] = useState('')
   const [personalisationPhoto, setPersonalisationPhoto] = useState(null)
@@ -679,9 +676,6 @@ function App({ initialTab = 'Catalogue' }) {
   const activePolicyCopy = activePolicy ? policyCopy[language][activePolicy] : null
   const translateProductName = (product) => productLabels[product.id]?.[language] ?? product.name
   const translateCategory = (category) => categoryLabels[language][category] ?? category
-  const christmasFeaturedProduct = christmasFeaturedProducts.find((product) => product.id === featuredProductId)
-    ?? christmasFeaturedProducts[0]
-
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
   const cartTotal = cartItems.reduce((total, item) => (
     total + (
@@ -1284,24 +1278,6 @@ function App({ initialTab = 'Catalogue' }) {
               <p className="eyebrow accent">🎄 {t('productTagChristmas')}</p>
               <h3>{translateProductName(christmasFeaturedProduct)}</h3>
               <p className="featured-product-intro">{christmasFeaturedProduct.description}</p>
-
-              <div className="featured-product-choice">
-                <p className="featured-product-choice-label">{t('chooseYourTumbler')}</p>
-                <div className="featured-product-options" role="group" aria-label={t('chooseYourTumbler')}>
-                  {christmasFeaturedProducts.map((product) => (
-                    <button
-                      key={product.id}
-                      className={featuredProductId === product.id ? 'featured-product-option selected' : 'featured-product-option'}
-                      type="button"
-                      aria-pressed={featuredProductId === product.id}
-                      onClick={() => setFeaturedProductId(product.id)}
-                    >
-                      <img src={product.image} alt="" />
-                      <span>{translateProductName(product)}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
 
               <div className="featured-product-price">
                 <strong>{formatEuro(getPriceValue(christmasFeaturedProduct.price))}</strong>
