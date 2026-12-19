@@ -95,12 +95,12 @@ const products = [
   {
     id: 25,
     name: 'Personalised Couple Mug',
-    price: '€21.90',
+    price: '€24.90',
     category: 'Cups',
     image: personalisedCoupleMugPhoto,
-    description: 'A custom couple mug personalised with your photo and a name.',
+    description: 'A custom couple mug personalised with your photo.',
     material: 'Premium Porcelain',
-    personalisation: ['name', 'photo'],
+    personalisation: ['photo', 'photoStyle'],
     featured: true,
   },
   {
@@ -193,9 +193,9 @@ const products = [
     price: '€24.90',
     category: 'Tumblers',
     image: personalisedCoupleTumblerPhoto,
-    description: 'A custom couple tumbler personalised with your photo and a name.',
+    description: 'A custom couple tumbler personalised with your photo.',
     material: 'Glass',
-    personalisation: ['name', 'photo'],
+    personalisation: ['photo', 'photoStyle'],
     featured: true,
   },
   {
@@ -705,8 +705,8 @@ function App({ initialTab = 'Catalogue' }) {
   const checkoutRequestStarted = useRef(false)
   const languageScrollPosition = useRef(null)
   const [selectedProduct, setSelectedProduct] = useState(null)
-  const [personalisationName, setPersonalisationName] = useState('')
   const [personalisationPhoto, setPersonalisationPhoto] = useState(null)
+  const [personalisationPhotoStyle, setPersonalisationPhotoStyle] = useState('')
   const [isUploadingPersonalisationPhoto, setIsUploadingPersonalisationPhoto] = useState(false)
   const [personalisationPhotoError, setPersonalisationPhotoError] = useState('')
   const [mysteryGenre, setMysteryGenre] = useState('')
@@ -955,8 +955,8 @@ function App({ initialTab = 'Catalogue' }) {
   const openProductDetails = (product) => {
     window.history.pushState({}, '', `${window.location.pathname}${window.location.search}#product-${product.id}`)
     photoUploadRequest.current += 1
-    setPersonalisationName('')
     setPersonalisationPhoto(null)
+    setPersonalisationPhotoStyle('')
     setIsUploadingPersonalisationPhoto(false)
     setPersonalisationPhotoError('')
     setMysteryGenre('')
@@ -972,8 +972,8 @@ function App({ initialTab = 'Catalogue' }) {
     }
     photoUploadRequest.current += 1
     setSelectedProduct(null)
-    setPersonalisationName('')
     setPersonalisationPhoto(null)
+    setPersonalisationPhotoStyle('')
     setIsUploadingPersonalisationPhoto(false)
     setPersonalisationPhotoError('')
     setMysteryGenre('')
@@ -994,8 +994,8 @@ function App({ initialTab = 'Catalogue' }) {
       setActiveTab('Catalogue')
       setSelectedCategory(product.category)
       setShowBestsellers(false)
-      setPersonalisationName('')
       setPersonalisationPhoto(null)
+      setPersonalisationPhotoStyle('')
       setIsUploadingPersonalisationPhoto(false)
       setPersonalisationPhotoError('')
       setMysteryGenre('')
@@ -1740,20 +1740,6 @@ function App({ initialTab = 'Catalogue' }) {
                 </p>
               )}
 
-              {hasPersonalisation(selectedProduct, 'name') && (
-                <label className="product-option-field">
-                  Name to print
-                  <input
-                    type="text"
-                    value={personalisationName}
-                    onChange={(event) => setPersonalisationName(event.target.value)}
-                    placeholder="Enter the name"
-                    maxLength={80}
-                    required
-                  />
-                </label>
-              )}
-
               {hasPersonalisation(selectedProduct, 'photo') && (
                 <>
                   <label className="product-option-field">
@@ -1787,6 +1773,21 @@ function App({ initialTab = 'Catalogue' }) {
                   )}
                   {personalisationPhotoError && <p className="product-option-error" role="alert">{personalisationPhotoError}</p>}
                 </>
+              )}
+
+              {hasPersonalisation(selectedProduct, 'photoStyle') && (
+                <label className="product-option-field">
+                  Photo style
+                  <select
+                    value={personalisationPhotoStyle}
+                    onChange={(event) => setPersonalisationPhotoStyle(event.target.value)}
+                    required
+                  >
+                    <option value="">Select</option>
+                    <option value="Animated">Animated</option>
+                    <option value="As it is">As it is</option>
+                  </select>
+                </label>
               )}
 
               {selectedProduct.asksGenre && (
@@ -1858,21 +1859,21 @@ function App({ initialTab = 'Catalogue' }) {
                   type="button"
                   disabled={
                     selectedProduct.soldOut ||
-                    (hasPersonalisation(selectedProduct, 'name') && !personalisationName.trim()) ||
                     (hasPersonalisation(selectedProduct, 'photo') && !personalisationPhoto?.photoKey) ||
+                    (hasPersonalisation(selectedProduct, 'photoStyle') && !personalisationPhotoStyle) ||
                     isUploadingPersonalisationPhoto ||
                     (selectedProduct.asksGenre && !mysteryGenre) ||
                     (selectedProduct.asksLanguage && !selectedProductLanguage)
                   }
                   onClick={() => {
-                    if (hasPersonalisation(selectedProduct, 'name') && !personalisationName.trim()) return
                     if (hasPersonalisation(selectedProduct, 'photo') && !personalisationPhoto?.photoKey) return
+                    if (hasPersonalisation(selectedProduct, 'photoStyle') && !personalisationPhotoStyle) return
                     if (selectedProduct.asksGenre && !mysteryGenre) return
                     if (selectedProduct.asksLanguage && !selectedProductLanguage) return
 
                     const options = []
-                    if (hasPersonalisation(selectedProduct, 'name')) options.push(`Name: ${personalisationName.trim()}`)
                     if (hasPersonalisation(selectedProduct, 'photo')) options.push(`Photo: ${personalisationPhoto.name}`)
+                    if (hasPersonalisation(selectedProduct, 'photoStyle')) options.push(`Photo style: ${personalisationPhotoStyle}`)
                     if (selectedProduct.asksGenre) options.push(`Genre: ${mysteryGenre}`)
                     if (selectedProduct.asksLanguage) options.push(`Language: ${selectedProductLanguage}`)
 
