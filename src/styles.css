@@ -512,15 +512,12 @@ button {
 
 .featured-product-gallery {
   min-width: 0;
-  display: grid;
-  grid-template-rows: 480px auto;
-  gap: 12px;
 }
 
 .featured-product-main-image {
   position: relative;
   height: 100%;
-  min-height: 0;
+  min-height: 480px;
   overflow: hidden;
   border-radius: 24px;
   background: #eadfd5;
@@ -1854,10 +1851,6 @@ button {
     min-height: 380px;
   }
 
-  .featured-product-gallery {
-    grid-template-rows: 380px auto;
-  }
-
   .product-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2038,10 +2031,6 @@ button {
 
   .featured-product-main-image {
     min-height: 340px;
-  }
-
-  .featured-product-gallery {
-    grid-template-rows: 340px auto;
   }
 
   .featured-product-details {

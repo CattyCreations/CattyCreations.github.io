@@ -275,7 +275,6 @@ const products = [
 const mainFeaturedProducts = products.filter((product) => (
   product.featured && [25, 27].includes(product.id)
 ))
-const defaultMainFeaturedProduct = mainFeaturedProducts.find((product) => product.id === 27)
 
 const reasons = [
   'Premium personalisation for meaningful gifting',
@@ -1299,10 +1298,10 @@ function App({ initialTab = 'Catalogue' }) {
               <button
                 className="product-card large-card hero-product-button"
                 type="button"
-                aria-label={language === 'de' ? 'Personalisierten Paar-Trinkbecher gestalten' : 'Personalise the couple tumbler'}
-                onClick={() => openProductDetails(defaultMainFeaturedProduct)}
+                aria-label={language === 'de' ? 'Personalisierte Paar-Tasse gestalten' : 'Personalise the couple mug'}
+                onClick={() => openProductDetails(mainFeaturedProducts.find((product) => product.id === 25))}
               >
-                <img src={personalisedCoupleTumblerPhoto} alt="" />
+                <img src={personalisedCoupleMugPhoto} alt="" />
               </button>
               <div className="mini-stack">
                 <button
@@ -1416,6 +1415,20 @@ function App({ initialTab = 'Catalogue' }) {
                 <img src={mainFeaturedProduct.image} alt={translateProductName(mainFeaturedProduct)} />
                 <span className="featured-product-badge">{translateProductName(mainFeaturedProduct)}</span>
               </div>
+            </div>
+
+            <div className="featured-product-details">
+              <p className="eyebrow accent">
+                {language === 'de' ? '✨ Mit Ihrem Foto personalisieren' : '✨ Personalise with your photo'}
+              </p>
+              <h3>{translateProductName(mainFeaturedProduct)}</h3>
+              <p className="featured-product-intro">{mainFeaturedProduct.description}</p>
+
+              <div className="featured-product-price">
+                <strong>{formatEuro(getPriceValue(mainFeaturedProduct.price))}</strong>
+                <small>{t('taxes')}</small>
+              </div>
+
               <div className="featured-product-thumbnails" role="group" aria-label="Choose personalised product">
                 {mainFeaturedProducts.map((product) => (
                   <button
@@ -1430,19 +1443,6 @@ function App({ initialTab = 'Catalogue' }) {
                     <span>{translateProductName(product)}</span>
                   </button>
                 ))}
-              </div>
-            </div>
-
-            <div className="featured-product-details">
-              <p className="eyebrow accent">
-                {language === 'de' ? '✨ Mit Ihrem Foto personalisieren' : '✨ Personalise with your photo'}
-              </p>
-              <h3>{translateProductName(mainFeaturedProduct)}</h3>
-              <p className="featured-product-intro">{mainFeaturedProduct.description}</p>
-
-              <div className="featured-product-price">
-                <strong>{formatEuro(getPriceValue(mainFeaturedProduct.price))}</strong>
-                <small>{t('taxes')}</small>
               </div>
 
               <button
