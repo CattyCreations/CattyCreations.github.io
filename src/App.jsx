@@ -272,10 +272,10 @@ const products = [
   },
 ]
 
-const mainFeaturedProduct = products.find((product) => product.id === 27)
-const personalisedFeaturedProducts = products.filter(
-  (product) => product.featured && product.id !== mainFeaturedProduct.id
-)
+const mainFeaturedProducts = products.filter((product) => (
+  product.featured && [25, 27].includes(product.id)
+))
+const defaultMainFeaturedProduct = mainFeaturedProducts.find((product) => product.id === 27)
 
 const reasons = [
   'Premium personalisation for meaningful gifting',
@@ -705,6 +705,7 @@ function App({ initialTab = 'Catalogue' }) {
   const checkoutRequestStarted = useRef(false)
   const languageScrollPosition = useRef(null)
   const [selectedProduct, setSelectedProduct] = useState(null)
+  const [mainFeaturedProductId, setMainFeaturedProductId] = useState(27)
   const [personalisationPhoto, setPersonalisationPhoto] = useState(null)
   const [personalisationPhotoStyle, setPersonalisationPhotoStyle] = useState('')
   const [isUploadingPersonalisationPhoto, setIsUploadingPersonalisationPhoto] = useState(false)
@@ -1299,7 +1300,7 @@ function App({ initialTab = 'Catalogue' }) {
                 className="product-card large-card hero-product-button"
                 type="button"
                 aria-label={language === 'de' ? 'Personalisierten Paar-Trinkbecher gestalten' : 'Personalise the couple tumbler'}
-                onClick={() => openProductDetails(mainFeaturedProduct)}
+                onClick={() => openProductDetails(defaultMainFeaturedProduct)}
               >
                 <img src={personalisedCoupleTumblerPhoto} alt="" />
               </button>
@@ -1404,11 +1405,31 @@ function App({ initialTab = 'Catalogue' }) {
         )}
 
         {activeTab === 'Catalogue' && <section id="catalog" className="catalog-section">
+          {(() => {
+            const mainFeaturedProduct = mainFeaturedProducts.find(
+              (product) => product.id === mainFeaturedProductId
+            ) ?? mainFeaturedProducts[0]
+            return (
           <section className="featured-product" id="featured-product">
             <div className="featured-product-gallery">
               <div className="featured-product-main-image">
                 <img src={mainFeaturedProduct.image} alt={translateProductName(mainFeaturedProduct)} />
                 <span className="featured-product-badge">{translateProductName(mainFeaturedProduct)}</span>
+              </div>
+              <div className="featured-product-thumbnails" role="group" aria-label="Choose personalised product">
+                {mainFeaturedProducts.map((product) => (
+                  <button
+                    key={product.id}
+                    className={product.id === mainFeaturedProductId ? 'active' : ''}
+                    type="button"
+                    aria-label={`${language === 'de' ? 'Anzeigen' : 'Show'} ${translateProductName(product)}`}
+                    aria-pressed={product.id === mainFeaturedProductId}
+                    onClick={() => setMainFeaturedProductId(product.id)}
+                  >
+                    <img src={product.image} alt="" />
+                    <span>{translateProductName(product)}</span>
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -1439,31 +1460,8 @@ function App({ initialTab = 'Catalogue' }) {
               </button>
             </div>
           </section>
-
-          <section className="personalised-featured" aria-labelledby="personalised-featured-title">
-            <h3 id="personalised-featured-title">
-              {language === 'de' ? 'Personalisierte Favoriten' : 'Personalised favourites'}
-            </h3>
-            <div className="personalised-feature-grid">
-              {personalisedFeaturedProducts.map((product) => (
-                <article key={product.id} className="personalised-feature-card">
-                  <button
-                    className="personalised-feature-open"
-                    type="button"
-                    onClick={() => openProductDetails(product)}
-                    aria-label={`${language === 'de' ? 'Optionen öffnen für' : 'Choose options for'} ${translateProductName(product)}`}
-                  >
-                    <img src={product.image} alt={translateProductName(product)} />
-                    <span className="personalised-feature-copy">
-                      <strong>{translateProductName(product)}</strong>
-                      <span>{language === 'de' ? 'Mit Ihrem Foto personalisieren' : 'Personalise with your photo'}</span>
-                      <span className="personalised-feature-price">{product.price}</span>
-                    </span>
-                  </button>
-                </article>
-              ))}
-            </div>
-          </section>
+            )
+          })()}
 
           <div className="section-header" id="catalog-products">
             <div>
