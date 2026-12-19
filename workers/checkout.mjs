@@ -35,12 +35,10 @@ const promoCodeDiscountPercents = new Map([
   ['CHRISTMAS', 10],
 ])
 
-const euCountries = [
-  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR',
-  'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK',
-  'SI', 'ES', 'SE',
-]
+const shippingCountries = ['DE', 'IT', 'NL']
 const maximumPhotoSize = 5 * 1024 * 1024
+const minimumPhotoWidth = 1500
+const minimumPhotoHeight = 1500
 const photoRetentionMilliseconds = 30 * 24 * 60 * 60 * 1000
 const photoKeyPattern = /^personalisation\/[a-f0-9]{32}\.(?:jpg|png|webp)$/
 const photoTokenPattern = /^[a-f0-9]{64}$/
@@ -200,6 +198,88 @@ function getPhotoContentType(bytes) {
   return null
 }
 
+function getPhotoDimensions(bytes, contentType) {
+  if (contentType.extension === 'png') {
+    if (bytes.length < 24) return null
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    return { width: view.getUint32(16), height: view.getUint32(20) }
+  }
+
+  if (contentType.extension === 'jpg') {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    for (let index = 2; index + 9 < bytes.length;) {
+      if (bytes[index] !== 0xff) {
+        index += 1
+        continue
+      }
+      const marker = bytes[index + 1]
+      if (marker === 0xd8 || marker === 0xd9) {
+        index += 2
+        continue
+      }
+      if (marker === 0xda) break
+      if (marker === 0xd9) break
+      if (
+        marker === 0xc0 ||
+        marker === 0xc1 ||
+        marker === 0xc2 ||
+        marker === 0xc3 ||
+        marker === 0xc5 ||
+        marker === 0xc6 ||
+        marker === 0xc7 ||
+        marker === 0xc9 ||
+        marker === 0xca ||
+        marker === 0xcb ||
+        marker === 0xcd ||
+        marker === 0xce ||
+        marker === 0xcf
+      ) {
+        const segmentLength = view.getUint16(index + 2)
+        if (segmentLength < 7 || index + 2 + segmentLength > bytes.length) return null
+        return { height: view.getUint16(index + 5), width: view.getUint16(index + 7) }
+      }
+      if (index + 4 > bytes.length) return null
+      const segmentLength = view.getUint16(index + 2)
+      if (segmentLength < 2) return null
+      index += 2 + segmentLength
+    }
+    return null
+  }
+
+  if (contentType.extension === 'webp') {
+    if (bytes.length < 30) return null
+    let offset = 12
+    while (offset + 8 <= bytes.length) {
+      const chunkType = String.fromCharCode(...bytes.slice(offset, offset + 4))
+      const chunkSize = new DataView(bytes.buffer, bytes.byteOffset + offset + 4, 4).getUint32(0, true)
+      const payloadOffset = offset + 8
+      if (chunkType === 'VP8X' && chunkSize >= 10 && payloadOffset + 10 <= bytes.length) {
+        const width = 1 + bytes[payloadOffset + 4] + (bytes[payloadOffset + 5] << 8) + (bytes[payloadOffset + 6] << 16)
+        const height = 1 + bytes[payloadOffset + 7] + (bytes[payloadOffset + 8] << 8) + (bytes[payloadOffset + 9] << 16)
+        return { width, height }
+      }
+      if (chunkType === 'VP8 ' && chunkSize >= 10 && payloadOffset + 10 <= bytes.length) {
+        if (bytes[payloadOffset + 3] !== 0x9d || bytes[payloadOffset + 4] !== 0x01 || bytes[payloadOffset + 5] !== 0x2a) {
+          offset += 8 + chunkSize + (chunkSize % 2)
+          continue
+        }
+        const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+        const width = view.getUint16(payloadOffset + 6, true) & 0x3fff
+        const height = view.getUint16(payloadOffset + 8, true) & 0x3fff
+        return { width, height }
+      }
+      if (chunkType === 'VP8L' && chunkSize >= 5 && payloadOffset + 5 <= bytes.length) {
+        const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+        const bits = view.getUint32(payloadOffset + 1, true)
+        return { width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 }
+      }
+      offset += 8 + chunkSize + (chunkSize % 2)
+    }
+  }
+
+  return null
+}
+
 async function uploadPersonalisationPhoto(request, env, origin) {
   const bucket = requirePhotoBucket(env)
   const contentLength = Number(request.headers.get('Content-Length'))
@@ -226,6 +306,19 @@ async function uploadPersonalisationPhoto(request, env, origin) {
   const contentType = getPhotoContentType(signature)
   if (!contentType) {
     throw new CheckoutError(415, 'Use a JPEG, PNG, or WebP image.')
+  }
+
+  const imageBytes = new Uint8Array(await file.arrayBuffer())
+  const dimensions = getPhotoDimensions(imageBytes, contentType)
+  if (
+    !dimensions ||
+    dimensions.width < minimumPhotoWidth ||
+    dimensions.height < minimumPhotoHeight
+  ) {
+    throw new CheckoutError(
+      422,
+      'Please upload a high-resolution photo of at least 1500 × 1500 pixels.'
+    )
   }
 
   const photoKey = `personalisation/${randomHex(16)}.${contentType.extension}`
@@ -372,8 +465,8 @@ async function createCheckoutSession(request, env, origin) {
   params.set('cancel_url', `${origin}/?checkout=cancel`)
   params.set('billing_address_collection', 'required')
   params.set('metadata[storefront]', 'catty-creations')
-  params.set('shipping_address_collection[allowed_countries][0]', euCountries[0])
-  euCountries.slice(1).forEach((country, index) => {
+  params.set('shipping_address_collection[allowed_countries][0]', shippingCountries[0])
+  shippingCountries.slice(1).forEach((country, index) => {
     params.set(`shipping_address_collection[allowed_countries][${index + 1}]`, country)
   })
   params.set('phone_number_collection[enabled]', 'true')

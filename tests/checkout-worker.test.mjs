@@ -100,7 +100,12 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
     'Material: Premium Porcelain\nPersonalisation: Ada'
   )
   assert.equal(params.get('shipping_options[0][shipping_rate]'), 'shr_test_example')
-  assert.equal(params.get('shipping_address_collection[allowed_countries][0]'), 'AT')
+  assert.deepEqual(
+    [...params.entries()]
+      .filter(([key]) => key.startsWith('shipping_address_collection[allowed_countries]['))
+      .map(([, country]) => country),
+    ['DE', 'IT', 'NL']
+  )
   assert.equal(params.get('metadata[storefront]'), 'catty-creations')
   const expectedProducts = [
     ['Cute Cat Cup', '1690', 'Material: Premium Porcelain'],
@@ -133,7 +138,8 @@ test('personalisation photos are stored privately and linked to the paid order',
   const workerEnv = { ...env, PERSONALISATION_PHOTOS: photoBucket }
   const imageBytes = new Uint8Array([
     0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
-    0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+    0x00, 0x00, 0x05, 0xdc, 0x00, 0x00, 0x05, 0xdc,
   ])
   const form = new FormData()
   form.append('photo', new File([imageBytes], 'my photo.png', { type: 'image/png' }))
@@ -207,6 +213,25 @@ test('personalisation photo upload rejects files without a supported image signa
 
   assert.equal(response.status, 415)
   assert.equal(result.error, 'Use a JPEG, PNG, or WebP image.')
+})
+
+test('personalisation photo upload rejects images below 1500 by 1500 pixels', async () => {
+  const photoBucket = createPhotoBucket()
+  const imageBytes = new Uint8Array([
+    0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+    0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+    0x00, 0x00, 0x05, 0x9f, 0x00, 0x00, 0x05, 0x9f,
+  ])
+  const form = new FormData()
+  form.append('photo', new File([imageBytes], 'small.png', { type: 'image/png' }))
+  const response = await checkoutWorker.fetch(new Request(
+    'https://checkout-api.example/api/personalisation-photos',
+    { method: 'POST', headers: { Origin: env.ALLOWED_ORIGIN }, body: form }
+  ), { ...env, PERSONALISATION_PHOTOS: photoBucket })
+  const result = await response.json()
+
+  assert.equal(response.status, 422)
+  assert.equal(result.error, 'Please upload a high-resolution photo of at least 1500 × 1500 pixels.')
   assert.equal(photoBucket.objects.size, 0)
 })
 

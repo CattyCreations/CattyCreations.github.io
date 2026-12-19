@@ -1024,6 +1024,27 @@ function App({ initialTab = 'Catalogue' }) {
       return
     }
 
+    try {
+      const bitmap = await createImageBitmap(file)
+      const isHighResolution = bitmap.width >= 1500 && bitmap.height >= 1500
+      bitmap.close()
+      if (!isHighResolution) {
+        setPersonalisationPhotoError(
+          language === 'de'
+            ? 'Bitte laden Sie ein Foto mit mindestens 1500 × 1500 Pixeln hoch.'
+            : 'Please upload a high-resolution photo of at least 1500 × 1500 pixels.'
+        )
+        return
+      }
+    } catch {
+      setPersonalisationPhotoError(
+        language === 'de'
+          ? 'Dieses Foto konnte nicht geprüft werden. Bitte versuchen Sie eine JPEG-, PNG- oder WebP-Datei.'
+          : 'We could not check this photo. Please try a JPEG, PNG, or WebP file.'
+      )
+      return
+    }
+
     setIsUploadingPersonalisationPhoto(true)
     try {
       const formData = new FormData()
