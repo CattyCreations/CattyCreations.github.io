@@ -1438,7 +1438,7 @@ function App({ initialTab = 'Catalogue' }) {
                     onClick={() => setMainFeaturedProductId(product.id)}
                   >
                     <img src={product.image} alt="" />
-                    <span>{product.id === 25 ? 'Mug' : 'Tumbler'}</span>
+                    <span>{product.id === 25 ? 'Couple Mug' : 'Couple Tumbler'}</span>
                   </button>
                 ))}
               </div>
