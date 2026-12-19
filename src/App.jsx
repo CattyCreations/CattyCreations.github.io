@@ -272,7 +272,7 @@ const products = [
   },
 ]
 
-const mainFeaturedProduct = products.find((product) => product.id === 25)
+const mainFeaturedProduct = products.find((product) => product.id === 27)
 const personalisedFeaturedProducts = products.filter(
   (product) => product.featured && product.id !== mainFeaturedProduct.id
 )
@@ -1277,10 +1277,10 @@ function App({ initialTab = 'Catalogue' }) {
               <button
                 className="product-card large-card hero-product-button"
                 type="button"
-                aria-label={language === 'de' ? 'Personalisierten Paarbecher gestalten' : 'Personalise the couple mug'}
+                aria-label={language === 'de' ? 'Personalisierten Paar-Trinkbecher gestalten' : 'Personalise the couple tumbler'}
                 onClick={() => openProductDetails(mainFeaturedProduct)}
               >
-                <img src={personalisedCoupleMugPhoto} alt="" />
+                <img src={personalisedCoupleTumblerPhoto} alt="" />
               </button>
               <div className="mini-stack">
                 <button
@@ -1393,7 +1393,7 @@ function App({ initialTab = 'Catalogue' }) {
 
             <div className="featured-product-details">
               <p className="eyebrow accent">
-                {language === 'de' ? '✨ Mit Foto und Namen personalisieren' : '✨ Personalise with your photo and name'}
+                {language === 'de' ? '✨ Mit Ihrem Foto personalisieren' : '✨ Personalise with your photo'}
               </p>
               <h3>{translateProductName(mainFeaturedProduct)}</h3>
               <p className="featured-product-intro">{mainFeaturedProduct.description}</p>
@@ -1435,7 +1435,7 @@ function App({ initialTab = 'Catalogue' }) {
                     <img src={product.image} alt={translateProductName(product)} />
                     <span className="personalised-feature-copy">
                       <strong>{translateProductName(product)}</strong>
-                      <span>{language === 'de' ? 'Mit Foto und Namen personalisieren' : 'Personalise with a photo and name'}</span>
+                      <span>{language === 'de' ? 'Mit Ihrem Foto personalisieren' : 'Personalise with your photo'}</span>
                       <span className="personalised-feature-price">{product.price}</span>
                     </span>
                   </button>
@@ -1785,7 +1785,7 @@ function App({ initialTab = 'Catalogue' }) {
                   >
                     <option value="">Select</option>
                     <option value="Animated">Animated</option>
-                    <option value="As it is">As it is</option>
+                    <option value="Original cutout">Original cutout</option>
                   </select>
                 </label>
               )}
