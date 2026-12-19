@@ -1775,6 +1775,11 @@ function App({ initialTab = 'Catalogue' }) {
                   </label>
                   <p className="product-option-note">
                     {language === 'de'
+                      ? 'Mindestauflösung: 1500 × 1500 Pixel.'
+                      : 'Minimum resolution: 1500 × 1500 pixels.'}
+                  </p>
+                  <p className="product-option-note">
+                    {language === 'de'
                       ? 'Das Foto wird privat gespeichert, mit Ihrer Bestellung verknüpft und nach 30 Tagen gelöscht.'
                       : 'Your photo is stored privately, linked to your order, and deleted after 30 days.'}
                   </p>
