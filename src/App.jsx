@@ -1418,11 +1418,9 @@ function App({ initialTab = 'Catalogue' }) {
             </div>
 
             <div className="featured-product-details">
-              <p className="eyebrow accent">
-                {language === 'de' ? '✨ Mit Ihrem Foto personalisieren' : '✨ Personalise with your photo'}
-              </p>
-              <h3>{translateProductName(mainFeaturedProduct)}</h3>
-              <p className="featured-product-intro">{mainFeaturedProduct.description}</p>
+              <h3>
+                {language === 'de' ? 'Mit Ihrem Foto personalisieren' : 'Personalise with your photo'}
+              </h3>
 
               <div className="featured-product-price">
                 <strong>{formatEuro(getPriceValue(mainFeaturedProduct.price))}</strong>
@@ -1440,7 +1438,7 @@ function App({ initialTab = 'Catalogue' }) {
                     onClick={() => setMainFeaturedProductId(product.id)}
                   >
                     <img src={product.image} alt="" />
-                    <span>{translateProductName(product)}</span>
+                    <span>{product.id === 25 ? 'Mug' : 'Tumbler'}</span>
                   </button>
                 ))}
               </div>
