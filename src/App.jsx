@@ -283,16 +283,14 @@ const reasons = [
   'Curated book selections',
 ]
 
-const tabs = ['Catalogue', 'Fulfillment Services']
+const tabs = ['Catalogue']
 const productFilters = ['All', 'Cups', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
 const tabLabels = {
   en: {
     Catalogue: 'Catalogue',
-    'Fulfillment Services': 'Fulfillment Services',
   },
   de: {
     Catalogue: 'Katalog',
-    'Fulfillment Services': 'Fulfillment-Dienstleistungen',
   },
 }
 const pageCopy = {
@@ -300,24 +298,7 @@ const pageCopy = {
     search: 'Search',
     cart: 'Cart',
     heroCatalogue: 'Personalised cups, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.',
-    heroFulfillment: 'We handle manufacturing, packing, delivery, and EU packaging EPR representation—while you keep full control of your brand and products.',
     heroCatalogueCta: 'Shop the collection',
-    heroFulfillmentCta: 'See service details',
-    sellerTitle: 'Bring your non-EU business to EU customers',
-    sellerText: 'We help businesses based outside the EU sell to customers across the EU. We coordinate manufacturing, packing, and delivery, and act as your legal representative for EU packaging EPR requirements. You keep control of your brand and the products sold to your customers.',
-    sellerSupport: 'Fulfillment, clearly',
-    sellerWho: 'Who it’s for',
-    sellerWhoText: 'Businesses based outside the EU that want to reach EU customers while selling under their own brand.',
-    sellerIncluded: 'What’s included',
-    sellerMinimum: 'Minimums & turnaround',
-    sellerNoMinimum: 'No minimum order.',
-    sellerTurnaround: 'Typical turnaround is 3–4 days. We’ll confirm the schedule and delivery timing for your project.',
-    sellerAskProject: 'Ask about your project',
-    sellerInquiryNote: 'Tell us about your products, brand, target EU countries, and ideal launch date.',
-    sellerProducts: 'Products We Cover',
-    sellerExclusions: 'Products Not Included in Fulfillment Services',
-    cosmetic: 'Cosmetic items',
-    consumables: 'Consumable goods',
     taxes: 'Taxes included. Shipping calculated at checkout.',
     soldOut: 'Sold out',
     share: 'Share',
@@ -340,24 +321,7 @@ const pageCopy = {
     search: 'Suchen',
     cart: 'Warenkorb',
     heroCatalogue: 'Personalisierte Tassen, individuelle Stofftaschen, sorgfältig zusammengestellte Geschenksets und literarische Schätze – hochwertig, persönlich und perfekt zum Verschenken.',
-    heroFulfillment: 'Wir übernehmen Herstellung, Verpackung, Lieferung und EU-Verpackungs-EPR-Repräsentation – Sie behalten die volle Kontrolle über Ihre Marke und Produkte.',
     heroCatalogueCta: 'Kollektion entdecken',
-    heroFulfillmentCta: 'Dienstleistungen ansehen',
-    sellerTitle: 'Bringen Sie Ihr Unternehmen außerhalb der EU zu EU-Kundinnen und Kunden',
-    sellerText: 'Wir helfen Unternehmen außerhalb der EU dabei, Kunden in der EU zu erreichen. Wir koordinieren Herstellung, Verpackung und Lieferung und vertreten Ihr Unternehmen bei den Anforderungen der EU-Verpackungs-EPR. Sie behalten die Kontrolle über Ihre Marke und die Produkte, die Sie Ihren Kunden anbieten.',
-    sellerSupport: 'Fulfillment – klar erklärt',
-    sellerWho: 'Für wen',
-    sellerWhoText: 'Unternehmen außerhalb der EU, die EU-Kundinnen und Kunden erreichen möchten und unter ihrer eigenen Marke verkaufen.',
-    sellerIncluded: 'Was enthalten ist',
-    sellerMinimum: 'Mindestmengen & Durchlaufzeit',
-    sellerNoMinimum: 'Keine Mindestbestellmenge.',
-    sellerTurnaround: 'Die typische Durchlaufzeit beträgt 3–4 Tage. Wir bestätigen den Zeitplan und die Lieferzeit für Ihr Projekt.',
-    sellerAskProject: 'Fragen Sie nach Ihrem Projekt',
-    sellerInquiryNote: 'Erzählen Sie uns von Ihren Produkten, Ihrer Marke, den gewünschten EU-Ländern und Ihrem Wunschtermin für den Marktstart.',
-    sellerProducts: 'Produkte, die wir abdecken',
-    sellerExclusions: 'Produkte, die nicht im Fulfillment-Service enthalten sind',
-    cosmetic: 'Kosmetikartikel',
-    consumables: 'Verbrauchsgüter',
     taxes: 'Inklusive Steuern. Versandkosten werden an der Kasse berechnet.',
     soldOut: 'Ausverkauft',
     share: 'Teilen',
@@ -649,22 +613,6 @@ const productLabels = {
   10: { en: 'Mystery Book Pack', de: 'Überraschungsbuch-Paket' },
 }
 
-const sellerBenefitCopy = {
-  en: [
-    'EU market-entry support for small businesses based outside the EU',
-    'Manufacturing, packing, and delivery coordinated for your products',
-    'Legal representation for EU packaging EPR requirements',
-    'Keep full control of your brand, designs, and product choices',
-    'Pre-shipment checks for print quality and order accuracy',
-  ],
-  de: [
-    'Unterstützung beim Markteintritt in die EU für kleine Unternehmen außerhalb der EU',
-    'Koordinierung von Herstellung, Verpackung und Lieferung Ihrer Produkte',
-    'Rechtliche Vertretung für Anforderungen der EU-Verpackungs-EPR',
-    'Volle Kontrolle über Marke, Designs und Produktauswahl',
-    'Kontrollen vor dem Versand für Druckqualität und Bestellgenauigkeit',
-  ],
-}
 const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
 const promoCodeDiscountPercents = new Map([
@@ -910,11 +858,9 @@ function App({ initialTab = 'Catalogue' }) {
     () => ({
       en: {
         Catalogue: 'Personalised gifts, thoughtful bundles & good books.',
-        'Fulfillment Services': 'Your route into the EU market as a business based outside the EU.',
       },
       de: {
         Catalogue: 'Personalisierte Geschenke, durchdachte Sets & gute Bücher.',
-        'Fulfillment Services': 'Ihr Weg in den EU-Markt als Unternehmen außerhalb der EU.',
       },
     }),
     []
@@ -939,10 +885,6 @@ function App({ initialTab = 'Catalogue' }) {
     window.requestAnimationFrame(() => {
       document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     })
-  }
-
-  const scrollToFulfillmentDetails = () => {
-    document.getElementById('fulfillment-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   const browseCategory = (category) => {
@@ -1216,12 +1158,6 @@ function App({ initialTab = 'Catalogue' }) {
         <nav className="main-nav" aria-label="Main navigation">
           {tabs.map((tab) => {
             const className = activeTab === tab ? 'nav-item active' : 'nav-item'
-            if (tab === 'Fulfillment Services') {
-              return <a key={tab} className={className} href="/fulfillment-services/">{tabLabels[language][tab]}</a>
-            }
-            if (initialTab === 'Fulfillment Services') {
-              return <a key={tab} className={className} href="/">{tabLabels[language][tab]}</a>
-            }
             return (
               <button
                 key={tab}
@@ -1271,23 +1207,17 @@ function App({ initialTab = 'Catalogue' }) {
       </header>
 
       <main>
-        <section className={activeTab === 'Fulfillment Services' ? 'hero seller-hero' : 'hero'}>
+        <section className="hero">
           <div className="hero-copy">
             <h2>{markets[language][activeTab]}</h2>
-            <p className="subtext">
-              {activeTab === 'Fulfillment Services'
-                ? t('heroFulfillment')
-                : t('heroCatalogue')}
-            </p>
+            <p className="subtext">{t('heroCatalogue')}</p>
             <div className="cta-row">
               <button
                 className="primary-button large"
                 type="button"
-                onClick={activeTab === 'Fulfillment Services' ? scrollToFulfillmentDetails : scrollToCatalog}
+                onClick={scrollToCatalog}
               >
-                {activeTab === 'Fulfillment Services'
-                  ? t('heroFulfillmentCta')
-                  : t('heroCatalogueCta')}
+                {t('heroCatalogueCta')}
               </button>
             </div>
 
@@ -1324,84 +1254,6 @@ function App({ initialTab = 'Catalogue' }) {
             </div>
           )}
         </section>
-
-        {activeTab === 'Fulfillment Services' && (
-          <section className="seller-panel" id="seller-panel">
-            <div className="seller-copy">
-              <h3>{t('sellerTitle')}</h3>
-              <p>{t('sellerText')}</p>
-              <ul className="seller-benefits">
-                {sellerBenefitCopy[language].map((benefit) => (
-                  <li key={benefit}>{benefit}</li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
-
-        {activeTab === 'Fulfillment Services' && (
-          <section className="seller-support" id="fulfillment-details">
-            <h3>{t('sellerSupport')}</h3>
-            <div className="seller-cards">
-              <article className="seller-card">
-                <h4>{t('sellerWho')}</h4>
-                <p>{t('sellerWhoText')}</p>
-              </article>
-              <article className="seller-card">
-                <h4>{t('sellerIncluded')}</h4>
-                <ul className="seller-service-list">
-                  <li>{language === 'de' ? 'Herstellung nach Ihren Produktanforderungen' : 'Manufacturing to your product requirements'}</li>
-                  <li>{language === 'de' ? 'Verpackung und Lieferung an Ihre EU-Kundinnen und Kunden' : 'Packing and delivery to your EU customers'}</li>
-                  <li>{language === 'de' ? 'Rechtliche Vertretung für Anforderungen der EU-Verpackungs-EPR' : 'Legal representation for EU packaging EPR requirements'}</li>
-                  <li>{language === 'de' ? 'Ihre Marke und Produktauswahl bleiben unter Ihrer Kontrolle' : 'Your brand and product choices stay under your control'}</li>
-                  <li>{language === 'de' ? 'Qualitätskontrollen vor dem Versand' : 'Pre-shipment quality checks'}</li>
-                </ul>
-              </article>
-              <article className="seller-card">
-                <h4>{t('sellerMinimum')}</h4>
-                <p><strong>{t('sellerNoMinimum')}</strong></p>
-                <p>{t('sellerTurnaround')}</p>
-                <a
-                  className="seller-inquiry-link"
-                  href="mailto:contact@cattycreations.eu?subject=Fulfillment%20Services%20Inquiry"
-                >
-                  {t('sellerAskProject')} <span aria-hidden="true">↗</span>
-                </a>
-                <p className="seller-inquiry-note">{t('sellerInquiryNote')}</p>
-              </article>
-            </div>
-          </section>
-        )}
-
-        {activeTab === 'Fulfillment Services' && (
-          <section className="seller-products">
-            <h3>{t('sellerProducts')}</h3>
-            <div className="seller-product-grid">
-              {categories.map((item) => (
-                <div key={item.name} className="seller-product-item">
-                  <img src={item.image} alt="" />
-                  <span>{translateCategory(item.name)}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {activeTab === 'Fulfillment Services' && (
-          <section className="seller-exclusions">
-            <h3>{t('sellerExclusions')}</h3>
-            <div className="seller-product-grid">
-              <div className="seller-product-item">
-                <span className="seller-product-icon" aria-hidden="true">💄</span>
-                <span>{t('cosmetic')}</span>
-              </div>
-              <div className="seller-product-item">
-                <span className="seller-product-icon" aria-hidden="true">🥫</span>
-                <span>{t('consumables')}</span>
-              </div>
-            </div>
-          </section>
-        )}
 
         {activeTab === 'Catalogue' && <section id="catalog" className="catalog-section">
           {(() => {

@@ -6,6 +6,6 @@ import Studio from './Studio'
 export function renderPage(pathname) {
   const page = pathname === '/studio'
     ? <Studio />
-    : <App initialTab={pathname === '/fulfillment-services' ? 'Fulfillment Services' : 'Catalogue'} />
+    : <App />
   return renderToString(page)
 }

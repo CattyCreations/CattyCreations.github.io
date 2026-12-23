@@ -87,14 +87,7 @@ const studio = {
   description: 'Create a custom mug wrap or tumbler design with stickers, text and your own SVG or PNG artwork. Download a transparent 300 DPI PNG.',
   canonical: 'https://cattycreations.eu/studio/',
 }
-const fulfillment = {
-  path: '/fulfillment-services',
-  title: 'Fulfillment Services | Catty Creations',
-  description: 'Helping businesses based outside the EU sell to EU customers with manufacturing, packing, delivery, and legal representation for EU packaging EPR requirements, while keeping full brand control.',
-  canonical: 'https://cattycreations.eu/fulfillment-services/',
-}
-
-for (const page of [storefront, studio, fulfillment]) {
+for (const page of [storefront, studio]) {
   const markup = renderPage(page.path)
   const html = template
     .replace(/<title>[^<]*<\/title>/, `<title>${page.title}</title>`)
