@@ -283,16 +283,7 @@ const reasons = [
   'Curated book selections',
 ]
 
-const tabs = ['Catalogue']
 const productFilters = ['All', 'Cups', 'Tumblers', 'Tote Bags', 'Gift Hampers', 'Mystery Books']
-const tabLabels = {
-  en: {
-    Catalogue: 'Catalogue',
-  },
-  de: {
-    Catalogue: 'Katalog',
-  },
-}
 const pageCopy = {
   en: {
     search: 'Search',
@@ -1154,22 +1145,6 @@ function App({ initialTab = 'Catalogue' }) {
             </div>
           </a>
         </div>
-
-        <nav className="main-nav" aria-label="Main navigation">
-          {tabs.map((tab) => {
-            const className = activeTab === tab ? 'nav-item active' : 'nav-item'
-            return (
-              <button
-                key={tab}
-                className={className}
-                onClick={() => setActiveTab(tab)}
-                type="button"
-              >
-                {tabLabels[language][tab]}
-              </button>
-            )
-          })}
-        </nav>
 
         <div className="nav-actions">
           <label className="language-switch">
