@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { addCartItem as addItemToCart } from './cart.mjs'
 import FallingStars from './FallingStars'
+import { getCookieConsent, setCookieConsent, trackEvent } from './analytics.mjs'
 
 const mugPhoto = 'https://i.etsystatic.com/9936032/r/il/a4f002/1663338967/il_570xN.1663338967_fhmr.jpg'
 const coffeeMugPhoto = 'https://live.staticflickr.com/65535/33766651878_638c5c9699_b.jpg'
@@ -351,13 +352,13 @@ const policyCopy = {
           title: 'The website and its providers',
           paragraphs: [
             "GitHub Pages hosts this website, and Cloudflare hosts checkout and private storage for personalisation photos. Fonts load from Google Fonts, and some images come from other image hosts. When your browser requests that content, those providers may receive technical information such as your IP address. Their own privacy notices apply to that information.",
-            'We do not use customer accounts, analytics, or advertising tools.',
+            'We use analytics and advertising cookies only after you give consent. If configured, Google Analytics may help us measure website use and Meta Pixel may help us measure advertising and show relevant retargeting ads. You can change or withdraw your choice by clearing this website’s browser storage.',
           ],
         },
         {
           title: 'Cookies and browser storage',
           paragraphs: [
-            'We do not set analytics or advertising cookies. When you start checkout, we temporarily save your cart items and selected options in your browser session storage so we can restore your cart when you return from Stripe. Stripe may use cookies or similar technologies on its checkout page. You can manage cookies in your browser settings.',
+            'We set analytics or advertising cookies only after you consent. With consent, Google Analytics and Meta Pixel may use browser storage for measurement and retargeting. Checkout also temporarily saves your cart items and selected options in session storage. Stripe may use cookies or similar technologies on its checkout page. You can withdraw consent by clearing this website’s browser storage.',
           ],
         },
         {
@@ -447,13 +448,13 @@ const policyCopy = {
           title: 'Website und Dienstleister',
           paragraphs: [
             'GitHub Pages hostet diese Website; Cloudflare hostet den Checkout und den privaten Speicher für Personalisierungsfotos. Schriftarten werden von Google Fonts geladen und einige Bilder stammen von anderen Bildhosts. Wenn Ihr Browser diese Inhalte anfordert, können diese Anbieter technische Informationen wie Ihre IP-Adresse erhalten. Für diese Informationen gelten deren eigene Datenschutzbestimmungen.',
-            'Wir verwenden keine Kundenkonten, Analysewerkzeuge oder Werbetools.',
+            'Wir verwenden Analyse- und Werbecookies nur nach Ihrer Einwilligung. Wenn Google Analytics und Meta Pixel eingerichtet sind, können diese Dienstleister die Nutzung der Website messen und Meta Pixel kann relevante Retargeting-Werbung ermöglichen. Sie können Ihre Wahl durch Löschen des Browser-Speichers dieser Website ändern oder widerrufen.',
           ],
         },
         {
           title: 'Cookies und Browserspeicher',
           paragraphs: [
-            'Wir setzen keine Analyse- oder Werbecookies. Wenn Sie den Checkout starten, speichern wir Ihre Warenkorbartikel und ausgewählten Optionen vorübergehend im Session Storage Ihres Browsers, damit wir Ihren Warenkorb wiederherstellen können, wenn Sie von Stripe zurückkehren. Stripe kann Cookies oder ähnliche Technologien auf seiner Checkout-Seite verwenden. Sie können Cookies in Ihren Browsereinstellungen verwalten.',
+            'Wir setzen Analyse- oder Werbecookies nur nach Ihrer Einwilligung. Nach der Einwilligung können Google Analytics und Meta Pixel Browser-Speicher für Messung und Retargeting verwenden. Beim Checkout speichern wir Warenkorbartikel und Optionen vorübergehend im Session Storage. Stripe kann Cookies oder ähnliche Technologien auf seiner Checkout-Seite verwenden. Sie können die Einwilligung durch Löschen des Browser-Speichers dieser Website widerrufen.',
           ],
         },
         {
@@ -654,6 +655,7 @@ function App({ initialTab = 'Catalogue' }) {
   const [selectedProductImageIndex, setSelectedProductImageIndex] = useState(0)
   const [showBestsellers, setShowBestsellers] = useState(false)
   const [isTopbarCompact, setIsTopbarCompact] = useState(false)
+  const [cookieConsent, setCookieConsentState] = useState(() => getCookieConsent())
   const photoUploadRequest = useRef(0)
 
   const t = (key) => pageCopy[language][key]
@@ -813,6 +815,18 @@ function App({ initialTab = 'Catalogue' }) {
         if (result.paymentStatus !== 'paid' || result.status !== 'complete') {
           throw new Error('Payment has not been confirmed. Please contact us before trying to pay again.')
         }
+        let purchaseTotal = 0
+        try {
+          const savedCheckout = JSON.parse(window.sessionStorage.getItem(checkoutCartStorageKey) || '{}')
+          purchaseTotal = Number(savedCheckout.total) || 0
+        } catch {
+          purchaseTotal = 0
+        }
+        trackEvent('Purchase', {
+          currency: 'EUR',
+          value: purchaseTotal,
+          transaction_id: sessionId,
+        })
         setCartItems([])
         window.sessionStorage.removeItem(checkoutCartStorageKey)
         setCheckoutComplete(true)
@@ -923,6 +937,14 @@ function App({ initialTab = 'Catalogue' }) {
       setSelectedProduct(product ?? null)
       if (!product) return
 
+      trackEvent('ViewContent', {
+        content_name: product.name,
+        content_ids: [String(product.id)],
+        content_type: 'product',
+        currency: 'EUR',
+        value: getPriceValue(product.price),
+      })
+
       setIsPromoPopupOpen(false)
       setActiveTab('Catalogue')
       setSelectedCategory(product.category)
@@ -1021,6 +1043,14 @@ function App({ initialTab = 'Catalogue' }) {
     setCheckoutCanceled(false)
     setCheckoutError('')
     setCartItems((currentItems) => addItemToCart(currentItems, product, options, quantityToAdd, photoUpload))
+    trackEvent('AddToCart', {
+      content_name: product.name,
+      content_ids: [String(product.id)],
+      content_type: 'product',
+      currency: 'EUR',
+      value: getPriceValue(product.price) * quantityToAdd,
+      quantity: quantityToAdd,
+    })
   }
 
   const shareProduct = async (product) => {
@@ -1083,12 +1113,22 @@ function App({ initialTab = 'Catalogue' }) {
 
     checkoutRequestStarted.current = true
     try {
-      window.sessionStorage.setItem(checkoutCartStorageKey, JSON.stringify({ items, promoCode: appliedPromoCode }))
+      window.sessionStorage.setItem(checkoutCartStorageKey, JSON.stringify({
+        items,
+        promoCode: appliedPromoCode,
+        total: cartTotal,
+      }))
     } catch {
       setCheckoutError('We could not save your cart for checkout. Please enable session storage and try again.')
       checkoutRequestStarted.current = false
       return
     }
+
+    trackEvent('InitiateCheckout', {
+      currency: 'EUR',
+      value: cartTotal,
+      num_items: cartItems.reduce((total, item) => total + item.quantity, 0),
+    })
 
     setIsCheckoutLoading(true)
     try {
@@ -1971,6 +2011,45 @@ function App({ initialTab = 'Catalogue' }) {
             </button>
           </section>
         </div>
+      )}
+
+      {cookieConsent === null && (
+        <aside className="cookie-consent-banner" role="dialog" aria-label="Cookie consent">
+          <div>
+            <strong>{language === 'de' ? 'Datenschutz und Cookies' : 'Privacy and cookies'}</strong>
+            <p>
+              {language === 'de'
+                ? 'Wir verwenden optional Analyse- und Meta-Werbe-Cookies, um Besuche zu messen und relevante Werbung zu ermöglichen.'
+                : 'We use optional analytics and Meta advertising cookies to measure visits and enable relevant advertising.'}
+              {' '}
+              <button type="button" onClick={() => setActivePolicy('privacy')}>
+                {language === 'de' ? 'Mehr erfahren' : 'Learn more'}
+              </button>
+            </p>
+          </div>
+          <div className="cookie-consent-actions">
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => {
+                setCookieConsent('rejected')
+                setCookieConsentState('rejected')
+              }}
+            >
+              {language === 'de' ? 'Nur notwendig' : 'Necessary only'}
+            </button>
+            <button
+              type="button"
+              className="primary-button"
+              onClick={() => {
+                setCookieConsent('accepted')
+                setCookieConsentState('accepted')
+              }}
+            >
+              {language === 'de' ? 'Alle akzeptieren' : 'Accept all'}
+            </button>
+          </div>
+        </aside>
       )}
 
       </div>

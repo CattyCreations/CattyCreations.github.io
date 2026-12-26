@@ -29,6 +29,8 @@ jobs:
       - name: Build site
         env:
           VITE_CHECKOUT_API_URL: ${{ vars.VITE_CHECKOUT_API_URL }}
+          VITE_GA4_MEASUREMENT_ID: ${{ vars.VITE_GA4_MEASUREMENT_ID }}
+          VITE_META_PIXEL_ID: ${{ vars.VITE_META_PIXEL_ID }}
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

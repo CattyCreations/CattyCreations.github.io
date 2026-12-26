@@ -74,6 +74,25 @@ requirements. Stripe does not automatically email receipts for test payments.
 For live payments, enable successful-payment receipts in the Stripe dashboard
 if you want Stripe to email customers.
 
+## Visitor analytics and Meta retargeting
+
+The site includes a consent banner and a consent-first analytics module. It
+does not load Google Analytics or the Meta Pixel until the visitor accepts
+analytics and advertising cookies.
+
+When IDs are available, add these repository Actions variables:
+
+| Variable | Example |
+| --- | --- |
+| `VITE_GA4_MEASUREMENT_ID` | `G-XXXXXXXXXX` |
+| `VITE_META_PIXEL_ID` | Numeric Pixel ID from Meta Events Manager |
+
+The deployment workflow passes both variables into the browser build. Before
+values are configured, tracking remains disabled. The tracked storefront
+events are `PageView`, `ViewContent`, `AddToCart`, `InitiateCheckout`, and
+`Purchase`. Create Meta custom audiences and retargeting campaigns in Meta Ads
+Manager after the Pixel begins reporting events.
+
 ## Design studio
 
 Visit `/studio/` to create a mug-wrap or tumbler design with stickers, uploaded
