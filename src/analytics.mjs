@@ -1,7 +1,7 @@
 const consentStorageKey = 'catty-cookie-consent'
 const gtmContainerId = import.meta.env.VITE_GTM_CONTAINER_ID?.trim()
 const gaMeasurementId = import.meta.env.VITE_GA4_MEASUREMENT_ID?.trim()
-const metaPixelId = import.meta.env.VITE_META_PIXEL_ID?.trim()
+const metaPixelId = import.meta.env.VITE_META_PIXEL_ID?.trim() || '1199171955912427'
 
 let initialized = false
 let consentGranted = false
