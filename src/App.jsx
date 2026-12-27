@@ -608,7 +608,7 @@ const productLabels = {
 const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
 const promoCodeDiscountPercents = new Map([
-  ['CHRISTMAS', 10],
+  ['NEWYEAR10', 10],
 ])
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
 const getPromoDiscountedPriceValue = (price, promoCode) => {
@@ -1960,7 +1960,7 @@ function App({ initialTab = 'Catalogue' }) {
                     {promoCodeError && <p className="checkout-error" role="alert">{promoCodeError}</p>}
                   </div>
                   <div className="cart-summary">
-                    <span>{appliedPromoCode ? 'Subtotal (CHRISTMAS - 10%)' : 'Subtotal'}</span>
+                    <span>{appliedPromoCode ? 'Subtotal (NEWYEAR10 - 10%)' : 'Subtotal'}</span>
                     <strong>{formatEuro(cartTotal)}</strong>
                   </div>
                   <p className="checkout-note">Shipping is added at secure checkout. Payment is processed by Stripe.</p>
@@ -1984,16 +1984,16 @@ function App({ initialTab = 'Catalogue' }) {
 
       {isPromoPopupOpen && (
         <div
-          className="cart-overlay christmas-promo-overlay"
+          className="cart-overlay new-year-promo-overlay"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setIsPromoPopupOpen(false)
           }}
         >
           <section
-            className="christmas-promo-dialog"
+            className="new-year-promo-dialog"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="christmas-promo-title"
+            aria-labelledby="new-year-promo-title"
           >
             <button
               className="cart-close product-detail-close"
@@ -2003,9 +2003,9 @@ function App({ initialTab = 'Catalogue' }) {
             >
               ×
             </button>
-            <p className="eyebrow accent">Christmas special</p>
-            <h2 id="christmas-promo-title">10% off with code CHRISTMAS</h2>
-            <p>Enter code CHRISTMAS in your cart for 10% off.</p>
+            <p className="eyebrow accent">New Year special</p>
+            <h2 id="new-year-promo-title">10% off with code NEWYEAR10</h2>
+            <p>Enter code NEWYEAR10 in your cart for 10% off.</p>
             <button className="primary-button" type="button" onClick={() => setIsPromoPopupOpen(false)}>
               Shop now
             </button>

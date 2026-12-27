@@ -32,7 +32,7 @@ const products = new Map([
 ])
 
 const promoCodeDiscountPercents = new Map([
-  ['CHRISTMAS', 10],
+  ['NEWYEAR10', 10],
 ])
 
 const shippingCountries = ['DE', 'IT', 'NL']
