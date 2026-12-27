@@ -84,7 +84,8 @@ When IDs are available, add these repository Actions variables:
 
 | Variable | Example |
 | --- | --- |
-| `VITE_GA4_MEASUREMENT_ID` | `G-XXXXXXXXXX` |
+| `VITE_GTM_CONTAINER_ID` | `GTM-XXXXXXX` |
+| `VITE_GA4_MEASUREMENT_ID` | `G-XXXXXXXXXX` (optional direct-GA4 fallback) |
 | `VITE_META_PIXEL_ID` | Numeric Pixel ID from Meta Events Manager |
 
 The deployment workflow passes both variables into the browser build. Before

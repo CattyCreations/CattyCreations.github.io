@@ -1,4 +1,5 @@
 const consentStorageKey = 'catty-cookie-consent'
+const gtmContainerId = import.meta.env.VITE_GTM_CONTAINER_ID?.trim()
 const gaMeasurementId = import.meta.env.VITE_GA4_MEASUREMENT_ID?.trim()
 const metaPixelId = import.meta.env.VITE_META_PIXEL_ID?.trim()
 
@@ -28,13 +29,32 @@ function loadScript(src, id) {
 
 function initializeGoogleAnalytics() {
   if (!/^G-[A-Z0-9]+$/i.test(gaMeasurementId || '')) return
+  window.gtag('config', gaMeasurementId, { anonymize_ip: true })
+  loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`, 'ga4-script')
+}
+
+function initializeGoogleTagManager() {
+  if (!/^GTM-[A-Z0-9]+$/i.test(gtmContainerId || '')) return
+  window.dataLayer = window.dataLayer || []
+  window.dataLayer.push({
+    'gtm.start': Date.now(),
+    event: 'gtm.js',
+  })
+  loadScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmContainerId)}`, 'gtm-script')
+}
+
+function initializeGoogleConsent() {
   window.dataLayer = window.dataLayer || []
   window.gtag = window.gtag || function gtag() {
     window.dataLayer.push(arguments)
   }
   window.gtag('js', new Date())
-  window.gtag('config', gaMeasurementId, { anonymize_ip: true })
-  loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`, 'ga4-script')
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  })
 }
 
 function initializeMetaPixel() {
@@ -53,6 +73,7 @@ function initializeMetaPixel() {
 
 function updateConsent(granted) {
   consentGranted = granted
+  if (!window.dataLayer) initializeGoogleConsent()
   if (!granted) {
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', {
@@ -66,7 +87,10 @@ function updateConsent(granted) {
   }
   if (!initialized) {
     initialized = true
-    initializeGoogleAnalytics()
+    initializeGoogleTagManager()
+    if (!/^GTM-[A-Z0-9]+$/i.test(gtmContainerId || '')) {
+      initializeGoogleAnalytics()
+    }
     initializeMetaPixel()
   }
   if (typeof window.gtag === 'function') {
