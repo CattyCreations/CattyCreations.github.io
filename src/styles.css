@@ -65,17 +65,17 @@ button {
   will-change: transform;
 }
 
-.christmas-tree {
+.snowman {
   position: fixed;
   right: clamp(18px, 3vw, 42px);
   bottom: clamp(14px, 3vw, 34px);
   font-size: clamp(4rem, 7vw, 6rem);
   line-height: 1;
   filter: drop-shadow(0 8px 12px rgba(74, 56, 47, 0.24));
-  animation: tree-bob 3s ease-in-out infinite;
+  animation: snowman-bob 3s ease-in-out infinite;
 }
 
-@keyframes tree-bob {
+@keyframes snowman-bob {
   0%,
   100% {
     transform: translateY(0) rotate(-2deg);
@@ -103,7 +103,7 @@ button {
 }
 
 @media (max-width: 640px) {
-  .christmas-tree {
+  .snowman {
     right: 10px;
     bottom: 10px;
     font-size: 3.5rem;

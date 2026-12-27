@@ -50,7 +50,7 @@ export default function FallingStars() {
           ★
         </span>
       ))}
-      <span className="christmas-tree">🎄</span>
+      <span className="snowman">⛄</span>
     </div>
   )
 }
