@@ -655,8 +655,12 @@ function App({ initialTab = 'Catalogue' }) {
   const [selectedProductImageIndex, setSelectedProductImageIndex] = useState(0)
   const [showBestsellers, setShowBestsellers] = useState(false)
   const [isTopbarCompact, setIsTopbarCompact] = useState(false)
-  const [cookieConsent, setCookieConsentState] = useState(() => getCookieConsent())
+  const [cookieConsent, setCookieConsentState] = useState(undefined)
   const photoUploadRequest = useRef(0)
+
+  useEffect(() => {
+    setCookieConsentState(getCookieConsent())
+  }, [])
 
   const t = (key) => pageCopy[language][key]
   const activePolicyCopy = activePolicy ? policyCopy[language][activePolicy] : null
