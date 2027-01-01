@@ -642,9 +642,34 @@ const productLabels = {
 
 const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
+const cartCookieKey = 'catty-creations-cart'
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
 const giftCodes = new Set(['GIFT-K8P42', 'GIFT-M7X91', 'GIFT-Q3L85'])
+
+const readCartCookie = () => {
+  if (typeof document === 'undefined') return []
+  const prefix = `${cartCookieKey}=`
+  const entry = document.cookie.split('; ').find((part) => part.startsWith(prefix))
+  if (!entry) return []
+  try {
+    const savedItems = JSON.parse(decodeURIComponent(entry.slice(prefix.length)))
+    return Array.isArray(savedItems) ? savedItems : []
+  } catch {
+    return []
+  }
+}
+
+const saveCartCookie = (items) => {
+  if (typeof document === 'undefined') return
+  const value = encodeURIComponent(JSON.stringify(items))
+  document.cookie = `${cartCookieKey}=${value}; Path=/; Max-Age=${30 * 24 * 60 * 60}; SameSite=Lax`
+}
+
+const clearCartCookie = () => {
+  if (typeof document === 'undefined') return
+  document.cookie = `${cartCookieKey}=; Path=/; Max-Age=0; SameSite=Lax`
+}
 const hasPersonalisation = (product, field) => Array.isArray(product.personalisation)
   ? product.personalisation.includes(field)
   : product.personalisation === field
@@ -657,7 +682,7 @@ function App({ initialTab = 'Catalogue' }) {
       : 'en'
   ))
   const [selectedCategory, setSelectedCategory] = useState('All')
-  const [cartItems, setCartItems] = useState([])
+  const [cartItems, setCartItems] = useState(() => readCartCookie())
   const [isCartOpen, setIsCartOpen] = useState(false)
   const [activePolicy, setActivePolicy] = useState(null)
   const [isLogoOpen, setIsLogoOpen] = useState(false)
@@ -706,6 +731,10 @@ function App({ initialTab = 'Catalogue' }) {
   const selectedProductImages = selectedProduct
     ? [{ src: selectedProduct.image, alt: selectedProduct.name }, ...(selectedProduct.gallery ?? [])]
     : []
+
+  useEffect(() => {
+    saveCartCookie(cartItems)
+  }, [cartItems])
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -855,6 +884,7 @@ function App({ initialTab = 'Catalogue' }) {
         })
         setCartItems([])
         window.sessionStorage.removeItem(checkoutCartStorageKey)
+        clearCartCookie()
         setCheckoutComplete(true)
         clearCheckoutParams()
       })

@@ -533,7 +533,7 @@ async function createCheckoutSession(request, env, origin) {
   const params = new URLSearchParams()
   params.set('mode', 'payment')
   params.set('allowed_payment_method_types[0]', 'card')
-  params.set('allow_promotion_codes', 'true')
+  if (!hasGiftCode) params.set('allow_promotion_codes', 'true')
   params.set('success_url', `${origin}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`)
   params.set('cancel_url', `${origin}/?checkout=cancel`)
   params.set('billing_address_collection', 'required')
