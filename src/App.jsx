@@ -110,7 +110,7 @@ const products = [
   {
     id: 14,
     name: 'Hello Winter Tumbler',
-    price: '€19.90',
+    price: '€21.90',
     tag: 'Winter Edition',
     category: 'Tumblers',
     image: helloWinterTumblerPhoto,
@@ -124,7 +124,7 @@ const products = [
   {
     id: 28,
     name: 'Manifestation 2027 Tumbler',
-    price: '€19.90',
+    price: '€21.90',
     tag: '2027 Edition',
     category: 'Tumblers',
     image: manifestation2027TumblerPhoto,
@@ -138,7 +138,7 @@ const products = [
   {
     id: 29,
     name: 'Happy Birthday Tumbler',
-    price: '€19.90',
+    price: '€21.90',
     tag: 'Birthday Edition',
     category: 'Tumblers',
     image: happyBirthdayTumblerPhoto,
@@ -149,7 +149,7 @@ const products = [
   {
     id: 27,
     name: 'Personalised Couple Tumbler',
-    price: '€24.90',
+    price: '€21.90',
     category: 'Tumblers',
     image: personalisedCoupleTumblerPhoto,
     description: 'A custom couple tumbler personalised with your photo.',
@@ -175,7 +175,7 @@ const products = [
   {
     id: 12,
     name: 'Christmas Santa Tumbler',
-    price: '€19.90',
+    price: '€21.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: christmasEditionTumblerPhoto,
@@ -205,7 +205,7 @@ const products = [
   {
     id: 15,
     name: 'Christmas Cookie Tumbler',
-    price: '€19.90',
+    price: '€21.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: christmasCookieTumblerPhoto,
@@ -220,7 +220,7 @@ const products = [
   {
     id: 16,
     name: 'Christmas Charm Tumbler',
-    price: '€19.90',
+    price: '€21.90',
     tag: 'Christmas Edition',
     category: 'Tumblers',
     image: christmasCharmTumblerPhoto,

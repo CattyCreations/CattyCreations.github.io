@@ -105,7 +105,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   const expectedProducts = [
     ['Cute Cat Cup', '1690', 'Material: Premium Porcelain'],
     ['Hello Winter Cup', '1690', 'Material: Premium Porcelain'],
-    ['Hello Winter Tumbler', '1990', 'Material: Glass'],
+    ['Hello Winter Tumbler', '2190', 'Material: Glass'],
     ['Tote Bag', '1200', null],
     ['Mystery Book Pack', '2890', null],
     ['Personalised Couple Tote Bag', '1200', null],
@@ -185,7 +185,7 @@ test('personalisation photos are stored privately and linked to the paid order',
 
   assert.equal(checkoutResponse.status, 200)
   assert.equal(checkoutParams.get('line_items[0][price_data][unit_amount]'), '2190')
-  assert.equal(checkoutParams.get('line_items[1][price_data][unit_amount]'), '2490')
+  assert.equal(checkoutParams.get('line_items[1][price_data][unit_amount]'), '2190')
   assert.equal(orderPhotoUrl.pathname, '/api/personalisation-photo')
   assert.equal(orderPhotoUrl.searchParams.get('key'), uploadedPhoto.photoKey)
   assert.equal(orderPhotoUrl.searchParams.get('token'), uploadedPhoto.photoToken)
@@ -329,9 +329,9 @@ test('checkout supports Manifestation 2027 and Happy Birthday tumblers', async (
   const params = new URLSearchParams(stripeRequest.options.body)
 
   assert.equal(response.status, 200)
-  assert.equal(params.get('line_items[0][price_data][unit_amount]'), '1990')
+  assert.equal(params.get('line_items[0][price_data][unit_amount]'), '2190')
   assert.equal(params.get('line_items[0][price_data][product_data][name]'), 'Manifestation 2027 Tumbler')
-  assert.equal(params.get('line_items[1][price_data][unit_amount]'), '1990')
+  assert.equal(params.get('line_items[1][price_data][unit_amount]'), '2190')
   assert.equal(params.get('line_items[1][price_data][product_data][name]'), 'Happy Birthday Tumbler')
 })
 
