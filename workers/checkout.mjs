@@ -40,6 +40,10 @@ const products = new Map([
 ])
 
 const shippingCountries = ['DE', 'IT', 'NL']
+const giftCodes = new Set(['GIFT-K8P42', 'GIFT-M7X91', 'GIFT-Q3L85'])
+const giftCouponId = 'CATTY_GIFT_10_EUR'
+const giftDiscountAmount = 1000
+const giftMinimumAmount = 3000
 const maximumPhotoSize = 5 * 1024 * 1024
 const minimumPhotoWidth = 1500
 const minimumPhotoHeight = 1500
@@ -431,6 +435,60 @@ async function stripeRequest(path, env, init = {}) {
   return result
 }
 
+async function ensureGiftCoupon(env) {
+  let response
+  try {
+    response = await fetch(`https://api.stripe.com/v1/coupons/${encodeURIComponent(giftCouponId)}`, {
+      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` },
+    })
+  } catch (error) {
+    console.error('Stripe request failed to reach the provider.', error)
+    throw new CheckoutError(502, 'The payment provider is unavailable. Please try again.')
+  }
+
+  if (response.status === 404) {
+    const params = new URLSearchParams({
+      id: giftCouponId,
+      amount_off: String(giftDiscountAmount),
+      currency: 'eur',
+      duration: 'once',
+      name: 'Catty Creations €10 gift code',
+    })
+    try {
+      response = await fetch('https://api.stripe.com/v1/coupons', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: params,
+      })
+    } catch (error) {
+      console.error('Stripe request failed to reach the provider.', error)
+      throw new CheckoutError(502, 'The payment provider is unavailable. Please try again.')
+    }
+  }
+
+  let coupon
+  try {
+    coupon = await response.json()
+  } catch {
+    throw new CheckoutError(502, 'The payment provider returned an invalid response.')
+  }
+  if (!response.ok) {
+    console.error('Stripe gift coupon setup failed.', response.status, coupon?.error?.code)
+    throw new CheckoutError(502, 'The payment provider could not apply the gift code.')
+  }
+  if (
+    coupon.id !== giftCouponId ||
+    coupon.amount_off !== giftDiscountAmount ||
+    coupon.currency !== 'eur' ||
+    coupon.duration !== 'once'
+  ) {
+    throw new CheckoutError(502, 'The payment provider returned an invalid gift coupon.')
+  }
+}
+
 async function createCheckoutSession(request, env, origin) {
   if (!env.STRIPE_SECRET_KEY || !env.STRIPE_SHIPPING_RATE_ID) {
     throw new CheckoutError(503, 'Checkout is not configured. Please contact us.')
@@ -448,6 +506,22 @@ async function createCheckoutSession(request, env, origin) {
   }
 
   const items = validateItems(body?.items)
+  const subtotal = items.reduce(
+    (total, { product, quantity }) => total + product.amount * quantity,
+    0
+  )
+  const giftCode = typeof body?.giftCode === 'string'
+    ? body.giftCode.trim().toUpperCase()
+    : ''
+  const hasGiftCode = giftCode.length > 0
+  if (hasGiftCode) {
+    if (!giftCodes.has(giftCode)) {
+      throw new CheckoutError(400, 'This gift code is invalid.')
+    }
+    if (subtotal < giftMinimumAmount) {
+      throw new CheckoutError(400, 'Gift codes require a subtotal of €30 or more.')
+    }
+  }
   for (const item of items) {
     if (!item.product.requiresPhoto) continue
     await getUploadedPhoto(env, item.photoKey, item.photoToken)
@@ -459,6 +533,7 @@ async function createCheckoutSession(request, env, origin) {
   const params = new URLSearchParams()
   params.set('mode', 'payment')
   params.set('allowed_payment_method_types[0]', 'card')
+  params.set('allow_promotion_codes', 'true')
   params.set('success_url', `${origin}/?checkout=success&session_id={CHECKOUT_SESSION_ID}`)
   params.set('cancel_url', `${origin}/?checkout=cancel`)
   params.set('billing_address_collection', 'required')
@@ -469,6 +544,10 @@ async function createCheckoutSession(request, env, origin) {
   })
   params.set('phone_number_collection[enabled]', 'true')
   params.set('shipping_options[0][shipping_rate]', env.STRIPE_SHIPPING_RATE_ID)
+  if (hasGiftCode) {
+    await ensureGiftCoupon(env)
+    params.set('discounts[0][coupon]', giftCouponId)
+  }
   items.forEach(({ product, quantity, options, photoDownloadUrl }, index) => {
     params.set(`line_items[${index}][price_data][currency]`, 'eur')
     const unitAmount = product.amount
