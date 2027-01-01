@@ -219,6 +219,7 @@ const products = [
     }],
     description: 'A festive glass tumbler with a colourful Happy Birthday design.',
     material: 'Glass',
+    personalisation: ['name', 'dateOfBirth'],
   },
   {
     id: 27,
@@ -670,6 +671,8 @@ function App({ initialTab = 'Catalogue' }) {
   const [mainFeaturedProductId, setMainFeaturedProductId] = useState(27)
   const [personalisationPhoto, setPersonalisationPhoto] = useState(null)
   const [personalisationPhotoStyle, setPersonalisationPhotoStyle] = useState('')
+  const [birthdayName, setBirthdayName] = useState('')
+  const [birthdayDateOfBirth, setBirthdayDateOfBirth] = useState('')
   const [isUploadingPersonalisationPhoto, setIsUploadingPersonalisationPhoto] = useState(false)
   const [personalisationPhotoError, setPersonalisationPhotoError] = useState('')
   const [mysteryGenre, setMysteryGenre] = useState('')
@@ -919,6 +922,10 @@ function App({ initialTab = 'Catalogue' }) {
     photoUploadRequest.current += 1
     setPersonalisationPhoto(null)
     setPersonalisationPhotoStyle('')
+    setBirthdayName('')
+    setBirthdayDateOfBirth('')
+    setBirthdayName('')
+    setBirthdayDateOfBirth('')
     setIsUploadingPersonalisationPhoto(false)
     setPersonalisationPhotoError('')
     setMysteryGenre('')
@@ -936,6 +943,8 @@ function App({ initialTab = 'Catalogue' }) {
     setSelectedProduct(null)
     setPersonalisationPhoto(null)
     setPersonalisationPhotoStyle('')
+    setBirthdayName('')
+    setBirthdayDateOfBirth('')
     setIsUploadingPersonalisationPhoto(false)
     setPersonalisationPhotoError('')
     setMysteryGenre('')
@@ -1678,6 +1687,31 @@ function App({ initialTab = 'Catalogue' }) {
                 </label>
               )}
 
+              {hasPersonalisation(selectedProduct, 'name') && (
+                <label className="product-option-field">
+                  Name
+                  <input
+                    type="text"
+                    value={birthdayName}
+                    onChange={(event) => setBirthdayName(event.target.value)}
+                    maxLength={100}
+                    required
+                  />
+                </label>
+              )}
+
+              {hasPersonalisation(selectedProduct, 'dateOfBirth') && (
+                <label className="product-option-field">
+                  Date of birth
+                  <input
+                    type="date"
+                    value={birthdayDateOfBirth}
+                    onChange={(event) => setBirthdayDateOfBirth(event.target.value)}
+                    required
+                  />
+                </label>
+              )}
+
               {selectedProduct.asksGenre && (
                 <label className="product-option-field">
                   Choose a genre
@@ -1749,6 +1783,8 @@ function App({ initialTab = 'Catalogue' }) {
                     selectedProduct.soldOut ||
                     (hasPersonalisation(selectedProduct, 'photo') && !personalisationPhoto?.photoKey) ||
                     (hasPersonalisation(selectedProduct, 'photoStyle') && !personalisationPhotoStyle) ||
+                    (hasPersonalisation(selectedProduct, 'name') && !birthdayName.trim()) ||
+                    (hasPersonalisation(selectedProduct, 'dateOfBirth') && !birthdayDateOfBirth) ||
                     isUploadingPersonalisationPhoto ||
                     (selectedProduct.asksGenre && !mysteryGenre) ||
                     (selectedProduct.asksLanguage && !selectedProductLanguage)
@@ -1756,12 +1792,16 @@ function App({ initialTab = 'Catalogue' }) {
                   onClick={() => {
                     if (hasPersonalisation(selectedProduct, 'photo') && !personalisationPhoto?.photoKey) return
                     if (hasPersonalisation(selectedProduct, 'photoStyle') && !personalisationPhotoStyle) return
+                    if (hasPersonalisation(selectedProduct, 'name') && !birthdayName.trim()) return
+                    if (hasPersonalisation(selectedProduct, 'dateOfBirth') && !birthdayDateOfBirth) return
                     if (selectedProduct.asksGenre && !mysteryGenre) return
                     if (selectedProduct.asksLanguage && !selectedProductLanguage) return
 
                     const options = []
                     if (hasPersonalisation(selectedProduct, 'photo')) options.push(`Photo: ${personalisationPhoto.name}`)
                     if (hasPersonalisation(selectedProduct, 'photoStyle')) options.push(`Photo style: ${personalisationPhotoStyle}`)
+                    if (hasPersonalisation(selectedProduct, 'name')) options.push(`Name: ${birthdayName.trim()}`)
+                    if (hasPersonalisation(selectedProduct, 'dateOfBirth')) options.push(`Date of birth: ${birthdayDateOfBirth}`)
                     if (selectedProduct.asksGenre) options.push(`Genre: ${mysteryGenre}`)
                     if (selectedProduct.asksLanguage) options.push(`Language: ${selectedProductLanguage}`)
 

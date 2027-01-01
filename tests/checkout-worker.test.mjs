@@ -327,7 +327,11 @@ test('checkout supports Manifestation 2027 and Happy Birthday tumblers', async (
     body: JSON.stringify({
       items: [
         { productId: 28, quantity: 1, options: [] },
-        { productId: 29, quantity: 1, options: [] },
+        {
+          productId: 29,
+          quantity: 1,
+          options: ['Name: Alex', 'Date of birth: 1990-05-20'],
+        },
       ],
     }),
   })

@@ -15,7 +15,13 @@ const products = new Map([
   [16, { name: 'Christmas Charm Tumbler', amount: 1990, description: 'Material: Glass' }],
   [17, { name: 'Cute Christmas Dog Tumbler', amount: 2190, description: 'Material: Glass' }],
   [28, { name: 'Manifestation 2027 Tumbler', amount: 1990, description: 'Material: Glass' }],
-  [29, { name: 'Happy Birthday Tumbler', amount: 1990, description: 'Material: Glass' }],
+  [29, {
+    name: 'Happy Birthday Tumbler',
+    amount: 1990,
+    description: 'Material: Glass',
+    requiresName: true,
+    requiresDateOfBirth: true,
+  }],
   [27, {
     name: 'Personalised Couple Tumbler',
     amount: 2490,
@@ -109,6 +115,18 @@ function validateItems(items) {
         !photoTokenPattern.test(item.photoToken || '') ||
         !item.options.some((option) => option.startsWith('Name: ') && option.slice(6).trim()) ||
         !item.options.some((option) => option.startsWith('Photo: ') && option.slice(7).trim())
+      )) ||
+      (product?.requiresName && (
+        !item.options.some((option) => (
+          option.startsWith('Name: ') &&
+          option.slice(6).trim().length > 0 &&
+          option.slice(6).trim().length <= 100
+        ))
+      )) ||
+      (product?.requiresDateOfBirth && (
+        !item.options.some((option) => (
+          /^Date of birth: \d{4}-\d{2}-\d{2}$/.test(option)
+        ))
       )) ||
       (!product?.requiresPhoto && hasPhotoCredentials)
     ) {
