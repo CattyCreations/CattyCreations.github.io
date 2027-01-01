@@ -1,5 +1,10 @@
 # Agent Instructions
 
+- Before starting any repository task, run `git pull --ff-only origin main`.
+- Before every deployment, run `git pull --ff-only origin main` again.
+- Inspect newly pulled files before making assumptions about uploaded assets.
+- Never claim an image or change exists locally until the repository has been
+  pulled and the file has been verified.
 - After every code or content change, deploy the completed change without
   asking the user for confirmation.
 - Commit and push the change to `main`.
