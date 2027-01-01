@@ -16,7 +16,7 @@ const storefrontProducts = [
   [16, 'Christmas Charm Tumbler', '€19.90', 'A festive glass tumbler decorated with Santa, gingerbread, stockings, gifts and Merry Christmas lettering.', 'Tumblers', '/images/products/christmas-charm-tumbler.jpeg'],
   [5, 'Tote Bag', '€12.00', 'A practical tote bag for carrying everyday essentials.', 'Tote Bags', '/images/products/tote-bag.jpeg'],
   [11, 'Christmas Hamper', '€49.90', 'A festive Secret Book gift set with reading accessories, a glass tumbler and straw, straw cleaner, coaster, tote bag and candle.', 'Gift Hampers', '/images/products/christmas-hamper-new.jpeg'],
-  [10, 'Mystery Book Pack', '€18.50', 'A paired collection of poetry and classic literature, curated as a thoughtful reading gift.', 'Mystery Books', '/images/products/mystery-book-pack.jpeg'],
+  [10, 'Mystery Book Pack', '€22.95', 'A paired collection of poetry and classic literature, curated as a thoughtful reading gift.', 'Mystery Books', '/images/products/mystery-book-pack.jpeg'],
 ]
 
 const storefrontSchema = {

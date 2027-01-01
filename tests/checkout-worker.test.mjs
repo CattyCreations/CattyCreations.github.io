@@ -117,7 +117,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
     ['Christmas Charm Tumbler', '1990', 'Material: Glass'],
     ['Cute Christmas Dog Tumbler', '2190', 'Material: Glass'],
     ['Tote Bag', '1200', null],
-    ['Mystery Book Pack', '1850', null],
+    ['Mystery Book Pack', '2890', null],
     ['Personalised Couple Tote Bag', '1200', null],
   ]
   expectedProducts.forEach(([name, amount, description], index) => {
@@ -308,66 +308,6 @@ test('checkout rejects sold-out hampers before contacting Stripe', async () => {
     assert.equal(result.error, 'This item is sold out.')
   }
 
-  assert.equal(stripeCalled, false)
-})
-
-test('NEWYEAR10 promo code applies a 10% discount to server-side prices', async () => {
-  let stripeRequest
-  globalThis.fetch = async (url, options) => {
-    stripeRequest = { url, options }
-    return Response.json({ url: 'https://checkout.stripe.com/c/pay/cs_test_session' })
-  }
-
-  const request = new Request('https://checkout-api.example/api/create-checkout-session', {
-    method: 'POST',
-    headers: {
-      Origin: env.ALLOWED_ORIGIN,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      promoCode: ' newyear10 ',
-      items: [
-        { productId: 18, quantity: 2, options: [] },
-        { productId: 5, quantity: 1, options: [] },
-      ],
-    }),
-  })
-  const response = await checkoutWorker.fetch(request, env)
-  const params = new URLSearchParams(stripeRequest.options.body)
-
-  assert.equal(response.status, 200)
-  assert.equal(params.get('line_items[0][price_data][unit_amount]'), '1521')
-  assert.equal(params.get('line_items[0][quantity]'), '2')
-  assert.equal(params.get('line_items[1][price_data][unit_amount]'), '1080')
-  assert.equal(params.get('metadata[promo_code]'), 'NEWYEAR10')
-  assert.equal(params.get('metadata[promo_discount_percent]'), '10')
-  assert.equal(params.get('custom_text[submit][message]'), 'NEWYEAR10 applied: 10% off.')
-})
-
-test('checkout rejects unsupported promo codes before contacting Stripe', async () => {
-  let stripeCalled = false
-  globalThis.fetch = async () => {
-    stripeCalled = true
-    return Response.json({})
-  }
-
-  const request = new Request('https://checkout-api.example/api/create-checkout-session', {
-    method: 'POST',
-    headers: {
-      Origin: env.ALLOWED_ORIGIN,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      promoCode: 'NOT-NEWYEAR10',
-      items: [{ productId: 18, quantity: 1, options: [] }],
-    }),
-  })
-
-  const response = await checkoutWorker.fetch(request, env)
-  const result = await response.json()
-
-  assert.equal(response.status, 400)
-  assert.equal(result.error, 'This promo code is invalid.')
   assert.equal(stripeCalled, false)
 })
 

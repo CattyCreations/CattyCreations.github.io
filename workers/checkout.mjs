@@ -26,13 +26,9 @@ const products = new Map([
   [23, { name: 'Hello Winter Tote Bag', amount: 1200 }],
   [24, { name: 'Merry Christmas Tote Bag', amount: 1200 }],
   [26, { name: 'Personalised Couple Tote Bag', amount: 1200 }],
-  [8, { name: 'Gift Hamper', amount: 4990, soldOut: true }],
-  [10, { name: 'Mystery Book Pack', amount: 1850 }],
-  [11, { name: 'Christmas Hamper', amount: 4990, soldOut: true }],
-])
-
-const promoCodeDiscountPercents = new Map([
-  ['NEWYEAR10', 10],
+  [8, { name: 'Gift Hamper', amount: 5500, soldOut: true }],
+  [10, { name: 'Mystery Book Pack', amount: 2890 }],
+  [11, { name: 'Christmas Hamper', amount: 5500, soldOut: true }],
 ])
 
 const shippingCountries = ['DE', 'IT', 'NL']
@@ -385,23 +381,6 @@ async function deleteExpiredPhotos(env) {
   } while (cursor)
 }
 
-function validatePromoCode(code) {
-  if (code === undefined || code === null || code === '') return null
-  if (typeof code !== 'string' || code.length > 32) {
-    throw new CheckoutError(400, 'This promo code is invalid.')
-  }
-
-  const normalizedCode = code.trim().toUpperCase()
-  if (!normalizedCode) return null
-  if (!promoCodeDiscountPercents.has(normalizedCode)) {
-    throw new CheckoutError(400, 'This promo code is invalid.')
-  }
-  return {
-    code: normalizedCode,
-    discountPercent: promoCodeDiscountPercents.get(normalizedCode),
-  }
-}
-
 async function stripeRequest(path, env, init = {}) {
   let response
   try {
@@ -457,7 +436,6 @@ async function createCheckoutSession(request, env, origin) {
     photoDownloadUrl.searchParams.set('token', item.photoToken)
     item.photoDownloadUrl = photoDownloadUrl.href
   }
-  const promoCode = validatePromoCode(body?.promoCode)
   const params = new URLSearchParams()
   params.set('mode', 'payment')
   params.set('allowed_payment_method_types[0]', 'card')
@@ -471,21 +449,9 @@ async function createCheckoutSession(request, env, origin) {
   })
   params.set('phone_number_collection[enabled]', 'true')
   params.set('shipping_options[0][shipping_rate]', env.STRIPE_SHIPPING_RATE_ID)
-  if (promoCode) {
-    params.set('metadata[promo_code]', promoCode.code)
-    params.set('metadata[promo_discount_percent]', String(promoCode.discountPercent))
-    params.set(
-      'custom_text[submit][message]',
-      `${promoCode.code} applied: ${promoCode.discountPercent}% off.`
-    )
-  }
-
   items.forEach(({ product, quantity, options, photoDownloadUrl }, index) => {
     params.set(`line_items[${index}][price_data][currency]`, 'eur')
-    const discountedUnitAmount = promoCode
-      ? Math.round(product.amount * (100 - promoCode.discountPercent) / 100)
-      : product.amount
-    const unitAmount = discountedUnitAmount
+    const unitAmount = product.amount
     params.set(`line_items[${index}][price_data][unit_amount]`, String(unitAmount))
     params.set(`line_items[${index}][price_data][product_data][name]`, product.name)
     const description = [product.description, ...options].filter(Boolean).join('\n')

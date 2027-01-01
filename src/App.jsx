@@ -53,7 +53,7 @@ const products = [
   {
     id: 8,
     name: 'Gift Hamper',
-    price: '€49.90',
+    price: '€55.00',
     tag: 'Best seller',
     category: 'Gift Hampers',
     image: giftHamperPhoto,
@@ -251,7 +251,7 @@ const products = [
   {
     id: 11,
     name: 'Christmas Hamper',
-    price: '€49.90',
+    price: '€55.00',
     tag: 'Limited Edition',
     category: 'Gift Hampers',
     image: newChristmasHamperPhoto,
@@ -263,7 +263,7 @@ const products = [
   {
     id: 10,
     name: 'Mystery Book Pack',
-    price: '€18.50',
+    price: '€28.90',
     category: 'Mystery Books',
     image: mysteryBookBundlePhoto,
     description: 'A paired collection of poetry and classic literature, curated as a thoughtful reading gift.',
@@ -607,14 +607,7 @@ const productLabels = {
 
 const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, '')
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
-const promoCodeDiscountPercents = new Map([
-  ['NEWYEAR10', 10],
-])
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
-const getPromoDiscountedPriceValue = (price, promoCode) => {
-  const discountPercent = promoCodeDiscountPercents.get(promoCode)
-  return Math.round(getPriceValue(price) * 100 * (1 - discountPercent / 100)) / 100
-}
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
 const hasPersonalisation = (product, field) => Array.isArray(product.personalisation)
   ? product.personalisation.includes(field)
@@ -630,10 +623,6 @@ function App({ initialTab = 'Catalogue' }) {
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [cartItems, setCartItems] = useState([])
   const [isCartOpen, setIsCartOpen] = useState(false)
-  const [isPromoPopupOpen, setIsPromoPopupOpen] = useState(initialTab === 'Catalogue')
-  const [promoCodeInput, setPromoCodeInput] = useState('')
-  const [appliedPromoCode, setAppliedPromoCode] = useState('')
-  const [promoCodeError, setPromoCodeError] = useState('')
   const [activePolicy, setActivePolicy] = useState(null)
   const [isLogoOpen, setIsLogoOpen] = useState(false)
   const [checkoutComplete, setCheckoutComplete] = useState(false)
@@ -668,11 +657,7 @@ function App({ initialTab = 'Catalogue' }) {
   const translateCategory = (category) => categoryLabels[language][category] ?? category
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
   const cartTotal = cartItems.reduce((total, item) => (
-    total + (
-      appliedPromoCode
-        ? getPromoDiscountedPriceValue(item.price, appliedPromoCode)
-        : getPriceValue(item.price)
-    ) * item.quantity
+    total + getPriceValue(item.price) * item.quantity
   ), 0)
   const selectedProductImages = selectedProduct
     ? [{ src: selectedProduct.image, alt: selectedProduct.name }, ...(selectedProduct.gallery ?? [])]
@@ -724,7 +709,6 @@ function App({ initialTab = 'Catalogue' }) {
     const checkoutResult = params.get('checkout')
     if (!checkoutResult) return undefined
 
-    setIsPromoPopupOpen(false)
     setIsCartOpen(true)
     const clearCheckoutParams = () => {
       params.delete('checkout')
@@ -773,12 +757,6 @@ function App({ initialTab = 'Catalogue' }) {
                 : {}),
             }
           }).filter(Boolean))
-          const restoredPromoCode = !Array.isArray(parsedCart) &&
-            promoCodeDiscountPercents.has(parsedCart.promoCode)
-            ? parsedCart.promoCode
-            : ''
-          setPromoCodeInput(restoredPromoCode)
-          setAppliedPromoCode(restoredPromoCode)
         }
         window.sessionStorage.removeItem(checkoutCartStorageKey)
         setCheckoutCanceled(true)
@@ -847,12 +825,11 @@ function App({ initialTab = 'Catalogue' }) {
   }, [])
 
   useEffect(() => {
-    if (!isCartOpen && !selectedProduct && !activePolicy && !isLogoOpen && !isPromoPopupOpen) return undefined
+    if (!isCartOpen && !selectedProduct && !activePolicy && !isLogoOpen) return undefined
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsCartOpen(false)
-        setIsPromoPopupOpen(false)
         setActivePolicy(null)
         setIsLogoOpen(false)
         closeProductDetails()
@@ -861,7 +838,7 @@ function App({ initialTab = 'Catalogue' }) {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isCartOpen, isPromoPopupOpen, activePolicy, isLogoOpen, selectedProduct])
+  }, [isCartOpen, activePolicy, isLogoOpen, selectedProduct])
 
   const markets = useMemo(
     () => ({
@@ -949,7 +926,6 @@ function App({ initialTab = 'Catalogue' }) {
         value: getPriceValue(product.price),
       })
 
-      setIsPromoPopupOpen(false)
       setActiveTab('Catalogue')
       setSelectedCategory(product.category)
       setShowBestsellers(false)
@@ -1083,20 +1059,6 @@ function App({ initialTab = 'Catalogue' }) {
     }))
   }
 
-  const applyPromoCode = () => {
-    const normalizedCode = promoCodeInput.trim().toUpperCase()
-    setCheckoutError('')
-    if (!promoCodeDiscountPercents.has(normalizedCode)) {
-      setAppliedPromoCode('')
-      setPromoCodeError('This promo code is invalid.')
-      return
-    }
-
-    setPromoCodeInput(normalizedCode)
-    setAppliedPromoCode(normalizedCode)
-    setPromoCodeError('')
-  }
-
   const startCheckout = async () => {
     if (checkoutRequestStarted.current) return
     setCheckoutError('')
@@ -1119,7 +1081,6 @@ function App({ initialTab = 'Catalogue' }) {
     try {
       window.sessionStorage.setItem(checkoutCartStorageKey, JSON.stringify({
         items,
-        promoCode: appliedPromoCode,
         total: cartTotal,
       }))
     } catch {
@@ -1139,7 +1100,7 @@ function App({ initialTab = 'Catalogue' }) {
       const response = await fetch(`${checkoutApiUrl}/api/create-checkout-session`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items, promoCode: appliedPromoCode }),
+        body: JSON.stringify({ items }),
       })
       let result
       try {
@@ -1874,12 +1835,7 @@ function App({ initialTab = 'Catalogue' }) {
                       <div className="cart-item-info">
                         <h3>{item.name}</h3>
                         <div className="cart-item-prices">
-                          {appliedPromoCode && <del>{item.price}</del>}
-                          <strong>
-                            {appliedPromoCode
-                              ? formatEuro(getPromoDiscountedPriceValue(item.price, appliedPromoCode))
-                              : item.price}
-                          </strong>
+                          <strong>{item.price}</strong>
                         </div>
                         {item.options?.map((option) => (
                           <p className="cart-option" key={option}>{option}</p>
@@ -1900,18 +1856,8 @@ function App({ initialTab = 'Catalogue' }) {
                         </div>
                       </div>
                       <div className="cart-item-total">
-                        {appliedPromoCode && (
-                          <del>{formatEuro(getPriceValue(item.price) * item.quantity)}</del>
-                        )}
                         <strong>
-                          {formatEuro(
-                            (
-                              appliedPromoCode
-                                ? getPromoDiscountedPriceValue(item.price, appliedPromoCode)
-                                : getPriceValue(item.price)
-                            ) *
-                            item.quantity
-                          )}
+                          {formatEuro(getPriceValue(item.price) * item.quantity)}
                         </strong>
                       </div>
                     </article>
@@ -1924,47 +1870,8 @@ function App({ initialTab = 'Catalogue' }) {
                     startCheckout()
                   }}
                 >
-                  <div className="promo-code-entry">
-                    <label htmlFor="promo-code">Promo code</label>
-                    <div className="promo-code-row">
-                      <input
-                        id="promo-code"
-                        type="text"
-                        autoComplete="off"
-                        autoCapitalize="characters"
-                        maxLength={32}
-                        placeholder="Enter code"
-                        value={promoCodeInput}
-                        onChange={(event) => {
-                          setPromoCodeInput(event.target.value)
-                          setAppliedPromoCode('')
-                          setPromoCodeError('')
-                        }}
-                        onKeyDown={(event) => {
-                          if (event.key === 'Enter') {
-                            event.preventDefault()
-                            applyPromoCode()
-                          }
-                        }}
-                      />
-                      <button
-                        className="secondary-button"
-                        type="button"
-                        disabled={!promoCodeInput.trim()}
-                        onClick={applyPromoCode}
-                      >
-                        Apply
-                      </button>
-                    </div>
-                    {appliedPromoCode && (
-                      <p className="promo-code-success" role="status">
-                        {appliedPromoCode} applied: {promoCodeDiscountPercents.get(appliedPromoCode)}% off.
-                      </p>
-                    )}
-                    {promoCodeError && <p className="checkout-error" role="alert">{promoCodeError}</p>}
-                  </div>
                   <div className="cart-summary">
-                    <span>{appliedPromoCode ? 'Subtotal (NEWYEAR10 - 10%)' : 'Subtotal'}</span>
+                    <span>Subtotal</span>
                     <strong>{formatEuro(cartTotal)}</strong>
                   </div>
                   <p className="checkout-note">Shipping is added at secure checkout. Payment is processed by Stripe.</p>
@@ -1986,36 +1893,6 @@ function App({ initialTab = 'Catalogue' }) {
         </div>
       )}
 
-      {isPromoPopupOpen && (
-        <div
-          className="cart-overlay new-year-promo-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setIsPromoPopupOpen(false)
-          }}
-        >
-          <section
-            className="new-year-promo-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="new-year-promo-title"
-          >
-            <button
-              className="cart-close product-detail-close"
-              type="button"
-              aria-label="Close promotion"
-              onClick={() => setIsPromoPopupOpen(false)}
-            >
-              ×
-            </button>
-            <p className="eyebrow accent">New Year special</p>
-            <h2 id="new-year-promo-title">10% off with code NEWYEAR10</h2>
-            <p>Enter code NEWYEAR10 in your cart for 10% off.</p>
-            <button className="primary-button" type="button" onClick={() => setIsPromoPopupOpen(false)}>
-              Shop now
-            </button>
-          </section>
-        </div>
-      )}
 
       {cookieConsent === null && (
         <aside className="cookie-consent-banner" role="dialog" aria-label="Cookie consent">
