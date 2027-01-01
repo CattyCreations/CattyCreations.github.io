@@ -4,6 +4,9 @@ Website for Catty Creations.
 
 ## GitHub Pages
 
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the complete deployment procedure and the
+repository rule to deploy every completed change automatically.
+
 The site is deployed from the `main` branch using GitHub Actions:
 
 1. In the repository settings, open **Pages** and set the source to **GitHub Actions**.
