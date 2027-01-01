@@ -324,7 +324,7 @@ const pageCopy = {
     cart: 'Cart',
     heroCatalogue: 'Personalised cups, custom tote bags, curated hampers and literary treasures — all built to feel premium, intentional and gift-worthy.',
     heroCatalogueCta: 'Shop the collection',
-    taxes: 'Taxes included. Shipping €3.99.',
+    taxes: 'Taxes included. Shipping calculated at checkout.',
     soldOut: 'Sold out',
     share: 'Share',
     viewProduct: 'View product',
@@ -2017,7 +2017,7 @@ function App({ initialTab = 'Catalogue' }) {
                       </div>
                     )}
                   </div>
-                  <p className="checkout-note">Shipping is €3.99. Payment is processed by Stripe.</p>
+                  <p className="checkout-note">Shipping is added at secure checkout. Payment is processed by Stripe.</p>
                   {checkoutError && <p className="checkout-error" role="alert">{checkoutError}</p>}
                   {!checkoutApiUrl && (
                     <p className="checkout-note">Online checkout is not configured yet. Please contact us to place an order.</p>

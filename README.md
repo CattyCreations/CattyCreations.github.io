@@ -32,7 +32,7 @@ Stripe dashboard; automated fulfilment is not configured.
 To set up and test checkout:
 
 1. Create a Stripe account and use **test mode**. In the Stripe dashboard, add
-   a fixed EUR shipping rate if you want a saved Stripe shipping template.
+   a fixed EUR shipping rate and copy its test-mode ID.
 2. Create a Cloudflare API token with Account Workers Scripts:Edit and R2
    Storage:Edit permissions. Set it as the Codespace secret
    `CLOUDFLARE_API_TOKEN`; do not commit the token.
@@ -45,9 +45,9 @@ To set up and test checkout:
    ```
 
    Enter the Stripe test secret key only in Wrangler's secure prompt. In the
-   Cloudflare Worker settings, configure `ALLOWED_ORIGIN` in `wrangler.toml` to
-   match the storefront's exact origin. The checkout uses a fixed €3.99 shipping
-   amount and does not require a Stripe shipping rate ID.
+   Cloudflare Worker settings, add `STRIPE_SHIPPING_RATE_ID` as a variable with
+   the test shipping rate ID. `ALLOWED_ORIGIN` is set in `wrangler.toml` and
+   should match the storefront's exact origin.
 4. Add a GitHub Actions repository variable named `VITE_CHECKOUT_API_URL` with
    the deployed Worker URL (for example,
    `https://catty-creations-checkout.<your-account>.workers.dev`), then run the
