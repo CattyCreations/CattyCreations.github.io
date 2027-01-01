@@ -69,12 +69,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
         { productId: 18, quantity: 2, options: ['Personalisation: Ada'] },
         { productId: 19, quantity: 1, options: [] },
         { productId: 20, quantity: 1, options: [] },
-        { productId: 12, quantity: 1, options: [] },
-        { productId: 13, quantity: 1, options: [] },
         { productId: 14, quantity: 1, options: [] },
-        { productId: 15, quantity: 1, options: [] },
-        { productId: 16, quantity: 1, options: [] },
-        { productId: 17, quantity: 1, options: [] },
         { productId: 5, quantity: 1, options: [] },
         { productId: 10, quantity: 1, options: [] },
         { productId: 26, quantity: 1, options: [] },
@@ -110,12 +105,7 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
   const expectedProducts = [
     ['Cute Cat Cup', '1690', 'Material: Premium Porcelain'],
     ['Hello Winter Cup', '1690', 'Material: Premium Porcelain'],
-    ['Christmas Santa Tumbler', '1990', 'Material: Glass'],
-    ['Cute Christmas Cat Tumbler', '2190', 'Material: Glass'],
     ['Hello Winter Tumbler', '1990', 'Material: Glass'],
-    ['Christmas Cookie Tumbler', '1990', 'Material: Glass'],
-    ['Christmas Charm Tumbler', '1990', 'Material: Glass'],
-    ['Cute Christmas Dog Tumbler', '2190', 'Material: Glass'],
     ['Tote Bag', '1200', null],
     ['Mystery Book Pack', '2890', null],
     ['Personalised Couple Tote Bag', '1200', null],
@@ -283,14 +273,14 @@ test('checkout rejects personalised products without a valid uploaded photo', as
   assert.equal(stripeCalled, false)
 })
 
-test('checkout rejects sold-out hampers before contacting Stripe', async () => {
+test('checkout rejects sold-out hampers and Christmas tumblers before contacting Stripe', async () => {
   let stripeCalled = false
   globalThis.fetch = async () => {
     stripeCalled = true
     return Response.json({})
   }
 
-  for (const productId of [8, 11]) {
+  for (const productId of [8, 11, 12, 13, 15, 16, 17]) {
     const request = new Request('https://checkout-api.example/api/create-checkout-session', {
       method: 'POST',
       headers: {
