@@ -7,7 +7,6 @@ const originalFetch = globalThis.fetch
 const env = {
   ALLOWED_ORIGIN: 'https://cattycreations.eu',
   STRIPE_SECRET_KEY: 'sk_test_example',
-  STRIPE_SHIPPING_RATE_ID: 'shr_test_example',
 }
 
 afterEach(() => {
@@ -94,7 +93,10 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
     params.get('line_items[0][price_data][product_data][description]'),
     'Material: Premium Porcelain\nPersonalisation: Ada'
   )
-  assert.equal(params.get('shipping_options[0][shipping_rate]'), 'shr_test_example')
+  assert.equal(params.get('shipping_options[0][shipping_rate_data][type]'), 'fixed_amount')
+  assert.equal(params.get('shipping_options[0][shipping_rate_data][display_name]'), 'Standard shipping')
+  assert.equal(params.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), '399')
+  assert.equal(params.get('shipping_options[0][shipping_rate_data][fixed_amount][currency]'), 'eur')
   assert.deepEqual(
     [...params.entries()]
       .filter(([key]) => key.startsWith('shipping_address_collection[allowed_countries]['))

@@ -40,6 +40,8 @@ const products = new Map([
 ])
 
 const shippingCountries = ['DE', 'IT', 'NL']
+const shippingAmount = 399
+const shippingDisplayName = 'Standard shipping'
 const giftCodes = new Set(['GIFT-K8P42', 'GIFT-M7X91', 'GIFT-Q3L85'])
 const giftCouponId = 'CATTY_GIFT_10_EUR'
 const giftDiscountAmount = 1000
@@ -490,7 +492,7 @@ async function ensureGiftCoupon(env) {
 }
 
 async function createCheckoutSession(request, env, origin) {
-  if (!env.STRIPE_SECRET_KEY || !env.STRIPE_SHIPPING_RATE_ID) {
+  if (!env.STRIPE_SECRET_KEY) {
     throw new CheckoutError(503, 'Checkout is not configured. Please contact us.')
   }
 
@@ -543,7 +545,10 @@ async function createCheckoutSession(request, env, origin) {
     params.set(`shipping_address_collection[allowed_countries][${index + 1}]`, country)
   })
   params.set('phone_number_collection[enabled]', 'true')
-  params.set('shipping_options[0][shipping_rate]', env.STRIPE_SHIPPING_RATE_ID)
+  params.set('shipping_options[0][shipping_rate_data][type]', 'fixed_amount')
+  params.set('shipping_options[0][shipping_rate_data][display_name]', shippingDisplayName)
+  params.set('shipping_options[0][shipping_rate_data][fixed_amount][amount]', String(shippingAmount))
+  params.set('shipping_options[0][shipping_rate_data][fixed_amount][currency]', 'eur')
   if (hasGiftCode) {
     await ensureGiftCoupon(env)
     params.set('discounts[0][coupon]', giftCouponId)
