@@ -14,6 +14,8 @@ const products = new Map([
   [15, { name: 'Christmas Cookie Tumbler', amount: 1990, description: 'Material: Glass' }],
   [16, { name: 'Christmas Charm Tumbler', amount: 1990, description: 'Material: Glass' }],
   [17, { name: 'Cute Christmas Dog Tumbler', amount: 2190, description: 'Material: Glass' }],
+  [28, { name: 'Manifestation 2027 Tumbler', amount: 1990, description: 'Material: Glass' }],
+  [29, { name: 'Happy Birthday Tumbler', amount: 1990, description: 'Material: Glass' }],
   [27, {
     name: 'Personalised Couple Tumbler',
     amount: 2490,

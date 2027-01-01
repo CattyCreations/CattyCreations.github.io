@@ -40,10 +40,14 @@ const christmasCookieTumblerPhoto = '/images/products/christmas-cookie-tumbler.j
 const christmasCookieTumblerDesignPhoto = '/images/products/christmas-cookie-tumbler-design.jpeg'
 const christmasCharmTumblerPhoto = '/images/products/christmas-charm-tumbler.jpeg'
 const christmasCharmTumblerDesignPhoto = '/images/products/christmas-charm-tumbler-design.jpeg'
+const manifestation2027TumblerPhoto = '/images/products/f003eaf8-aa92-4f44-a394-3b308ae26488.jpeg'
+const manifestation2027TumblerDetailPhoto = '/images/products/f9b3229d-4cef-4ece-9310-9d09c32649b7.jpeg'
+const happyBirthdayTumblerPhoto = '/images/products/7a2d240c-51c0-4284-aa8a-ebe63c3fe643.jpeg'
+const happyBirthdayTumblerDetailPhoto = '/images/products/815b5749-5a95-45eb-bee7-36ab45d64fcc.jpeg'
 
 const categories = [
   { name: 'Cups', count: '4 designs', image: cupsCategoryPhoto },
-  { name: 'Tumblers', count: '7 designs', image: tumblersCategoryPhoto },
+  { name: 'Tumblers', count: '9 designs', image: tumblersCategoryPhoto },
   { name: 'Tote Bags', count: '6 designs', image: toteCategoryPhoto },
   { name: 'Gift Hampers', count: '2 bundles', image: giftHamperPhoto },
   { name: 'Mystery Books', count: '1 title', image: mysteryBookBundlePhoto },
@@ -186,6 +190,34 @@ const products = [
       alt: 'Christmas charm tumbler design sheet',
     }],
     description: 'A festive glass tumbler decorated with Santa, gingerbread, stockings, gifts and Merry Christmas lettering.',
+    material: 'Glass',
+  },
+  {
+    id: 28,
+    name: 'Manifestation 2027 Tumbler',
+    price: '€19.90',
+    tag: '2027 Edition',
+    category: 'Tumblers',
+    image: manifestation2027TumblerPhoto,
+    gallery: [{
+      src: manifestation2027TumblerDetailPhoto,
+      alt: 'Manifestation 2027 tumbler detail',
+    }],
+    description: 'A glass tumbler featuring positive manifestation lettering and a 2027 design.',
+    material: 'Glass',
+  },
+  {
+    id: 29,
+    name: 'Happy Birthday Tumbler',
+    price: '€19.90',
+    tag: 'Birthday Edition',
+    category: 'Tumblers',
+    image: happyBirthdayTumblerPhoto,
+    gallery: [{
+      src: happyBirthdayTumblerDetailPhoto,
+      alt: 'Happy Birthday tumbler detail',
+    }],
+    description: 'A festive glass tumbler with a colourful Happy Birthday design.',
     material: 'Glass',
   },
   {
@@ -549,14 +581,14 @@ const categoryLabels = {
 const categoryCounts = {
   en: {
     Cups: '4 designs',
-    Tumblers: '7 designs',
+    Tumblers: '9 designs',
     'Tote Bags': '6 designs',
     'Gift Hampers': '2 bundles',
     'Mystery Books': '1 title',
   },
   de: {
     Cups: '4 Designs',
-    Tumblers: '7 Designs',
+    Tumblers: '9 Designs',
     'Tote Bags': '6 Designs',
     'Gift Hampers': '2 Sets',
     'Mystery Books': '1 Titel',
@@ -594,6 +626,8 @@ const productLabels = {
   14: { en: 'Hello Winter Tumbler', de: 'Hallo-Winter-Trinkbecher' },
   15: { en: 'Christmas Cookie Tumbler', de: 'Weihnachtsplätzchen-Trinkbecher' },
   16: { en: 'Christmas Charm Tumbler', de: 'Weihnachtszauber-Trinkbecher' },
+  28: { en: 'Manifestation 2027 Tumbler', de: 'Manifestation-2027-Trinkbecher' },
+  29: { en: 'Happy Birthday Tumbler', de: 'Alles-Gute-zum-Geburtstag-Trinkbecher' },
   27: { en: 'Personalised Couple Tumbler', de: 'Personalisierter Paar-Trinkbecher' },
   5: { en: 'Wonderful Tote Bag', de: 'Wunderschöne Stofftasche' },
   21: { en: 'Santa Dog Tote Bag', de: 'Weihnachts-Hund-Stofftasche' },

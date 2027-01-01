@@ -311,6 +311,36 @@ test('checkout rejects sold-out hampers before contacting Stripe', async () => {
   assert.equal(stripeCalled, false)
 })
 
+test('checkout supports Manifestation 2027 and Happy Birthday tumblers', async () => {
+  let stripeRequest
+  globalThis.fetch = async (url, options) => {
+    stripeRequest = { url, options }
+    return Response.json({ url: 'https://checkout.stripe.com/c/pay/cs_test_session' })
+  }
+
+  const request = new Request('https://checkout-api.example/api/create-checkout-session', {
+    method: 'POST',
+    headers: {
+      Origin: env.ALLOWED_ORIGIN,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      items: [
+        { productId: 28, quantity: 1, options: [] },
+        { productId: 29, quantity: 1, options: [] },
+      ],
+    }),
+  })
+  const response = await checkoutWorker.fetch(request, env)
+  const params = new URLSearchParams(stripeRequest.options.body)
+
+  assert.equal(response.status, 200)
+  assert.equal(params.get('line_items[0][price_data][unit_amount]'), '1990')
+  assert.equal(params.get('line_items[0][price_data][product_data][name]'), 'Manifestation 2027 Tumbler')
+  assert.equal(params.get('line_items[1][price_data][unit_amount]'), '1990')
+  assert.equal(params.get('line_items[1][price_data][product_data][name]'), 'Happy Birthday Tumbler')
+})
+
 test('checkout supports every tote bag design with the same server-side price', async () => {
   let stripeRequest
   globalThis.fetch = async (url, options) => {
