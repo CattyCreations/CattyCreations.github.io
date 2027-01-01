@@ -43,7 +43,6 @@ const christmasCharmTumblerDesignPhoto = '/images/products/christmas-charm-tumbl
 const manifestation2027TumblerPhoto = '/images/products/manifestation-2027/manifestation-2027-tumbler.jpeg'
 const manifestation2027TumblerDetailPhoto = '/images/products/manifestation-2027/manifestation-2027-tumbler-detail.jpeg'
 const happyBirthdayTumblerPhoto = '/images/products/happy-birthday/happy-birthday-tumbler.jpeg'
-const happyBirthdayTumblerDetailPhoto = '/images/products/happy-birthday/happy-birthday-tumbler-detail.jpeg'
 
 const categories = [
   { name: 'Cups', count: '4 designs', image: cupsCategoryPhoto },
@@ -213,10 +212,6 @@ const products = [
     tag: 'Birthday Edition',
     category: 'Tumblers',
     image: happyBirthdayTumblerPhoto,
-    gallery: [{
-      src: happyBirthdayTumblerDetailPhoto,
-      alt: 'Happy Birthday tumbler detail',
-    }],
     description: 'A festive glass tumbler with a colourful Happy Birthday design.',
     material: 'Glass',
     personalisation: ['name', 'dateOfBirth'],
