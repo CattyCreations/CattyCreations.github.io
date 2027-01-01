@@ -609,7 +609,6 @@ const checkoutApiUrl = import.meta.env.VITE_CHECKOUT_API_URL?.replace(/\/+$/, ''
 const checkoutCartStorageKey = 'catty-creations-checkout-cart'
 const getPriceValue = (price) => Number(price.replace(/[^\d.]/g, ''))
 const formatEuro = (amount) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(amount)
-const giftCodes = new Set(['GIFT-K8P42', 'GIFT-M7X91', 'GIFT-Q3L85'])
 const hasPersonalisation = (product, field) => Array.isArray(product.personalisation)
   ? product.personalisation.includes(field)
   : product.personalisation === field
@@ -631,7 +630,6 @@ function App({ initialTab = 'Catalogue' }) {
   const [checkoutError, setCheckoutError] = useState('')
   const [isCheckoutLoading, setIsCheckoutLoading] = useState(false)
   const [isCheckingPayment, setIsCheckingPayment] = useState(false)
-  const [giftCode, setGiftCode] = useState('')
   const checkoutRequestStarted = useRef(false)
   const languageScrollPosition = useRef(null)
   const [selectedProduct, setSelectedProduct] = useState(null)
@@ -661,11 +659,6 @@ function App({ initialTab = 'Catalogue' }) {
   const cartTotal = cartItems.reduce((total, item) => (
     total + getPriceValue(item.price) * item.quantity
   ), 0)
-  const normalizedGiftCode = giftCode.trim().toUpperCase()
-  const giftCodeIsValid = giftCodes.has(normalizedGiftCode)
-  const giftCodeIsEligible = giftCodeIsValid && cartTotal >= 30
-  const giftDiscount = giftCodeIsEligible ? 10 : 0
-  const discountedCartTotal = cartTotal - giftDiscount
   const selectedProductImages = selectedProduct
     ? [{ src: selectedProduct.image, alt: selectedProduct.name }, ...(selectedProduct.gallery ?? [])]
     : []
@@ -1088,7 +1081,7 @@ function App({ initialTab = 'Catalogue' }) {
     try {
       window.sessionStorage.setItem(checkoutCartStorageKey, JSON.stringify({
         items,
-        total: discountedCartTotal,
+        total: cartTotal,
       }))
     } catch {
       setCheckoutError('We could not save your cart for checkout. Please enable session storage and try again.')
@@ -1098,7 +1091,7 @@ function App({ initialTab = 'Catalogue' }) {
 
     trackEvent('InitiateCheckout', {
       currency: 'EUR',
-      value: discountedCartTotal,
+      value: cartTotal,
       num_items: cartItems.reduce((total, item) => total + item.quantity, 0),
     })
 
@@ -1107,7 +1100,7 @@ function App({ initialTab = 'Catalogue' }) {
       const response = await fetch(`${checkoutApiUrl}/api/create-checkout-session`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items, giftCode: normalizedGiftCode }),
+        body: JSON.stringify({ items }),
       })
       let result
       try {
@@ -1881,36 +1874,6 @@ function App({ initialTab = 'Catalogue' }) {
                     <span>Subtotal</span>
                     <strong>{formatEuro(cartTotal)}</strong>
                   </div>
-                  <label className="gift-code-field">
-                    <span>Gift code</span>
-                    <input
-                      type="text"
-                      value={giftCode}
-                      onChange={(event) => setGiftCode(event.target.value)}
-                      onBlur={() => setGiftCode(normalizedGiftCode)}
-                      placeholder="Enter gift code"
-                      autoComplete="off"
-                      maxLength={20}
-                    />
-                  </label>
-                  {giftCodeIsEligible && (
-                    <div className="cart-summary gift-code-discount">
-                      <span>Gift code ({normalizedGiftCode})</span>
-                      <strong>-{formatEuro(giftDiscount)}</strong>
-                    </div>
-                  )}
-                  {giftCodeIsValid && cartTotal < 30 && (
-                    <p className="checkout-note">Gift codes require a subtotal of €30 or more.</p>
-                  )}
-                  {giftCode.length > 0 && !giftCodeIsValid && (
-                    <p className="checkout-error" role="alert">This gift code is invalid.</p>
-                  )}
-                  {giftCodeIsEligible && (
-                    <div className="cart-summary cart-total">
-                      <span>Total before shipping</span>
-                      <strong>{formatEuro(discountedCartTotal)}</strong>
-                    </div>
-                  )}
                   <p className="checkout-note">Shipping is added at secure checkout. Payment is processed by Stripe.</p>
                   {checkoutError && <p className="checkout-error" role="alert">{checkoutError}</p>}
                   {!checkoutApiUrl && (
