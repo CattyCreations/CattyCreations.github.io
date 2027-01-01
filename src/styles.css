@@ -1310,6 +1310,19 @@ button {
   margin-top: 4px;
 }
 
+.gift-code-field input {
+  text-transform: uppercase;
+}
+
+.gift-code-discount strong {
+  color: #477a58;
+}
+
+.cart-total {
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
 .checkout-button {
   width: 100%;
   min-height: 48px;

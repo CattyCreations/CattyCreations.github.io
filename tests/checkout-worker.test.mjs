@@ -133,6 +133,77 @@ test('checkout uses server-side prices and returns Stripe hosted checkout URL', 
 
 })
 
+test('checkout applies a valid €10 gift code for a €30+ subtotal', async () => {
+  let stripeRequest
+  globalThis.fetch = async (url, options) => {
+    if (url === 'https://api.stripe.com/v1/coupons/CATTY_GIFT_10_EUR') {
+      return Response.json({
+        id: 'CATTY_GIFT_10_EUR',
+        amount_off: 1000,
+        currency: 'eur',
+        duration: 'once',
+      })
+    }
+    stripeRequest = { url, options }
+    return Response.json({ url: 'https://checkout.stripe.com/c/pay/cs_test_session' })
+  }
+
+  const request = new Request('https://checkout-api.example/api/create-checkout-session', {
+    method: 'POST',
+    headers: {
+      Origin: env.ALLOWED_ORIGIN,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      giftCode: 'gift-k8p42',
+      items: [{ productId: 18, quantity: 2, options: [] }],
+    }),
+  })
+  const response = await checkoutWorker.fetch(request, env)
+  const result = await response.json()
+  const params = new URLSearchParams(stripeRequest.options.body)
+
+  assert.equal(response.status, 200)
+  assert.equal(result.url, 'https://checkout.stripe.com/c/pay/cs_test_session')
+  assert.equal(params.get('discounts[0][coupon]'), 'CATTY_GIFT_10_EUR')
+})
+
+test('checkout rejects invalid gift codes and gift codes below €30', async () => {
+  let stripeCalled = false
+  globalThis.fetch = async () => {
+    stripeCalled = true
+    return Response.json({})
+  }
+
+  const invalidCodeRequest = new Request('https://checkout-api.example/api/create-checkout-session', {
+    method: 'POST',
+    headers: { Origin: env.ALLOWED_ORIGIN, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      giftCode: 'NOT-A-CODE',
+      items: [{ productId: 18, quantity: 2, options: [] }],
+    }),
+  })
+  const invalidCodeResponse = await checkoutWorker.fetch(invalidCodeRequest, env)
+  assert.equal(invalidCodeResponse.status, 400)
+  assert.equal((await invalidCodeResponse.json()).error, 'This gift code is invalid.')
+
+  const belowMinimumRequest = new Request('https://checkout-api.example/api/create-checkout-session', {
+    method: 'POST',
+    headers: { Origin: env.ALLOWED_ORIGIN, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      giftCode: 'GIFT-M7X91',
+      items: [{ productId: 5, quantity: 2, options: [] }],
+    }),
+  })
+  const belowMinimumResponse = await checkoutWorker.fetch(belowMinimumRequest, env)
+  assert.equal(belowMinimumResponse.status, 400)
+  assert.equal(
+    (await belowMinimumResponse.json()).error,
+    'Gift codes require a subtotal of €30 or more.'
+  )
+  assert.equal(stripeCalled, false)
+})
+
 test('personalisation photos are stored privately and linked to the paid order', async () => {
   const photoBucket = createPhotoBucket()
   const workerEnv = { ...env, PERSONALISATION_PHOTOS: photoBucket }
