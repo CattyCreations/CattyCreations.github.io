@@ -40,10 +40,10 @@ const christmasCookieTumblerPhoto = '/images/products/christmas-cookie-tumbler.j
 const christmasCookieTumblerDesignPhoto = '/images/products/christmas-cookie-tumbler-design.jpeg'
 const christmasCharmTumblerPhoto = '/images/products/christmas-charm-tumbler.jpeg'
 const christmasCharmTumblerDesignPhoto = '/images/products/christmas-charm-tumbler-design.jpeg'
-const manifestation2027TumblerPhoto = '/images/products/f003eaf8-aa92-4f44-a394-3b308ae26488.jpeg'
-const manifestation2027TumblerDetailPhoto = '/images/products/f9b3229d-4cef-4ece-9310-9d09c32649b7.jpeg'
-const happyBirthdayTumblerPhoto = '/images/products/7a2d240c-51c0-4284-aa8a-ebe63c3fe643.jpeg'
-const happyBirthdayTumblerDetailPhoto = '/images/products/815b5749-5a95-45eb-bee7-36ab45d64fcc.jpeg'
+const manifestation2027TumblerPhoto = '/images/products/manifestation-2027/manifestation-2027-tumbler.jpeg'
+const manifestation2027TumblerDetailPhoto = '/images/products/manifestation-2027/manifestation-2027-tumbler-detail.jpeg'
+const happyBirthdayTumblerPhoto = '/images/products/happy-birthday/happy-birthday-tumbler.jpeg'
+const happyBirthdayTumblerDetailPhoto = '/images/products/happy-birthday/happy-birthday-tumbler-detail.jpeg'
 
 const categories = [
   { name: 'Cups', count: '4 designs', image: cupsCategoryPhoto },
